@@ -1,0 +1,23 @@
+# Local Supabase configuration ONLY (Auth + Realtime).
+# Single application DDL source of truth is Alembic (`services/backend/migrations/`).
+# Do NOT place duplicate application tables under `supabase/migrations/`.
+
+project_id = "pause-safe-pay-local"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 100
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+enable_signup = true
+
+[realtime]
+enabled = true

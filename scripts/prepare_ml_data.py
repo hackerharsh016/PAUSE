@@ -15,7 +15,7 @@ import hashlib
 import json
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 EXPECTED_FILES = (
@@ -46,7 +46,7 @@ def sha256_file(path: Path) -> str:
 
 
 def inspect_csv(path: Path) -> dict[str, int]:
-    with open(path, "r", encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8", newline="") as f:
         reader = csv.reader(f)
         header = next(reader, None)
         if header is None:
@@ -116,7 +116,7 @@ def prepare_from_extracted(source_dir: Path, dest_dir: Path, provenance_path: Pa
 
     provenance = {
         "schema_version": "1.0",
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "generated_at_utc": datetime.now(UTC).isoformat(),
         "source_mode": "already_extracted_directory",
         "source_note": (
             "Original PAUSE_ML_Training_Data_v1.zip was already extracted in `ML data/` "

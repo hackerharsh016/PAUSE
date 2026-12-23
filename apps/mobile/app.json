@@ -19,7 +19,9 @@
     },
     "plugins": [
       "expo-router",
-      "./plugins/withPauseNativeConfig.js"
+      "./plugins/withPauseNativeConfig.js",
+      "expo-sqlite",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true
