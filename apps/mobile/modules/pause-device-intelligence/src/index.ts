@@ -3,8 +3,10 @@ import { PauseDeviceIntelligenceNative } from './PauseDeviceIntelligenceModule';
 import type {
   CallStateProbeResult,
   CapabilityProbeResult,
+  DeviceSignalSnapshot,
   NativeDeviceIntelligenceInterface,
   PermissionStatesResult,
+  SignalObservation,
   TargetedRemoteAppProbeResult,
   UsageAccessProbeResult,
 } from './PauseDeviceIntelligence.types';
@@ -13,6 +15,16 @@ export * from './PauseDeviceIntelligence.types';
 
 function nowIso(): string {
   return new Date().toISOString();
+}
+
+function unsupportedObs<T>(source: string, reason: string, ts: string): SignalObservation<T> {
+  return {
+    value: null,
+    availability: 'unsupported',
+    source,
+    observedAtIso: ts,
+    unavailableReason: reason,
+  };
 }
 
 export function createDeviceIntelligenceFallback(
@@ -65,6 +77,28 @@ export function createDeviceIntelligenceFallback(
         visibleTargetedToolCount: null,
         unavailableReason: reason,
         observedAtIso: nowIso(),
+      };
+    },
+    async openUsageAccessSettings(): Promise<boolean> {
+      return false;
+    },
+    async startSessionObservation(): Promise<boolean> {
+      return false;
+    },
+    async stopSessionObservation(): Promise<void> {
+      // no-op in fallback
+    },
+    async collectSnapshot(): Promise<DeviceSignalSnapshot> {
+      const ts = nowIso();
+      return {
+        platform: plat,
+        toolListVersion: 'v1-fallback',
+        collectedAtIso: ts,
+        activeCall: unsupportedObs<boolean>('fallback_telephony', reason, ts),
+        callDurationSeconds: unsupportedObs<number>('fallback_telephony', reason, ts),
+        recentRemoteAppInstall: unsupportedObs<boolean>('fallback_package_manager', reason, ts),
+        recentRemoteAppUsage: unsupportedObs<boolean>('fallback_usage_stats', reason, ts),
+        communicationAppSwitchCount: unsupportedObs<number>('fallback_usage_stats', reason, ts),
       };
     },
   };

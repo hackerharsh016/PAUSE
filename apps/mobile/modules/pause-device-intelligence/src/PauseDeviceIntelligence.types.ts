@@ -53,10 +53,40 @@ export interface TargetedRemoteAppProbeResult {
   observedAtIso: string;
 }
 
+export interface SignalObservation<T> {
+  value: T | null;
+  availability: SignalAvailability;
+  source: string;
+  observedAtIso: string;
+  unavailableReason: string | null;
+}
+
+export interface DeviceSignalSnapshot {
+  platform: 'android' | 'ios' | 'web' | 'unknown';
+  toolListVersion: string;
+  collectedAtIso: string;
+  activeCall: SignalObservation<boolean>;
+  callDurationSeconds: SignalObservation<number>;
+  recentRemoteAppInstall: SignalObservation<boolean>;
+  recentRemoteAppUsage: SignalObservation<boolean>;
+  communicationAppSwitchCount: SignalObservation<number>;
+}
+
+export interface SnapshotWindowConfig {
+  remoteInstallWindowHours?: number;
+  remoteUsageWindowMinutes?: number;
+  appSwitchWindowMinutes?: number;
+  freshnessMaxAgeSeconds?: number;
+}
+
 export interface NativeDeviceIntelligenceInterface {
   getCapabilities(): Promise<CapabilityProbeResult>;
   getPermissionStates(): Promise<PermissionStatesResult>;
   probeCallState(): Promise<CallStateProbeResult>;
   probeUsageAccess(): Promise<UsageAccessProbeResult>;
   probeTargetedRemoteApps(): Promise<TargetedRemoteAppProbeResult>;
+  openUsageAccessSettings(): Promise<boolean>;
+  startSessionObservation(): Promise<boolean>;
+  stopSessionObservation(): Promise<void>;
+  collectSnapshot(config?: SnapshotWindowConfig): Promise<DeviceSignalSnapshot>;
 }
