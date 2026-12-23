@@ -1,0 +1,156 @@
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Bell, Camera, Contact, Activity, PhoneCall, Shield } from 'lucide-react-native';
+import { AppBackground } from '../../src/components/AppBackground';
+import { GlassButton } from '../../src/components/GlassButton';
+import { GlassSurface } from '../../src/components/GlassSurface';
+import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { useOnboardingStore } from '../../src/stores/onboardingStore';
+import { Colors, Spacing, Typography } from '../../src/theme/tokens';
+
+/**
+ * Screen 06 — Protection permissions onboarding (/onboarding/permissions).
+ * Requests optional signals only in context; native Call/Usage wiring arrives in Task 04.
+ */
+export default function PermissionsOnboardingScreen() {
+  const router = useRouter();
+  const permissions = useOnboardingStore((s) => s.permissions);
+  const setPermission = useOnboardingStore((s) => s.setPermission);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const items = [
+    {
+      key: 'camera' as const,
+      Icon: Camera,
+      title: 'Camera',
+      tag: 'Ask when used',
+      desc: 'QR scanning only — never accessed in the background.',
+      status: permissions.camera,
+      onEnable: () => setNotice('Camera permission is requested only when you open Scan & Pay.'),
+    },
+    {
+      key: 'notifications' as const,
+      Icon: Bell,
+      title: 'Notifications',
+      tag: 'Optional',
+      desc: 'Risk warnings & advisory guardian replies (Task 08).',
+      status: permissions.notifications,
+      onEnable: () => setNotice('Notification delivery activates with Guardian setup in Task 08.'),
+    },
+    {
+      key: 'phoneState' as const,
+      Icon: PhoneCall,
+      title: 'Call state',
+      tag: 'Optional · Android',
+      desc: 'Active-call proxy only. Never reads call audio or numbers.',
+      status: permissions.phoneState,
+      onEnable: () => {
+        setPermission('phoneState', 'unavailable');
+        setNotice('Native call-state signal collector is enabled in Task 04 (marked unavailable for now).');
+      },
+    },
+    {
+      key: 'usageAccess' as const,
+      Icon: Activity,
+      title: 'App usage',
+      tag: 'Optional · Settings',
+      desc: 'Bounded remote-tool & switch counts (no raw app timeline).',
+      status: permissions.usageAccess,
+      onEnable: () => {
+        setPermission('usageAccess', 'unavailable');
+        setNotice('Usage Access integration completes in Task 04 (marked unavailable for now).');
+      },
+    },
+    {
+      key: 'contacts' as const,
+      Icon: Contact,
+      title: 'Contacts',
+      tag: 'Ask when selected',
+      desc: 'Local contact picker only — never bulk-uploaded.',
+      status: permissions.contacts,
+      onEnable: () => setNotice('Contacts are requested only when you tap Contacts to pay.'),
+    },
+  ];
+
+  return (
+    <AppBackground>
+      <SafeAreaView style={styles.safe}>
+        <ScreenHeader title="Permissions" />
+        <ScrollView contentContainerStyle={styles.container}>
+          <Text style={styles.title}>Protection, on your terms</Text>
+          <Text style={styles.sub}>
+            Permissions are requested in context. Optional Android signals can stay off.
+          </Text>
+
+          <GlassSurface padded={false}>
+            {items.map(({ key, Icon, title, tag, desc, status, onEnable }, idx) => (
+              <View key={key} style={[styles.row, idx > 0 && styles.divider]}>
+                <Icon size={20} color={Colors.textSecondary} />
+                <View style={styles.info}>
+                  <Text style={styles.itemTitle}>
+                    {title} <Text style={styles.tag}>{tag}</Text>
+                  </Text>
+                  <Text style={styles.desc}>{desc}</Text>
+                  <Text style={styles.status}>Status: {status.replace('_', ' ')}</Text>
+                </View>
+                <GlassButton
+                  label="Info"
+                  variant="secondary"
+                  onPress={onEnable}
+                  style={styles.smallBtn}
+                />
+              </View>
+            ))}
+          </GlassSurface>
+
+          {notice ? (
+            <GlassSurface variant="medium" style={styles.noticeBox}>
+              <Text style={styles.noticeText}>{notice}</Text>
+            </GlassSurface>
+          ) : null}
+
+          <View style={styles.assurance}>
+            <Shield size={16} color={Colors.primary} />
+            <Text style={styles.assuranceText}>
+              We never read call audio, SMS, UPI PINs, or private app screens.
+            </Text>
+          </View>
+
+          <View style={styles.footer}>
+            <GlassButton
+              label="Continue"
+              onPress={() => router.push('/onboarding/guardian')}
+            />
+            <GlassButton
+              label="Manage later (limited protection)"
+              variant="ghost"
+              onPress={() => router.push('/onboarding/limited')}
+            />
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </AppBackground>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1 },
+  container: { padding: Spacing.lg, gap: Spacing.md, paddingBottom: Spacing.xxl },
+  title: { ...Typography.h1, color: Colors.onSurface },
+  sub: { ...Typography.bodySmall, color: Colors.textSecondary },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.md },
+  divider: { borderTopWidth: 1, borderTopColor: Colors.glassBorder },
+  info: { flex: 1, gap: 2 },
+  itemTitle: { ...Typography.body, color: Colors.onSurface, fontWeight: '600' },
+  tag: { ...Typography.caption, color: Colors.textMuted, fontWeight: '500' },
+  desc: { ...Typography.caption, color: Colors.textSecondary },
+  status: { ...Typography.caption, color: Colors.textMuted, textTransform: 'capitalize' },
+  smallBtn: { minHeight: 40, paddingHorizontal: Spacing.sm },
+  noticeBox: { padding: Spacing.md },
+  noticeText: { ...Typography.bodySmall, color: Colors.medium },
+  assurance: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs, marginTop: Spacing.xs },
+  assuranceText: { ...Typography.caption, color: Colors.textSecondary, flex: 1 },
+  footer: { gap: Spacing.xs, marginTop: Spacing.md },
+});
