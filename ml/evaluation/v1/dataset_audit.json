@@ -1,0 +1,109 @@
+{
+  "dataset_classification": "SYNTHETIC_V1_PROTOTYPE_ONLY",
+  "caveat": "All 10,000 rows are synthetic. Generator shifts several behavioural features by label and repeats scenario types across cohort-disjoint splits. Not real-world fraud data.",
+  "hashes": {
+    "pause_synthetic_v1.csv": "10a58fc4fe341980a554fba289a55429526e0b499700bd6c339934c2d8c99f43",
+    "train.csv": "72a63ac7036a9d0606b6e37ea728e5dc686a7e89874c452a35a6fb941fa27399",
+    "validation.csv": "2f24e41cac4af12e0b90ae88464a3a4a1eea5870d491d4683e7b2744a42da997",
+    "test.csv": "e27a75b208d64beb0008d8b0ba78d81106b130fded173b572a9d134ae952b23d",
+    "generate_dataset.py": "48251ca511758d5dea599958267a73945914668dde4d78ced409a7b28d52950c",
+    "README.md": "ddb60ee1b0998d0d4743cf145da098adad84ad310f207f0b4c6994687088fb29"
+  },
+  "shape": {
+    "full": [
+      10000,
+      27
+    ],
+    "train": [
+      7000,
+      27
+    ],
+    "validation": [
+      1500,
+      27
+    ],
+    "test": [
+      1500,
+      27
+    ]
+  },
+  "allowlisted_feature_count": 20,
+  "target_distribution": {
+    "train": {
+      "0": 4200,
+      "1": 2800
+    },
+    "validation": {
+      "0": 900,
+      "1": 600
+    },
+    "test_counts_only": {
+      "0": 900,
+      "1": 600
+    }
+  },
+  "platform_counts_full": {
+    "android": 9020,
+    "ios": 980
+  },
+  "scenario_group_disjointness": {
+    "train_groups": 140,
+    "validation_groups": 30,
+    "test_groups": 30,
+    "overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "null_counts_full": {
+    "record_id": 0,
+    "scenario_group": 0,
+    "scenario": 0,
+    "split": 0,
+    "is_suspicious": 0,
+    "platform": 0,
+    "amount": 0,
+    "amount_to_baseline_ratio": 2294,
+    "is_new_receiver": 220,
+    "receiver_request_count": 220,
+    "payment_velocity_24h": 0,
+    "payment_purpose": 0,
+    "payment_source": 0,
+    "receiver_risk_score": 10000,
+    "active_call": 1553,
+    "call_duration_seconds": 1553,
+    "recent_remote_app_install": 2088,
+    "recent_remote_app_usage": 2314,
+    "communication_app_switch_count": 2314,
+    "unusual_session_time": 2294,
+    "amount_entry_duration_ms": 0,
+    "amount_edit_count": 0,
+    "receiver_edit_count": 0,
+    "receiver_id_pasted": 6945,
+    "session_duration_seconds": 0,
+    "previous_warning_dismissals": 0,
+    "history_count": 0
+  },
+  "ios_null_counts_out_of_980": {
+    "active_call": 660,
+    "call_duration_seconds": 660,
+    "recent_remote_app_install": 980,
+    "recent_remote_app_usage": 980,
+    "communication_app_switch_count": 980
+  },
+  "receiver_risk_score_all_null": true,
+  "purpose_non_unknown_fraction_full": 0.5433,
+  "anomalies": {
+    "history0_with_velocity_gt0": 192,
+    "history0_with_prev_dismissals_gt0": 90,
+    "remote_usage1_with_install0": 593,
+    "active_call0_with_duration_gt0": 0,
+    "active_call1_with_duration_eq0": 0,
+    "source_qr_with_pasted1": 0,
+    "negative_amount": 0,
+    "negative_entry_duration": 0,
+    "negative_session_duration": 0
+  },
+  "test_model_evaluation_performed": false
+}

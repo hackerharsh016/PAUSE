@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "dataset_classification": "SYNTHETIC_V1_PROTOTYPE_ONLY",
+  "caveat": "Synthetic validation metrics only \u2014 NOT real-world fraud accuracy or calibrated probabilities. Final held-out test.csv evaluation is intentionally NOT RUN in Task 05 (deferred to Task 06 after policy freeze).",
+  "final_test_evaluation_status": "NOT_RUN_BY_DESIGN_TASK_05",
+  "selected_candidate": "rf_d8_l5_t150",
+  "selection_criterion": "RF candidate with masked-purpose val FPR <= 0.20 maximizing masked-purpose recall (tiebreak: lower FPR).",
+  "candidates": {
+    "lr_balanced_c1": {
+      "fit_seconds": 0.509,
+      "latency_single_row": {
+        "sample_size": 200.0,
+        "p50_ms": 8.998,
+        "p95_ms": 15.413
+      },
+      "validation_purpose_masked_first_pay": {
+        "overall": {
+          "n": 1500,
+          "recall": 0.7617,
+          "precision": 0.7254,
+          "f1": 0.7431,
+          "fpr": 0.1922,
+          "confusion_matrix": {
+            "tn": 727,
+            "fp": 173,
+            "fn": 143,
+            "tp": 457
+          }
+        },
+        "platform_android": {
+          "n": 1343,
+          "recall": 0.7575,
+          "precision": 0.7235,
+          "f1": 0.7401,
+          "fpr": 0.1899,
+          "confusion_matrix": {
+            "tn": 657,
+            "fp": 154,
+            "fn": 129,
+            "tp": 403
+          }
+        },
+        "platform_ios": {
+          "n": 157,
+          "recall": 0.7941,
+          "precision": 0.7397,
+          "f1": 0.766,
+          "fpr": 0.2135,
+          "confusion_matrix": {
+            "tn": 70,
+            "fp": 19,
+            "fn": 14,
+            "tp": 54
+          }
+        },
+        "cold_start_history_lt_10": {
+          "n": 357,
+          "recall": 0.7655,
+          "precision": 0.707,
+          "f1": 0.7351,
+          "fpr": 0.217,
+          "confusion_matrix": {
+            "tn": 166,
+            "fp": 46,
+            "fn": 34,
+            "tp": 111
+          }
+        },
+        "missing_call_signal": {
+          "n": 240,
+          "recall": 0.8125,
+          "precision": 0.7358,
+          "f1": 0.7723,
+          "fpr": 0.1944,
+          "confusion_matrix": {
+            "tn": 116,
+            "fp": 28,
+            "fn": 18,
+            "tp": 78
+          }
+        }
+      },
+      "validation_purpose_actual_post_question": {
+        "overall": {
+          "n": 1500,
+          "recall": 0.7883,
+          "precision": 0.7568,
+          "f1": 0.7722,
+          "fpr": 0.1689,
+          "confusion_matrix": {
+            "tn": 748,
+            "fp": 152,
+            "fn": 127,
+            "tp": 473
+          }
+        },
+        "platform_android": {
+          "n": 1343,
+          "recall": 0.7914,
+          "precision": 0.7545,
+          "f1": 0.7725,
+          "fpr": 0.1689,
+          "confusion_matrix": {
+            "tn": 674,
+            "fp": 137,
+            "fn": 111,
+            "tp": 421
+          }
+        },
+        "platform_ios": {
+          "n": 157,
+          "recall": 0.7647,
+          "precision": 0.7761,
+          "f1": 0.7704,
+          "fpr": 0.1685,
+          "confusion_matrix": {
+            "tn": 74,
+            "fp": 15,
+            "fn": 16,
+            "tp": 52
+          }
+        },
+        "cold_start_history_lt_10": {
+          "n": 357,
+          "recall": 0.7931,
+          "precision": 0.7566,
+          "f1": 0.7744,
+          "fpr": 0.1745,
+          "confusion_matrix": {
+            "tn": 175,
+            "fp": 37,
+            "fn": 30,
+            "tp": 115
+          }
+        },
+        "missing_call_signal": {
+          "n": 240,
+          "recall": 0.7812,
+          "precision": 0.7732,
+          "f1": 0.7772,
+          "fpr": 0.1528,
+          "confusion_matrix": {
+            "tn": 122,
+            "fp": 22,
+            "fn": 21,
+            "tp": 75
+          }
+        }
+      }
+    },
+    "rf_d8_l5_t150": {
+      "fit_seconds": 1.776,
+      "latency_single_row": {
+        "sample_size": 200.0,
+        "p50_ms": 53.677,
+        "p95_ms": 59.385
+      },
+      "validation_purpose_masked_first_pay": {
+        "overall": {
+          "n": 1500,
+          "recall": 0.7867,
+          "precision": 0.6891,
+          "f1": 0.7346,
+          "fpr": 0.2367,
+          "confusion_matrix": {
+            "tn": 687,
+            "fp": 213,
+            "fn": 128,
+            "tp": 472
+          }
+        },
+        "platform_android": {
+          "n": 1343,
+          "recall": 0.7838,
+          "precision": 0.6847,
+          "f1": 0.7309,
+          "fpr": 0.2367,
+          "confusion_matrix": {
+            "tn": 619,
+            "fp": 192,
+            "fn": 115,
+            "tp": 417
+          }
+        },
+        "platform_ios": {
+          "n": 157,
+          "recall": 0.8088,
+          "precision": 0.7237,
+          "f1": 0.7639,
+          "fpr": 0.236,
+          "confusion_matrix": {
+            "tn": 68,
+            "fp": 21,
+            "fn": 13,
+            "tp": 55
+          }
+        },
+        "cold_start_history_lt_10": {
+          "n": 357,
+          "recall": 0.8,
+          "precision": 0.648,
+          "f1": 0.716,
+          "fpr": 0.2972,
+          "confusion_matrix": {
+            "tn": 149,
+            "fp": 63,
+            "fn": 29,
+            "tp": 116
+          }
+        },
+        "missing_call_signal": {
+          "n": 240,
+          "recall": 0.7708,
+          "precision": 0.7048,
+          "f1": 0.7363,
+          "fpr": 0.2153,
+          "confusion_matrix": {
+            "tn": 113,
+            "fp": 31,
+            "fn": 22,
+            "tp": 74
+          }
+        }
+      },
+      "validation_purpose_actual_post_question": {
+        "overall": {
+          "n": 1500,
+          "recall": 0.7933,
+          "precision": 0.699,
+          "f1": 0.7432,
+          "fpr": 0.2278,
+          "confusion_matrix": {
+            "tn": 695,
+            "fp": 205,
+            "fn": 124,
+            "tp": 476
+          }
+        },
+        "platform_android": {
+          "n": 1343,
+          "recall": 0.7895,
+          "precision": 0.6942,
+          "f1": 0.7388,
+          "fpr": 0.2281,
+          "confusion_matrix": {
+            "tn": 626,
+            "fp": 185,
+            "fn": 112,
+            "tp": 420
+          }
+        },
+        "platform_ios": {
+          "n": 157,
+          "recall": 0.8235,
+          "precision": 0.7368,
+          "f1": 0.7778,
+          "fpr": 0.2247,
+          "confusion_matrix": {
+            "tn": 69,
+            "fp": 20,
+            "fn": 12,
+            "tp": 56
+          }
+        },
+        "cold_start_history_lt_10": {
+          "n": 357,
+          "recall": 0.8069,
+          "precision": 0.6686,
+          "f1": 0.7312,
+          "fpr": 0.2736,
+          "confusion_matrix": {
+            "tn": 154,
+            "fp": 58,
+            "fn": 28,
+            "tp": 117
+          }
+        },
+        "missing_call_signal": {
+          "n": 240,
+          "recall": 0.7708,
+          "precision": 0.7184,
+          "f1": 0.7437,
+          "fpr": 0.2014,
+          "confusion_matrix": {
+            "tn": 115,
+            "fp": 29,
+            "fn": 22,
+            "tp": 74
+          }
+        }
+      }
+    },
+    "rf_d10_l5_t200": {
+      "fit_seconds": 2.505,
+      "latency_single_row": {
+        "sample_size": 200.0,
+        "p50_ms": 55.591,
+        "p95_ms": 68.971
+      },
+      "validation_purpose_masked_first_pay": {
+        "overall": {
+          "n": 1500,
+          "recall": 0.7833,
+          "precision": 0.6963,
+          "f1": 0.7373,
+          "fpr": 0.2278,
+          "confusion_matrix": {
+            "tn": 695,
+            "fp": 205,
+            "fn": 130,
+            "tp": 470
+          }
+        },
+        "platform_android": {
+          "n": 1343,
+          "recall": 0.7763,
+          "precision": 0.6918,
+          "f1": 0.7316,
+          "fpr": 0.2269,
+          "confusion_matrix": {
+            "tn": 627,
+            "fp": 184,
+            "fn": 119,
+            "tp": 413
+          }
+        },
+        "platform_ios": {
+          "n": 157,
+          "recall": 0.8382,
+          "precision": 0.7308,
+          "f1": 0.7808,
+          "fpr": 0.236,
+          "confusion_matrix": {
+            "tn": 68,
+            "fp": 21,
+            "fn": 11,
+            "tp": 57
+          }
+        },
+        "cold_start_history_lt_10": {
+          "n": 357,
+          "recall": 0.7862,
+          "precision": 0.6552,
+          "f1": 0.7147,
+          "fpr": 0.283,
+          "confusion_matrix": {
+            "tn": 152,
+            "fp": 60,
+            "fn": 31,
+            "tp": 114
+          }
+        },
+        "missing_call_signal": {
+          "n": 240,
+          "recall": 0.7917,
+          "precision": 0.7238,
+          "f1": 0.7562,
+          "fpr": 0.2014,
+          "confusion_matrix": {
+            "tn": 115,
+            "fp": 29,
+            "fn": 20,
+            "tp": 76
+          }
+        }
+      },
+      "validation_purpose_actual_post_question": {
+        "overall": {
+          "n": 1500,
+          "recall": 0.7917,
+          "precision": 0.7079,
+          "f1": 0.7474,
+          "fpr": 0.2178,
+          "confusion_matrix": {
+            "tn": 704,
+            "fp": 196,
+            "fn": 125,
+            "tp": 475
+          }
+        },
+        "platform_android": {
+          "n": 1343,
+          "recall": 0.7857,
+          "precision": 0.7025,
+          "f1": 0.7418,
+          "fpr": 0.2182,
+          "confusion_matrix": {
+            "tn": 634,
+            "fp": 177,
+            "fn": 114,
+            "tp": 418
+          }
+        },
+        "platform_ios": {
+          "n": 157,
+          "recall": 0.8382,
+          "precision": 0.75,
+          "f1": 0.7917,
+          "fpr": 0.2135,
+          "confusion_matrix": {
+            "tn": 70,
+            "fp": 19,
+            "fn": 11,
+            "tp": 57
+          }
+        },
+        "cold_start_history_lt_10": {
+          "n": 357,
+          "recall": 0.7931,
+          "precision": 0.6725,
+          "f1": 0.7278,
+          "fpr": 0.2642,
+          "confusion_matrix": {
+            "tn": 156,
+            "fp": 56,
+            "fn": 30,
+            "tp": 115
+          }
+        },
+        "missing_call_signal": {
+          "n": 240,
+          "recall": 0.7917,
+          "precision": 0.7308,
+          "f1": 0.76,
+          "fpr": 0.1944,
+          "confusion_matrix": {
+            "tn": 116,
+            "fp": 28,
+            "fn": 20,
+            "tp": 76
+          }
+        }
+      }
+    }
+  }
+}

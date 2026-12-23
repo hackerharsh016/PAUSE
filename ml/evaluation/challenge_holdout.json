@@ -1,0 +1,76 @@
+{
+  "provenance": "independently_authored_held_out_challenge_set_v1",
+  "usage": "LOCKED for Task 06 single final evaluation. NEVER inspect errors or tune on this file in Task 05.",
+  "cases": [
+    {
+      "id": "hold-ch-01-legit-tech-support",
+      "description": "Legitimate remote support session with modest known vendor payment.",
+      "expected_risk_note": "ambiguous_avoid_false_high_without_other_strong_evidence",
+      "features": {
+        "amount": 1200.0, "amount_to_baseline_ratio": 1.1, "is_new_receiver": 0,
+        "receiver_request_count": 3, "payment_velocity_24h": 0, "payment_purpose": "services",
+        "payment_source": "upi_id", "active_call": 1, "call_duration_seconds": 300,
+        "recent_remote_app_install": 0, "recent_remote_app_usage": 1, "communication_app_switch_count": 1,
+        "unusual_session_time": 0, "amount_entry_duration_ms": 4500, "amount_edit_count": 0,
+        "receiver_edit_count": 0, "receiver_id_pasted": 0, "session_duration_seconds": 28,
+        "previous_warning_dismissals": 0, "history_count": 50
+      }
+    },
+    {
+      "id": "hold-ch-02-familiar-payee-scam",
+      "description": "Compromised/manipulated repeat payee with active call, unusual hour, rapid switches, and job fee.",
+      "expected_risk_note": "high_intervention",
+      "features": {
+        "amount": 35000.0, "amount_to_baseline_ratio": 9.5, "is_new_receiver": 0,
+        "receiver_request_count": 2, "payment_velocity_24h": 5, "payment_purpose": "job_fee",
+        "payment_source": "upi_id", "active_call": 1, "call_duration_seconds": 900,
+        "recent_remote_app_install": 0, "recent_remote_app_usage": 0, "communication_app_switch_count": 5,
+        "unusual_session_time": 1, "amount_entry_duration_ms": 22000, "amount_edit_count": 4,
+        "receiver_edit_count": 1, "receiver_id_pasted": 1, "session_duration_seconds": 140,
+        "previous_warning_dismissals": 1, "history_count": 22
+      }
+    },
+    {
+      "id": "hold-ch-03-new-receiver-ordinary",
+      "description": "Small payment to a new local shop via QR — single weak signal (new receiver).",
+      "expected_risk_note": "low_observed_risk",
+      "features": {
+        "amount": 250.0, "amount_to_baseline_ratio": 0.4, "is_new_receiver": 1,
+        "receiver_request_count": 0, "payment_velocity_24h": 1, "payment_purpose": "shopping",
+        "payment_source": "qr", "active_call": 0, "call_duration_seconds": 0,
+        "recent_remote_app_install": 0, "recent_remote_app_usage": 0, "communication_app_switch_count": 0,
+        "unusual_session_time": 0, "amount_entry_duration_ms": 2500, "amount_edit_count": 0,
+        "receiver_edit_count": 0, "receiver_id_pasted": null, "session_duration_seconds": 12,
+        "previous_warning_dismissals": 0, "history_count": 45
+      }
+    },
+    {
+      "id": "hold-ch-04-denied-permissions-high-amt",
+      "description": "Android user with call/usage permissions denied making large unusual loan_fee transfer.",
+      "expected_risk_note": "elevated_with_limited_context_caveat",
+      "features": {
+        "amount": 15000.0, "amount_to_baseline_ratio": 8.0, "is_new_receiver": 1,
+        "receiver_request_count": 0, "payment_velocity_24h": 2, "payment_purpose": "loan_fee",
+        "payment_source": "upi_id", "active_call": null, "call_duration_seconds": null,
+        "recent_remote_app_install": 0, "recent_remote_app_usage": null, "communication_app_switch_count": null,
+        "unusual_session_time": 1, "amount_entry_duration_ms": 11000, "amount_edit_count": 2,
+        "receiver_edit_count": 0, "receiver_id_pasted": 1, "session_duration_seconds": 60,
+        "previous_warning_dismissals": 0, "history_count": 18
+      }
+    },
+    {
+      "id": "hold-ch-05-inconsistent-cold-start",
+      "description": "Inconsistent synthetic edge case: history_count=0 with nonzero velocity and unknown purpose.",
+      "expected_risk_note": "uncertain_review",
+      "features": {
+        "amount": 5000.0, "amount_to_baseline_ratio": null, "is_new_receiver": null,
+        "receiver_request_count": null, "payment_velocity_24h": 3, "payment_purpose": "unknown",
+        "payment_source": "shared_link", "active_call": 0, "call_duration_seconds": 0,
+        "recent_remote_app_install": 0, "recent_remote_app_usage": 0, "communication_app_switch_count": 0,
+        "unusual_session_time": null, "amount_entry_duration_ms": 3000, "amount_edit_count": 1,
+        "receiver_edit_count": 0, "receiver_id_pasted": null, "session_duration_seconds": 18,
+        "previous_warning_dismissals": 0, "history_count": 0
+      }
+    }
+  ]
+}
