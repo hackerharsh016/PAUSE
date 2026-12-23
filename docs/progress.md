@@ -7,7 +7,7 @@ Initial state: planning kit only, no implementation or model training performed.
 | 01 | task/01-bootstrap-feasibility | PARTIAL | Scaffold, scripts (9/9), manifest (66/66), provenance, modules, Intent Lab, lint/typecheck/Jest (11/11), expo-doctor (20/20) PASS; physical Android build & UPI matrix NOT RUN (0 devices attached) |
 | 02 | task/02-backend-contracts-storage | PASS | FastAPI shell, pure `pause-intelligence`, OpenAPI+Zod+golden hash parity, JWT verifier, single Alembic+RLS migration verified on real Postgres 16, SQLite repos, SecureStore adapter, API client, CI workflow; ruff/pytest/lint/typecheck/Jest (18/18) PASS |
 | 03 | task/03-native-ui-payment-entry | PARTIAL | Native Obsidian Glass shell, 9 components, Zustand stores, screens 01–21 + honest 40/49/60 placeholders, expo-doctor (20/20), lint/typecheck/Jest (22/22) PASS; hardware screenshot parity/TalkBack/Maestro NOT RUN |
-| 04 | task/04-android-device-features | NOT STARTED | — |
+| 04 | task/04-android-device-features | PARTIAL | Kotlin `DeviceSignalAggregator` + `TelephonyCallback`/`UsageStatsManager`/`collectSnapshot`, Swift stub, `FeatureSnapshotService` (20 fields), permissions resume refresh, `feature_semantics.md`, Jest tests PASS; physical Android permission/Gradle test & iOS build NOT RUN |
 | 05 | task/05-ml-training | NOT STARTED | — |
 | 06 | task/06-hybrid-risk-engine | NOT STARTED | — |
 | 07 | task/07-payment-interventions-handoff | NOT STARTED | — |
@@ -68,3 +68,16 @@ No automatic merge/push; owner reviews before next task. Do not paste credential
 - **Known blockers, failed tests, deferred requirements and owner actions:** (1) Review & merge `task/03-native-ui-payment-entry` into `main` before Task 04. (2) Physical-device UI screenshots, TalkBack, and Maestro flows remain `NOT RUN` (no active ADB install). (3) Supabase Auth OTP awaits real credentials. (4) Transitive `npm audit` reported 29 advisories (23 moderate, 6 high) — review in Task 10 (no `--force`).
 - **Next task prerequisites; safe demo continuation if applicable:** Task 04 wires `FeatureSnapshotService` to `usePaymentDraftStore.metrics` and `useOnboardingStore.permissions`. Task 07 wires `handlePay()` to hybrid risk & interventions.
 - **Local commit message (if permitted); final SHA reported in CLI handoff after commit:** `feat(task-03): native UI and payment entry` (SHA reported in CLI response after commit).
+
+### Task 04 Handoff (2026-12-24)
+
+- **Task / date / branch / integration baseline SHA:** Task 04 / 2026-12-24 / `task/04-android-device-features` / `04292dd` (`main`, PR #3 merged)
+- **Requirements and screens actually implemented:** FR-10, FR-24, FR-30 native signal foundation (`pause-device-intelligence` Kotlin + Swift stub), `FeatureSnapshotService` (exact 20 allowlisted features), live permission state refresh in `app/onboarding/permissions.tsx`, test-only fixtures, and `docs/evidence/task-04/feature_semantics.md`.
+- **Files changed and architecture decisions:** Added `DeviceSignalAggregator.kt`, `featureSnapshotService.ts`, `featureFixtures.ts`, `apps/mobile/__tests__/featureSnapshot.test.ts`, `docs/evidence/task-04/{README,feature_semantics}.md`; extended `PauseDeviceIntelligenceModule.{kt,swift,types.ts}`, `src/index.ts`, and `app/onboarding/permissions.tsx`.
+- **Commands executed (cwd, version, exit code) and evidence paths:** Recorded in `docs/evidence/task-04/README.md` (mobile `lint`, `typecheck`, `jest` results printed in CLI handoff).
+- **Test matrix results PASS / FAIL / BLOCKED / NOT RUN, including device/environment:** AT-06 **PARTIAL** (unit PASS: `null ≠ false`, denied/iOS/stale/cold-start; physical Android revoke test NOT RUN), AT-11 **PASS (static)** (forbidden-permission manifest scan + zero raw VPA/URI/timeline), AT-13 **PARTIAL** (`feature_semantics.md` documents V1 generator gaps & window alignments). Android hardware & iOS native builds **NOT RUN**.
+- **UI references inspected, missing/ambiguous exports, parity results:** No new screens ported (wired live permission refresh into existing Screen 06).
+- **Security/privacy review; actual vs demo capabilities:** Zero forbidden permissions (`QUERY_ALL_PACKAGES`, `READ_SMS`, `READ_CALL_LOG`, `RECORD_AUDIO`, `BIND_ACCESSIBILITY_SERVICE`, `SYSTEM_ALERT_WINDOW`). Off-hook call state ignores phone numbers; UsageEvents aggregated locally to counts/booleans only. Demo fixtures isolated in `featureFixtures.ts`.
+- **Known blockers, failed tests, deferred requirements and owner actions:** (1) Review & merge `task/04-android-device-features` into `main` before Task 05. (2) Physical Android grant/deny/revoke & call-state verification remains `NOT RUN`. (3) iOS native build remains `NOT RUN` (Windows host).
+- **Next task prerequisites; safe demo continuation if applicable:** Task 05 consumes `docs/evidence/task-04/feature_semantics.md` and `ml/data/v1/` provenance.
+- **Local commit message (if permitted); final SHA reported in CLI handoff after commit:** `feat(task-04): native signals and feature snapshots` (SHA reported in CLI response after commit).

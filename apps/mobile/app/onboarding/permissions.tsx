@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AppState, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Bell, Camera, Contact, Activity, PhoneCall, Shield } from 'lucide-react-native';
+import { getDeviceIntelligence } from '../../modules/pause-device-intelligence/src';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
@@ -19,6 +20,34 @@ export default function PermissionsOnboardingScreen() {
   const permissions = useOnboardingStore((s) => s.permissions);
   const setPermission = useOnboardingStore((s) => s.setPermission);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const refreshNativePermissions = useCallback(async () => {
+    const res = await getDeviceIntelligence().getPermissionStates();
+    setPermission(
+      'phoneState',
+      res.phoneState === 'granted'
+        ? 'granted'
+        : res.phoneState === 'unsupported'
+          ? 'unavailable'
+          : 'denied',
+    );
+    setPermission(
+      'usageAccess',
+      res.usageAccess === 'granted'
+        ? 'granted'
+        : res.usageAccess === 'unsupported'
+          ? 'unavailable'
+          : 'denied',
+    );
+  }, [setPermission]);
+
+  useEffect(() => {
+    void refreshNativePermissions();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void refreshNativePermissions();
+    });
+    return () => sub.remove();
+  }, [refreshNativePermissions]);
 
   const items = [
     {
@@ -58,9 +87,13 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Optional · Settings',
       desc: 'Bounded remote-tool & switch counts (no raw app timeline).',
       status: permissions.usageAccess,
-      onEnable: () => {
-        setPermission('usageAccess', 'unavailable');
-        setNotice('Usage Access integration completes in Task 04 (marked unavailable for now).');
+      onEnable: async () => {
+        const opened = await getDeviceIntelligence().openUsageAccessSettings();
+        setNotice(
+          opened
+            ? 'Opened Android Usage Access settings. Return here to refresh status.'
+            : 'Usage Access settings unavailable in this runtime (Expo dev build required on Android).',
+        );
       },
     },
     {
