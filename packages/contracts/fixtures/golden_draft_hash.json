@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "sha256(utf8(nfc_canonical_json_sorted_keys_compact))",
+  "vectors": [
+    {
+      "name": "basic_upi_id_draft",
+      "input": {
+        "schema_version": "1.0",
+        "draft_id": "11111111-1111-4111-8111-111111111111",
+        "revision": 0,
+        "amount_paise": 50025,
+        "currency": "INR",
+        "receiver_vpa": "demo.user@example",
+        "original_uri": null,
+        "payment_source": "upi_id",
+        "provider_package": "com.google.android.apps.nbu.paisa.user"
+      },
+      "expected_canonical_json": "{\"amount_paise\":50025,\"currency\":\"INR\",\"draft_id\":\"11111111-1111-4111-8111-111111111111\",\"original_uri\":null,\"payment_source\":\"upi_id\",\"provider_package\":\"com.google.android.apps.nbu.paisa.user\",\"receiver_vpa\":\"demo.user@example\",\"revision\":0,\"schema_version\":\"1.0\"}"
+    },
+    {
+      "name": "signed_qr_with_unicode",
+      "input": {
+        "schema_version": "1.0",
+        "draft_id": "22222222-2222-4222-8222-222222222222",
+        "revision": 3,
+        "amount_paise": 8000000,
+        "currency": "INR",
+        "receiver_vpa": "shop@example",
+        "original_uri": "upi://pay?pa=shop%40example&pn=Cafe%CC%81&am=80000.00&cu=INR&sign=AbC%2B%3D",
+        "payment_source": "qr",
+        "provider_package": null
+      },
+      "expected_canonical_json": "{\"amount_paise\":8000000,\"currency\":\"INR\",\"draft_id\":\"22222222-2222-4222-8222-222222222222\",\"original_uri\":\"upi://pay?pa=shop%40example&pn=Cafe%CC%81&am=80000.00&cu=INR&sign=AbC%2B%3D\",\"payment_source\":\"qr\",\"provider_package\":null,\"receiver_vpa\":\"shop@example\",\"revision\":3,\"schema_version\":\"1.0\"}"
+    }
+  ]
+}
