@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Optional cellular call-state proxy ONLY (never call audio or phone numbers). -->
+  <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+  <!-- Targeted package visibility ONLY for known remote-support tools (NO QUERY_ALL_PACKAGES). -->
+  <queries>
+    <package android:name="com.anydesk.anydeskandroid" />
+    <package android:name="com.teamviewer.quicksupport.market" />
+    <package android:name="com.teamviewer.teamviewer.market.mobile" />
+    <package android:name="com.carriez.flutter_hbb" />
+    <package android:name="com.google.chromeremotedesktop" />
+  </queries>
+</manifest>

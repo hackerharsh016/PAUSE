@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "PAUSE Safe Pay",
+    "slug": "pause-safe-pay",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "pause",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#091419",
+    "android": {
+      "package": "com.pause.safepay.dev",
+      "adaptiveIcon": {
+        "backgroundColor": "#091419"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.pause.safepay.dev",
+      "supportsTablet": false
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/withPauseNativeConfig.js"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

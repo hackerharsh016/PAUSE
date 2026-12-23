@@ -1,0 +1,1058 @@
+[
+  {
+    "screen_id": "01",
+    "name": "Splash",
+    "route": "/splash",
+    "source_png": "UI/screen_01_splash/screen.png",
+    "source_html": "UI/screen_01_splash/code.html",
+    "sha256_png": "5b16af7c441ce2dcc2995602237846f0659ad103d8b2f9d6be3ec3a7fffba646",
+    "sha256_html": "c48b38bf31f46ad476e2749074a1949488bcb601b942bbfc92dba08ea14310cd",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "02",
+    "name": "Welcome & product introduction",
+    "route": "/welcome",
+    "source_png": "UI/screen_02_welcome/screen.png",
+    "source_html": "UI/screen_02_welcome/code.html",
+    "sha256_png": "915acfcc639a30c9e0a5ac7874af774dc9889eba05d8a4084ab971c2be87b192",
+    "sha256_html": "d55e3b759e309b0fbb543ac0f95531adf99d68b7ee92b449784948aa6c96f855",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "03",
+    "name": "Sign in / create PAUSE account",
+    "route": "/auth/sign-in",
+    "source_png": "UI/screen_03_sign_in/screen.png",
+    "source_html": "UI/screen_03_sign_in/code.html",
+    "sha256_png": "744f45519eb8a333eb7ecbc566b8fcf71533c163970ecee58f523e5579905af6",
+    "sha256_html": "24a687235c9bdad99f50ec4bbea25aad228a6cb77e0477a147f1b07598436996",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "04",
+    "name": "PAUSE verification code",
+    "route": "/auth/verify",
+    "source_png": "UI/screen_04_verification_code/screen.png",
+    "source_html": "UI/screen_04_verification_code/code.html",
+    "sha256_png": "d72d7d79bc3cabbc1ba2528543e353ffe3ce6c146ddb0b8a8039ba76802b1f31",
+    "sha256_html": "592d446fb95077a64873082b392cef7435be587e7aaf982f00d724f0bcea2b19",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "05",
+    "name": "Choose language",
+    "route": "/onboarding/language",
+    "source_png": "UI/screen_05_choose_language/screen.png",
+    "source_html": "UI/screen_05_choose_language/code.html",
+    "sha256_png": "f01daebcd37386a5fe2a547c3035b40ccd79f50e46fdc488ed9e340c42b9c017",
+    "sha256_html": "642859f88101bd4de26236418adb64c56d577f96473fa42bac97515008a5b191",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "06",
+    "name": "Protection permissions onboarding",
+    "route": "/onboarding/permissions",
+    "source_png": "UI/screen_06_protection_permissions/screen.png",
+    "source_html": "UI/screen_06_protection_permissions/code.html",
+    "sha256_png": "e697a22b81f0f5fe9ae5d0b6a8a0dfd0a70dea69cc27b4f4e7f0d292655bd835",
+    "sha256_html": "ec082f17690a14359e4ff78810c042830df9148c1e8cb9ec8a9c6123e8c3cb4c",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "07",
+    "name": "Limited protection / consent skipped",
+    "route": "/onboarding/limited",
+    "source_png": "UI/screen_07_limited_protection/screen.png",
+    "source_html": "UI/screen_07_limited_protection/code.html",
+    "sha256_png": "a485e9f069f4e6ca1fafadbfea2f4a37380b4f8a5d7c22ff4f53f766dad5e904",
+    "sha256_html": "458bc91c1cfd2201b7628d9141f1102736b9d2c0f37ad68cb7640d3cd7ea263a",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "08",
+    "name": "Guardian setup introduction",
+    "route": "/onboarding/guardian",
+    "source_png": "UI/screen_08_guardian_setup_intro/screen.png",
+    "source_html": "UI/screen_08_guardian_setup_intro/code.html",
+    "sha256_png": "602bcbb04567773178b218b0392d9db9c69191d555c204ddad77db7b6fc6bdd8",
+    "sha256_html": "85381bd4c4457a64ce8035c7124ec591fd900225c7699427b4637ee24725176c",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "09",
+    "name": "Home \u2014 payment dashboard",
+    "route": "/home",
+    "source_png": "UI/screen_09_home/screen.png",
+    "source_html": "UI/screen_09_home/code.html",
+    "sha256_png": "0471cfaee4c5bc0ca5e19529d916c8e01b323de927919125c1419086315eddb6",
+    "sha256_html": "bb1c41416aa9b33cac6ba6ced459d4abef06e7c2e4a29566e7ab73f053f6909f",
+    "viewport_px": {
+      "width": 390,
+      "height": 925
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "Visual PNG shows floating bottom nav overlapping bottom edge of Safety tip card; reserve scroll padding in RN. Make intelligence status badge dynamic. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "10",
+    "name": "QR scanner",
+    "route": "/pay/scan",
+    "source_png": "UI/screen_10_qr_scanner/screen.png",
+    "source_html": "UI/screen_10_qr_scanner/code.html",
+    "sha256_png": "182dd7a2d73574d73346c910f5133a907c9e490452200fe76b3df729147c3604",
+    "sha256_html": "b6c489181b892a7b12afb23f4e2fee5b1904363ea5a7c92f9f3977145bae4569",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "11",
+    "name": "QR invalid / camera unavailable",
+    "route": "/pay/scan/error",
+    "source_png": "UI/screen_11_qr_invalid_camera_unavailable/screen.jpg",
+    "source_html": "UI/screen_11_qr_invalid_camera_unavailable/code.html",
+    "sha256_png": "86d723aae13739698cf02daeaf8e38830edb510b78eee8d551b3146e09288842",
+    "sha256_html": "18d1b7c7f0ac121992c9426191ab5dca0c2d4730fb7be90cf1247775d80ad7e7",
+    "viewport_px": {
+      "width": 487,
+      "height": 1105
+    },
+    "status": "reference",
+    "mapping_confidence": "high_jpg_substitute",
+    "notes": "Exported image is screen.jpg (487x1105) rather than screen.png; usable reference. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "12",
+    "name": "Enter UPI ID",
+    "route": "/pay/upi-id",
+    "source_png": "UI/screen_12_enter_upi_id/screen.png",
+    "source_html": "UI/screen_12_enter_upi_id/code.html",
+    "sha256_png": "c5799077901f8c271aa3d031e676b0f180416b39423239a5574dcadf8b7cfcfe",
+    "sha256_html": "91fabfca084ee295ff1a8b19d65d005731f9cf7ed245740be12de5cdcc9502f4",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "13",
+    "name": "Pay using contacts",
+    "route": "/pay/contacts",
+    "source_png": "UI/screen_13_pay_using_contacts/screen.png",
+    "source_html": "UI/screen_13_pay_using_contacts/code.html",
+    "sha256_png": "1056fc2eb8fd0ffb5edd63cb105c029155aa993251feafd7454bdbf124aacf8f",
+    "sha256_html": "bccb70887b350be2316791fa3bc1391c1b9d79a8c690df5f842b0f09874a0904",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "14",
+    "name": "Pay using mobile number",
+    "route": "/pay/number",
+    "source_png": "UI/screen_14_pay_using_mobile_number/screen.png",
+    "source_html": "UI/screen_14_pay_using_mobile_number/code.html",
+    "sha256_png": "c5d496a5fbb5359961f420f4797a156c6b362e698d0c73e3015aed4f7ee9b61f",
+    "sha256_html": "4fde7ed20dd1fb627769b0a7ea60bfe5e87f134619b7142624907ef3311869ef",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "15",
+    "name": "UPI ID not found / resolution unavailable",
+    "route": "/pay/receiver-unresolved",
+    "source_png": "UI/screen_15_upi_id_not_found/screen.png",
+    "source_html": "UI/screen_15_upi_id_not_found/code.html",
+    "sha256_png": "7e1b76d1e941b01721186f5da19903b7559094567780f6be542fa5c257508c94",
+    "sha256_html": "478ab3b971a7ab1a3c1328d9d2a89ab790b184a5150624fa461a465077c99b57",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "16",
+    "name": "Review receiver",
+    "route": "/pay/receiver",
+    "source_png": "UI/screen_16_review_receiver/screen.png",
+    "source_html": "UI/screen_16_review_receiver/code.html",
+    "sha256_png": "90b4e27c32acb2266bd3cd01bd5dabb60d9e3dda278e80e32e64c350d140c517",
+    "sha256_html": "2f94c85017b7b70c8974a7abde70db0b8ecb963852c557897c0dfe1fe7d7485a",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "17",
+    "name": "Enter payment amount",
+    "route": "/pay/amount",
+    "source_png": "UI/screen_17_enter_payment_amount/screen.png",
+    "source_html": "UI/screen_17_enter_payment_amount/code.html",
+    "sha256_png": "5db4d5c0fcc3fa3e249348b18b4b13f7b32bfd5d45fbac69e787e61942c473b0",
+    "sha256_html": "4f5e3029366598243cb7e0b925fbafb6cf9d4726ad6321acc3fd193f5889400a",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "18",
+    "name": "Fixed amount / signed request",
+    "route": "/pay/fixed-amount",
+    "source_png": "UI/screen_18_fixed_amount_request/screen.png",
+    "source_html": "UI/screen_18_fixed_amount_request/code.html",
+    "sha256_png": "6451419adfe073275767139498c253e3058993279c48746bb92e9f673d38382d",
+    "sha256_html": "6cabcdd4a7a014bd65886261c9f0745f2b05116fc3e962d615a04f91a4136012",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "19",
+    "name": "Choose payment app",
+    "route": "/pay/provider",
+    "source_png": "UI/screen_19_choose_payment_app/screen.png",
+    "source_html": "UI/screen_19_choose_payment_app/code.html",
+    "sha256_png": "e326e8d52cf80fb47588ebe148d4998cebc6638ef5159867df3cc55157d89069",
+    "sha256_html": "8b4113d8a1910f5daaa633cc642740eb7a010534679bc7dfc36e26a46e760aa6",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "20",
+    "name": "No compatible payment app",
+    "route": "/pay/provider-unavailable",
+    "source_png": "UI/screen_20_no_compatible_payment_app/screen.png",
+    "source_html": "UI/screen_20_no_compatible_payment_app/code.html",
+    "sha256_png": "89fc681b8977ca7e6b731b2b7549f2b61f08c9a6578cf65d57b1d463888b46ef",
+    "sha256_html": "02d67d30a55fe232c4b3855b627a1f25d95839083827e58da9372c38a049705c",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "21",
+    "name": "Recent and saved receivers",
+    "route": "/pay/recent",
+    "source_png": "UI/screen_21_recent_saved_receivers/screen.png",
+    "source_html": "UI/screen_21_recent_saved_receivers/code.html",
+    "sha256_png": "7e3f593a2df5c528f857c62b6c596a04e323a2bbb02d3563c7caafc1e271dcf1",
+    "sha256_html": "10a379c8bfd2e16e62e33b4c18d7ca6aa0031a7db00e421f2d36f1f77c09d0d7",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "22",
+    "name": "Assessing payment risk",
+    "route": "/pay/assessing",
+    "source_png": "UI/screen_22_assessing_payment_risk/screen.png",
+    "source_html": "UI/screen_22_assessing_payment_risk/code.html",
+    "sha256_png": "c2a32dddefe449fe24a726e4158416a8cd0a9a22b066420301c883ffee2ce2a2",
+    "sha256_html": "9d4f13c59ba1806a98443a9543c07f405f7f46fda2474d13512a4509295d5cb2",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "23",
+    "name": "Low observed risk / automatic handoff",
+    "route": "/pay/low",
+    "source_png": "UI/screen_23_low_risk_handoff/screen.png",
+    "source_html": "UI/screen_23_low_risk_handoff/code.html",
+    "sha256_png": "c83f97b26a8d4810417d499d90cc6b28a5d1b1a49dd303ec16657b5d859ef267",
+    "sha256_html": "01e9421f9165bef0d6298608b61dfa6c8de43a1d25a6344f6265683559163e15",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "24",
+    "name": "Medium risk warning",
+    "route": "/risk/medium",
+    "source_png": "UI/screen_24_medium_risk_warning/screen.jpg",
+    "source_html": "UI/screen_24_medium_risk_warning/code.html",
+    "sha256_png": "4f7a841f3bf4ed680886fe823abb334c692e33810f8110accc6ff670533f0019",
+    "sha256_html": "8491dbe0ec4c1d783ada6b65992ce9621827683a2874044d6f46e69ee84dc536",
+    "viewport_px": {
+      "width": 487,
+      "height": 1105
+    },
+    "status": "reference",
+    "mapping_confidence": "high_jpg_substitute",
+    "notes": "Exported image is screen.jpg (487x1105) rather than screen.png. Change static 'pasted from clipboard' copy to 'pasted into PAUSE' (no clipboard surveillance). HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "25",
+    "name": "Payment-purpose verification",
+    "route": "/risk/purpose",
+    "source_png": "UI/screen_25_payment_purpose_verification/screen.png",
+    "source_html": "UI/screen_25_payment_purpose_verification/code.html",
+    "sha256_png": "e8f2261ceed6da5237d054b9016cada1f00fe5de0e3452b4bf061136d754ef7f",
+    "sha256_html": "fcb99ca9678a20b79e92ce24f13385b99a4ccba54675af1425041daa9bf96f00",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "Added 2026-12-23. In RN (Task 07), keep 'Review my payment' CTA disabled until a radio option (incl. 'Other / Not sure') is selected. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "26",
+    "name": "Purpose result / scam-specific advice",
+    "route": "/risk/purpose-result",
+    "source_png": "UI/screen_26_purpose_result/screen.png",
+    "source_html": "UI/screen_26_purpose_result/code.html",
+    "sha256_png": "c6e82d93363de9498bca27d58e961790dd71c1d9f9920a76e8c317e41267fc96",
+    "sha256_html": "f03cb3914dcdb439534c1222427a3f095b19a92d7ee096d5b41e233ae741a94b",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "27",
+    "name": "High risk intervention",
+    "route": "/risk/high",
+    "source_png": "UI/screen_27_high_risk_intervention/screen.png",
+    "source_html": "UI/screen_27_high_risk_intervention/code.html",
+    "sha256_png": "22e666f6d71a5f2c6fd0fa5637ddec9ce1f5ec676128d02eb3a5b36f2b84152a",
+    "sha256_html": "fc12c9a3f2e646a7216f48b2c1fccb87db33f0bf755b9d8d2fca5fc9bbe44795",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "28",
+    "name": "Risk evidence & signal availability",
+    "route": "/risk/evidence",
+    "source_png": "UI/screen_28_risk_evidence/screen.png",
+    "source_html": "UI/screen_28_risk_evidence/code.html",
+    "sha256_png": "5098d6e482ef10bb162c542b81f901d24ea77038849a2e6ff5eb805de22c4c42",
+    "sha256_html": "096b595a62d38e84014abc6231f902030c84b3c2f0709581881661b77c0108a4",
+    "viewport_px": {
+      "width": 390,
+      "height": 945
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "29",
+    "name": "Cooling-off countdown",
+    "route": "/risk/cooling",
+    "source_png": "UI/screen_29_cooling_off_countdown/screen.png",
+    "source_html": "UI/screen_29_cooling_off_countdown/code.html",
+    "sha256_png": "cbd370c79f37e1a0185cf9a3e2495a8e9ca7998fe7ed88df613926a611ac63e6",
+    "sha256_html": "c8c6a736dae549a273b66e42a0b44d1d7beb723e42b3f3c53b74de945db7bf45",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "30",
+    "name": "Guardian review pending / alert delivery",
+    "route": "/risk/guardian-pending",
+    "source_png": "UI/screen_30_guardian_review_pending/screen.png",
+    "source_html": "UI/screen_30_guardian_review_pending/code.html",
+    "sha256_png": "e5126a546660378f9e283f7c101d682d9ed21a3610fc1aadbdc60cbf984a5265",
+    "sha256_html": "788af4dab4187add6403ea1283542a3298e7431e60aac28a24c6e538521a9f14",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "31",
+    "name": "Guardian advises stopping",
+    "route": "/risk/guardian-feedback",
+    "source_png": "UI/screen_31_guardian_advises_stopping/screen.png",
+    "source_html": "UI/screen_31_guardian_advises_stopping/code.html",
+    "sha256_png": "aa8b529a7de9166011e3e57bc867f20bb372c2c64e8d3335cfc14343ac7977e1",
+    "sha256_html": "6c0f1e3ebc07b814e82df9d373b18beae374646bf84d4a781568ac11627df595",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "32",
+    "name": "Continue despite risk / final review",
+    "route": "/risk/continue",
+    "source_png": "UI/screen_32_continue_despite_risk/screen.png",
+    "source_html": "UI/screen_32_continue_despite_risk/code.html",
+    "sha256_png": "6fe2d880de0bae5b55a0b7681e08b94f32dcc9d935c0253df3e9e7f897fa35d6",
+    "sha256_html": "56765082157d2d860f08343d37c74fc966732634e509e2e7b3b020b0c126824d",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "33",
+    "name": "Payment request cancelled",
+    "route": "/pay/cancelled",
+    "source_png": "UI/screen_33_payment_request_cancelled/screen.png",
+    "source_html": "UI/screen_33_payment_request_cancelled/code.html",
+    "sha256_png": "b219767bcea838aa1529862bf85e6fd5f111d2cbe8523cde748f5551054edd12",
+    "sha256_html": "a536378a90c4d1be98ef48cbf038155633c9108f5e90f4b682af21f8e3d0096e",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "34",
+    "name": "Risk check incomplete / offline",
+    "route": "/risk/incomplete",
+    "source_png": "UI/screen_34_risk_check_incomplete_offline/screen.png",
+    "source_html": "UI/screen_34_risk_check_incomplete_offline/code.html",
+    "sha256_png": "aee15bf13b691eaf0dbc59c4a746d21eda0ca77af0450ad511f3f8cb087be90c",
+    "sha256_html": "de8eee7f84fd679bdabb32de15736a98bd2132d4af5ab2915bc22b0a7694feb9",
+    "viewport_px": {
+      "width": 390,
+      "height": 927
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "35",
+    "name": "Secure handoff transition",
+    "route": "/pay/handoff",
+    "source_png": "UI/screen_35_secure_handoff_transition/screen.png",
+    "source_html": "UI/screen_35_secure_handoff_transition/code.html",
+    "sha256_png": "250de3b28a3576748260ec01a92f26369b4b6b9ad19faf6be6d92e5b26f99aa2",
+    "sha256_html": "07deb7a002bc80acf71065f578de3763a2eb93b9ae5871cbb53492cb8bcdcf6a",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "36",
+    "name": "Google Pay interaction \u2014 external demo",
+    "route": "/demo/external-google-pay",
+    "source_png": "UI/screen_36_google_pay_external_demo/screen.png",
+    "source_html": "UI/screen_36_google_pay_external_demo/code.html",
+    "sha256_png": "6dfa5b7677da64bc6aaaef1ce7b5d2614e2f58e11ad3ff657c171d7a0a002c00",
+    "sha256_html": "ca735e631feed673b59173939f6e89877550d7b7bc79311b06389f15e2df0b53",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "Demo-only illustrative Google Pay handoff frame; no PIN/OTP/credential inputs permitted. HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "37",
+    "name": "Handoff rejected / unsupported",
+    "route": "/pay/handoff-error",
+    "source_png": "UI/screen_37_handoff_rejected_unsupported/screen.png",
+    "source_html": "UI/screen_37_handoff_rejected_unsupported/code.html",
+    "sha256_png": "78634b0415b2aef5e6a442d7b39225dda05c6e50d8976e365ada95c3f16aeb94",
+    "sha256_html": "6a2ebfc98ca6335ba32d75ba327b135679d3e96f6d691c257f03985915f4559e",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "38",
+    "name": "Provider reported success",
+    "route": "/pay/outcome-reported",
+    "source_png": "UI/screen_38_provider_reported_success/screen.png",
+    "source_html": "UI/screen_38_provider_reported_success/code.html",
+    "sha256_png": "af3d11faafb1713141b62a7b66af33e46fa0081e129786f0a986d8c2a106d47d",
+    "sha256_html": "5033669ebf232fe8a65af4d4dcab273ef5876b029472c5d8f97f508e726a2f76",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "39",
+    "name": "Outcome unknown / failed / returned",
+    "route": "/pay/outcome-unknown",
+    "source_png": "UI/screen_39_outcome_unknown_failed_returned/screen.png",
+    "source_html": "UI/screen_39_outcome_unknown_failed_returned/code.html",
+    "sha256_png": "f0f35fff41f3d8783a7df1fd1f38d3697529e5b748ccc12d1eb11e7e9698e8dd",
+    "sha256_html": "1f45e62a0d83d07428aa99c57ed7407f9b1d4b2b394d55f0a312e59c1ff3ae77",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "40",
+    "name": "Activity \u2014 request history",
+    "route": "/activity",
+    "source_png": "UI/screen_40_activity_request_history/screen.png",
+    "source_html": "UI/screen_40_activity_request_history/code.html",
+    "sha256_png": "eabe39789f83dccb5b5d31fc3d6e5213240ca1d98f2dea75c422b84a6a41eafd",
+    "sha256_html": "a0492b7a1e6aa54f7ec7fb7791d3d22e4985196080bc95b5653f7a819adeaba3",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "41",
+    "name": "Payment request details",
+    "route": "/activity/detail",
+    "source_png": "UI/screen_41_payment_request_details/screen.png",
+    "source_html": "UI/screen_41_payment_request_details/code.html",
+    "sha256_png": "51ba86b4680843248ff696d1d79cfced2c0e2dbcf4c1a790bb0e3d0bcd336748",
+    "sha256_html": "7120de6bfdc2619f514ec40c242a6adb575e0afce09d40b9e74b1277bc045df9",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "42",
+    "name": "Activity empty / filter no results",
+    "route": "/activity/empty",
+    "source_png": "UI/screen_42_activity_empty_filter_no_results/screen.png",
+    "source_html": "UI/screen_42_activity_empty_filter_no_results/code.html",
+    "sha256_png": "9255ea3db692e0ce08ffd11e9117d81599b6586598a227db8c8301bf98e45ac8",
+    "sha256_html": "c97e57e10dc5dfb95e77ae4bdb615a92d548f081c85f137de96a37b90d2242e4",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "43",
+    "name": "Guardian centre",
+    "route": "/safety/guardians",
+    "source_png": "UI/screen_43_guardian_centre/screen.png",
+    "source_html": "UI/screen_43_guardian_centre/code.html",
+    "sha256_png": "77e84366ac26d6138280d4f2975d7c55f38776ec71c7e0f4830f243974f95e55",
+    "sha256_html": "531506fb239f3823f514984f60848492283a122028d8d38ef4ae636471c2f100",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "44",
+    "name": "Add / invite trusted contact",
+    "route": "/guardian/invite",
+    "source_png": "UI/screen_44_add_invite_trusted_contact/screen.png",
+    "source_html": "UI/screen_44_add_invite_trusted_contact/code.html",
+    "sha256_png": "e5b2f5a54dd4bc39f77c11949f783404ce48bedb3630d0bad67aef1dc971b354",
+    "sha256_html": "978b25d8453324394bd87b3c3b04f3710c45354ecbb5c36ba6d8c5bd01b0cc7d",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "45",
+    "name": "Invitation pending / verified relationship",
+    "route": "/guardian/invitation",
+    "source_png": "UI/screen_45_invitation_pending_verified_relationship/screen.png",
+    "source_html": "UI/screen_45_invitation_pending_verified_relationship/code.html",
+    "sha256_png": "b45d71bf0a38980085a8f4f9755e29bf905085d277bcbfc909fdb13798b3842f",
+    "sha256_html": "77c44d34bb72276ceb4179ce308361dba1d2ccdbd1c72ca2ab6ee1525449b048",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "46",
+    "name": "Guardian preferences / protection policy",
+    "route": "/guardian/policy",
+    "source_png": "UI/screen_46_guardian_preferences_protection_policy/screen.png",
+    "source_html": "UI/screen_46_guardian_preferences_protection_policy/code.html",
+    "sha256_png": "1ec7a6ea850e900c5c0ba11b9f319b670722e29fb97cf364479c6cc98f385eca",
+    "sha256_html": "12d51f032a548a9e728b59b773531fd4124ca2c8316342d54e7053083fb213d4",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "47",
+    "name": "Guardian incoming alert / review",
+    "route": "/guardian/incoming",
+    "source_png": "UI/screen_47_guardian_incoming_alert/screen.png",
+    "source_html": "UI/screen_47_guardian_incoming_alert/code.html",
+    "sha256_png": "aa1704f275a2bac7b6c8d8388c121f4e36c84476ad808d9bdde9fc7bb4bd89b0",
+    "sha256_html": "3d0d6af828fb06039a92dc55b942af09fdbea1e3c790f323a15428d80e7a0b2c",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "48",
+    "name": "Guardian response recorded",
+    "route": "/guardian/response-sent",
+    "source_png": "UI/screen_48_guardian_response_recorded/screen.png",
+    "source_html": "UI/screen_48_guardian_response_recorded/code.html",
+    "sha256_png": "18e50447219cfe40b3db760f638a4269836fc78336c88dae3c5531051ea67c54",
+    "sha256_html": "5017cd23083ef9df1d341618fd6cffb88af566e4887e3a9debf3230584c5defe",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "49",
+    "name": "Safety hub",
+    "route": "/safety",
+    "source_png": "UI/screen_49_safety_hub/screen.png",
+    "source_html": "UI/screen_49_safety_hub/code.html",
+    "sha256_png": "a55539de492d0d0c4443c45a6fb9e98e30e67fd2587bfbdfe67e3e4948572a25",
+    "sha256_html": "c3b1d4651cd0e9d9b23d657e1836ba6fd1fddcd5fbbf6fae2230d11c743ef95c",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "Make 'Background protection' pill dynamic (disabled/unavailable unless P1 foreground service is implemented and enabled). HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "50",
+    "name": "Background protection status",
+    "route": "/safety/protection",
+    "source_png": "UI/screen_50_background_protection_status/screen.png",
+    "source_html": "UI/screen_50_background_protection_status/code.html",
+    "sha256_png": "5f21581fd8753a8ac71877e78475ffb3f12f23694827eefcaa83f9b661a4a50a",
+    "sha256_html": "6a20347a4d4160fd27724db5783c029b874aa63a67608e1cab2dc00bf49cb61e",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "51",
+    "name": "Device safety & observed signals",
+    "route": "/safety/device",
+    "source_png": "UI/screen_51_device_safety_observed_signals/screen.png",
+    "source_html": "UI/screen_51_device_safety_observed_signals/code.html",
+    "sha256_png": "506ea6f3f6933f4d2aa3b0ded579f5dfe85d65a5f5b9242780437ca6cd27abe8",
+    "sha256_html": "5012184ef8ac1e407b9789dc8c628790fac91be1b8fece71cf8b8872c9f1c302",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "52",
+    "name": "Scam checker input",
+    "route": "/safety/check",
+    "source_png": "UI/screen_52_scam_checker_input/screen.png",
+    "source_html": "UI/screen_52_scam_checker_input/code.html",
+    "sha256_png": "6b9267785c88bebdd82f28a9ec08b13c9dbfd5edc20501f5b48c241ac21f7820",
+    "sha256_html": "1560b252bbbdc0d50a0f7721bd8edba64545d1553086c51e34d74dd333538a13",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "53",
+    "name": "Scam checker result",
+    "route": "/safety/check/result",
+    "source_png": "UI/screen_53_scam_checker_result/screen.png",
+    "source_html": "UI/screen_53_scam_checker_result/code.html",
+    "sha256_png": "937e88dc333d7853934d23e87ed44b652a0a476bc0944ef93471c46e758966b6",
+    "sha256_html": "796edd5a6965126f437e496a41a44fcb408d1dba3a08355eeecf072bd8314f56",
+    "viewport_px": {
+      "width": 390,
+      "height": 1083
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "54",
+    "name": "QR / payment-link safety analysis",
+    "route": "/safety/check/qr",
+    "source_png": "UI/screen_54_qr_payment_link_safety_analysis/screen.png",
+    "source_html": "UI/screen_54_qr_payment_link_safety_analysis/code.html",
+    "sha256_png": "807262032d5659a1379c3e9150c06caf48ae5acfaba938c61d16676f0115dde9",
+    "sha256_html": "b5a5ef5880462683e4efd3f51e923c40297c06c6322427e13dbdf4058c09fa19",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "55",
+    "name": "Scam awareness library",
+    "route": "/safety/learn",
+    "source_png": "UI/screen_55_scam_awareness_library/screen.png",
+    "source_html": "UI/screen_55_scam_awareness_library/code.html",
+    "sha256_png": "4c4cdd7a59af690c97c05cfbbbaba582b8edd7df30f805d079d6e5b4d8c9386b",
+    "sha256_html": "a5239b5614c31390b5d159d237b2d669148e0f0f3bfa6603cb36ea17f53e269d",
+    "viewport_px": {
+      "width": 390,
+      "height": 898
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "56",
+    "name": "Scam awareness article",
+    "route": "/safety/learn/article",
+    "source_png": "UI/screen_56_scam_awareness_article/screen.png",
+    "source_html": "UI/screen_56_scam_awareness_article/code.html",
+    "sha256_png": "a6ce502bf0272334bf36d58e2b3da70610bd9191bf308ee64c482127976c54e2",
+    "sha256_html": "7eea4c3f0567efe827bc107706791c363bb8fb18783d2dce22c99600364137bb",
+    "viewport_px": {
+      "width": 390,
+      "height": 919
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "57",
+    "name": "Interactive scam practice",
+    "route": "/safety/practice",
+    "source_png": "UI/screen_57_interactive_scam_practice/screen.png",
+    "source_html": "UI/screen_57_interactive_scam_practice/code.html",
+    "sha256_png": "95d75b3ecdd3feeebc861f7c251c3f2072ae9cc1c98a8ab852e5e9c972d0590e",
+    "sha256_html": "f958d53e8a7d0a5f70e2d312960a8c076841c2610a43b169a77ef4efac222931",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "58",
+    "name": "Emergency assistance",
+    "route": "/safety/emergency",
+    "source_png": "UI/screen_58_emergency_assistance/screen.png",
+    "source_html": "UI/screen_58_emergency_assistance/code.html",
+    "sha256_png": "863fa037302614b55c97efe17f2ada9470076fc2e9b569bbc209cb39c6050f75",
+    "sha256_html": "532ec7553b68a1d5a1b04d3b52bf7e951d778bbb43b6eeee9f11946a6256044b",
+    "viewport_px": {
+      "width": 390,
+      "height": 942
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "59",
+    "name": "Incident summary & reporting assistance",
+    "route": "/safety/report",
+    "source_png": "UI/screen_59_incident_summary_reporting_assistance/screen.png",
+    "source_html": "UI/screen_59_incident_summary_reporting_assistance/code.html",
+    "sha256_png": "7c4cb05f158818d06038486fecd2d1c291fe252f370f9a2addf4aabda6b3e3a6",
+    "sha256_html": "81f3db54fb61883d46a059609c84fd9b1c2704ce53daf41124b48c31bbb8e5f9",
+    "viewport_px": {
+      "width": 390,
+      "height": 906
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "60",
+    "name": "Profile",
+    "route": "/profile",
+    "source_png": "UI/screen_60_profile/screen.png",
+    "source_html": "UI/screen_60_profile/code.html",
+    "sha256_png": "9348158581d6bf12bdb22c1a6bcd766dd6ed49b6046dae219aeea0b375de773c",
+    "sha256_html": "d540953d4054ce45a08f28c0e8e537cf3e9152dfc3edc0e74fc92520071845e8",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "61",
+    "name": "Payment preferences",
+    "route": "/profile/payment-preferences",
+    "source_png": "UI/screen_61_payment_preferences/screen.png",
+    "source_html": "UI/screen_61_payment_preferences/code.html",
+    "sha256_png": "6b3fe1d10f00676fc53d59e6f03045dd3760feb7a5d3b9637427754a7c4fd1d6",
+    "sha256_html": "44df2285d8c8f1e277d11e9b84bd13bfc99ab9cf650c799d8b3d2b258d0df56b",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "62",
+    "name": "Language, voice & accessibility",
+    "route": "/profile/accessibility",
+    "source_png": "UI/screen_62_language_voice_accessibility/screen.png",
+    "source_html": "UI/screen_62_language_voice_accessibility/code.html",
+    "sha256_png": "55e60248ef9b9efb803f5c658b9ab5906ed3674fbbbdff97f8453906d32b55e2",
+    "sha256_html": "c856c1fea93819d27451d92e0cb069df3a456db2998cad02192d29e003281c1a",
+    "viewport_px": {
+      "width": 390,
+      "height": 887
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "63",
+    "name": "Permissions management",
+    "route": "/profile/permissions",
+    "source_png": "UI/screen_63_permissions_management/screen.png",
+    "source_html": "UI/screen_63_permissions_management/code.html",
+    "sha256_png": "5264d6fe9c8563857ff92f3e76af0f6a6a163de18e0f8daff606289c04f93ce1",
+    "sha256_html": "9deb776362b8b9968f37755b9ae24b19e0ff1ca764b5f64a1361f5ccfbcdb89b",
+    "viewport_px": {
+      "width": 390,
+      "height": 967
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "64",
+    "name": "Privacy & data centre",
+    "route": "/profile/privacy",
+    "source_png": "UI/screen_64_privacy_data_centre/screen.png",
+    "source_html": "UI/screen_64_privacy_data_centre/code.html",
+    "sha256_png": "844dd3130b2cfe64785d0f2ec3dd432b1ad453e8173691065bbd371fd0a3b670",
+    "sha256_html": "7135eb59fd540fcf0772f95fe45454619e104bd37639450061ac5b9236f6f2f6",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "65",
+    "name": "Help, legal & about PAUSE",
+    "route": "/profile/about",
+    "source_png": "UI/screen_65_help_legal_about_pause/screen.png",
+    "source_html": "UI/screen_65_help_legal_about_pause/code.html",
+    "sha256_png": "521402960368da6d49366107632811af04b7e8ced67eac5b3b33db8abd3d6c62",
+    "sha256_html": "4aa86f582abf798b2d2b94f552bfda0d4a4e61210f9da2b8348fc46183efe535",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  },
+  {
+    "screen_id": "66",
+    "name": "Notifications & alert inbox",
+    "route": "/notifications",
+    "source_png": "UI/screen_66_notifications_alert_inbox/screen.png",
+    "source_html": "UI/screen_66_notifications_alert_inbox/code.html",
+    "sha256_png": "2e298c8e9844040abb47ea0808f87a0502573efc1c5197031e529594e9416b78",
+    "sha256_html": "b6ab5c0b2dc2a29d69374610bef35b6ae4cc2f0065876a05f157eb2798af8685",
+    "viewport_px": {
+      "width": 390,
+      "height": 884
+    },
+    "status": "reference",
+    "mapping_confidence": "high",
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+  }
+]

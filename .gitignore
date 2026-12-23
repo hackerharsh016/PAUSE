@@ -1,0 +1,69 @@
+# Environment & secrets (never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Node / Expo / React Native
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.tsbuildinfo
+.metro-health-check*
+apps/mobile/android/
+apps/mobile/ios/
+
+# Java / Gradle / Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.dex
+
+# Python / ML
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+ml/data/v1/
+ml/evaluation/*.tmp
+*.joblib.tmp
+
+# Local databases & caches
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+supabase/.temp/
+supabase/.branches/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Coverage & test output
+coverage/
+test-results/
