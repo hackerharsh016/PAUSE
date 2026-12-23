@@ -1,0 +1,32 @@
+# Task 08 — Guardian network, notifications & real-time advisory review
+
+## Role / objective
+Act as a senior Supabase/FastAPI security engineer and mobile notifications specialist. Implement an opt-in two-person guardian network inside the same PAUSE app, with verified relationships, push delivery tracking and real-time advisory response. Guardian may recommend cancellation or that a request looks okay; never authorise or stop bank funds. Connect existing Task 07 intervention states.
+
+## Branch / context
+Read `GEMINI.md`, `rules.md`, `docs/git_workflow.md`, SRS FR-02,16–18,23,32, §§7–9 and Appendix A 08/30/31/43–48/66, `docs/contracts.md`, Task 02 RLS/migrations and Task 07 state machine. Verify clean merged baseline then `git switch -c task/08-guardian-network`. Local/test infrastructure only; no push to real contacts or cloud deployment without separately authorised test identities. No schema duplication.
+
+## Implementation
+1. Implement authenticated guardian endpoints per contracts: invite with expiring opaque random token (store hash, never log token), acceptance by intended verified account, relationship status/list, revoke, policy update version. Bind invitation to intended recipient when using identified contact channel, verify acceptance and prevent self-invite/duplicate active relationship/replay; rate-limit and expire invitations. Sender explicitly selects permitted fields, notification levels, threshold and finite timeout; default advisory high-risk opt-in; no notification by default without accepted relationship. If user signs out or revokes consent, stop new sharing and revoke relevant device/session. No bulk contact upload. Do not invent actual SMS/email delivery; user can share invitation via explicit native action. Test policies with A, B, C identities.
+2. Implement guardian alert eligibility server-side using owned valid assessment, draft revision, policy version and accepted relationship. Trigger once per eligible draft revision/relationship/policy, transactional idempotency and unique constraint even if reassessment ID changes. Prevent late/replayed alert from cancelled/stale/expired review; if server cannot verify cancellation locally, send authenticated cancellation state best effort, bound lifetime and document. For offline/local assessment do not fake server IDs; on reconnect revalidate actual current review and explicit policy before notifying. Store minimal consented summary (amount and masked recipient only if permitted, reason codes, expiry, sender display label). Do not share full VPA, URI, PIN, bank details, app timeline or history. Backend authorisation and RLS both enforced; response cannot affect another revision. Policy update/revocation applies to future notifications and revokes access per policy.
+3. Device registration/revocation: Expo Notifications permission after explanation, valid token per authorised device, SecureStore session, backend token ownership and expiry. Use notification_outbox transactional enqueue, worker/command with bounded exponential backoff, attempt limits and idempotency, push receipts processing and invalid-token disable. Generic push text + opaque event ID only; authenticated screen fetch. Distinguish QUEUED/SUBMITTED/RECEIPT_ACCEPTED/DEVICE_ACKNOWLEDGED/FAILED/EXPIRED; provider ticket not proof of delivered/read. No real push unless owner permits two test devices and credentials; local fake transport clearly test/demo. Handle duplicate push, app background, tap deep link to authorized alert, inbox dedup, token revocation, logged-out fetch. Realtime restricted by RLS; fetch on resume and bounded polling if missed, no raw summary in lock screen.
+4. Guardian response endpoint: authenticated accepted guardian, current alert/version, unexpired, idempotency, atomic single response per policy; advise cancel / looks okay after independent verification, optional short text minimised and sanitized. No direct launch or automatic approval. Sender UI shows advice and time, cooldown still applies, user final explicit choice; finite timeout 300s proposed concurrent with cooldown, no response never implies approval, delivery failure is explicit, cancel always possible. Separate states for expired/revoked response and offline. Do not send late response to new draft.
+5. Port approved screens 43–48 (centre, invite, pending/accepted, policy, incoming alert, response confirmation), finish 08/30/31 and 66 inbox. Use dynamic relationship and delivery states, permission/error/retry (bounded), explicit caller confirmation for dialling via system dialer (no automated call). Show advice wording, not approve/deny funds. No fake sent status. Bind Task 07 service to authenticated API, prevent notification side effect on rerender/reopen. Update manifest, screenshots and integration docs.
+
+## Commands and tests
+```sh
+git switch -c task/08-guardian-network
+.venv/bin/python -m pytest services/backend/tests packages/intelligence/tests
+.venv/bin/python -m ruff check services/backend
+# local test DB only: run reviewed Alembic forward migration, start local worker using documented command
+cd apps/mobile
+npx expo install expo-notifications # only if not already installed, pinned-compatible
+npm run typecheck
+npm run lint
+npm test -- --runInBand
+npx expo run:android --device # authorised devices
+```
+Test invalid/expired/reused invite, sender/guardian/third-party access, RLS scoped subscription, revoked relation, policy threshold, duplicate alert with different assessment IDs, cancel/timeout, no response, delivery receipt vs acknowledgement, invalid token, outbox retry exhaustion, response idempotency/conflict/expiry, offline and stale revision, no sensitive push/logs, no launch on advice. Actual two-device flow using owned test accounts: invitation, high-risk request (demo or actual measured context without funds), receive generic push, open authenticated alert, send advice, sender updates; revoke and prove access denied. If credentials/devices unavailable mark real push/realtime NOT RUN, show mock transport only as labelled demo. AT-04/09/11/12.
+
+## Deliverables
+Guardian APIs, coordinated migration, outbox/receipt worker, notification and realtime clients, native guardian screens and complete review integration. Evidence `docs/evidence/task-08/` with two-identity security tests, actual delivery result, screenshots and blockers. Update manifest and ledger, local commit `feat(task-08): guardian advisory network` if allowed. No merge/push. Handoff remaining privacy/notification settings to Task 09.

@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Check a Suspicious Request</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:54</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between gap-xs">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-[48px] h-[48px] shrink-0 rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-h2 text-h2 text-on-surface truncate text-center" data-design-text-token="h2">
+          Check a suspicious request
+        </h1>
+        <div class="w-[48px] h-[48px] shrink-0" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-lg pt-xs pb-md flex-1 flex flex-col gap-md">
+
+      <!-- Segmented Input Type Selector -->
+      <div role="tablist" aria-label="Input type" class="p-xxs rounded-md bg-glass border border-glass-border grid grid-cols-3 gap-xxs">
+        <button id="tab-message" type="button" role="tab" aria-selected="true" data-mode="message" class="mode-tab min-h-[48px] px-sm rounded-sm bg-surface-raised text-on-surface font-label text-label border border-glass-border transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Message
+        </button>
+        <button id="tab-link" type="button" role="tab" aria-selected="false" data-mode="link" class="mode-tab min-h-[48px] px-sm rounded-sm bg-transparent text-text-secondary font-label text-label border border-transparent transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Link
+        </button>
+        <button id="tab-qr" type="button" role="tab" aria-selected="false" data-mode="qr" class="mode-tab min-h-[48px] px-sm rounded-sm bg-transparent text-text-secondary font-label text-label border border-transparent transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          QR
+        </button>
+      </div>
+
+      <!-- Mode 1: Message Input Panel -->
+      <section id="panel-message" role="tabpanel" aria-labelledby="tab-message" class="flex flex-col gap-sm">
+        <div class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs">
+            <label for="message-input" class="font-label text-label text-on-surface" data-design-text-token="label">
+              Message text
+            </label>
+            <button id="clear-message-btn" type="button" class="min-h-[48px] px-sm rounded-sm text-text-secondary font-label text-label hover:text-on-surface transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary hidden">
+              Clear
+            </button>
+          </div>
+
+          <textarea id="message-input" rows="5" placeholder="e.g. &#34;Congratulations! You won ₹50,000 cashback. Pay ₹499 processing fee to claim.desk@okaxis within 10 mins.&#34;" class="w-full rounded-sm bg-surface border border-glass-border px-md py-sm text-body-small text-on-surface placeholder:text-text-muted resize-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+
+          <div class="grid grid-cols-2 gap-xs">
+            <button id="paste-message-btn" type="button" class="min-h-[48px] px-sm rounded-sm bg-surface-raised border border-glass-border text-on-surface font-label text-label flex items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-rounded text-[18px] text-primary" aria-hidden="true">content_paste</span>
+              <span>Paste</span>
+            </button>
+            <button id="share-message-btn" type="button" class="min-h-[48px] px-sm rounded-sm bg-surface-raised border border-glass-border text-on-surface font-label text-label flex items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-rounded text-[18px] text-primary" aria-hidden="true">share</span>
+              <span>Android share</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 2: Link Input Panel -->
+      <section id="panel-link" role="tabpanel" aria-labelledby="tab-link" class="hidden flex-col gap-sm">
+        <div class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs">
+            <label for="link-input" class="font-label text-label text-on-surface" data-design-text-token="label">
+              Payment or web link
+            </label>
+            <button id="clear-link-btn" type="button" class="min-h-[48px] px-sm rounded-sm text-text-secondary font-label text-label hover:text-on-surface transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary hidden">
+              Clear
+            </button>
+          </div>
+
+          <input id="link-input" type="url" inputmode="url" placeholder="upi://pay?pa=... or https://..." class="w-full min-h-[48px] rounded-sm bg-surface border border-glass-border px-md py-sm text-body-small text-on-surface placeholder:text-text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+
+          <button id="paste-link-btn" type="button" class="w-full min-h-[48px] px-sm rounded-sm bg-surface-raised border border-glass-border text-on-surface font-label text-label flex items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[18px] text-primary" aria-hidden="true">content_paste</span>
+            <span>Paste link</span>
+          </button>
+
+          <p class="font-caption text-caption text-text-secondary" data-design-text-token="caption">
+            PAUSE inspects the link text and destination without opening it in a browser.
+          </p>
+        </div>
+      </section>
+
+      <!-- Mode 3: QR Input Panel -->
+      <section id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" class="hidden flex-col gap-sm">
+        <div class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-sm">
+          <p class="font-label text-label text-on-surface" data-design-text-token="label">
+            Choose a QR source
+          </p>
+
+          <button id="qr-scan-btn" type="button" class="w-full min-h-[56px] px-md py-sm rounded-md bg-surface-raised border border-glass-border text-on-surface flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-rounded text-[22px] text-primary shrink-0" aria-hidden="true">qr_code_scanner</span>
+              <div class="flex flex-col">
+                <span class="font-body-small text-body-small text-on-surface">Scan QR code</span>
+                <span class="font-caption text-caption text-text-muted">Inspect without launching payment</span>
+              </div>
+            </div>
+            <span class="material-symbols-rounded text-[20px] text-text-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button id="qr-gallery-btn" type="button" class="w-full min-h-[56px] px-md py-sm rounded-md bg-surface-raised border border-glass-border text-on-surface flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-rounded text-[22px] text-primary shrink-0" aria-hidden="true">photo_library</span>
+              <div class="flex flex-col">
+                <span class="font-body-small text-body-small text-on-surface">Upload from gallery</span>
+                <span class="font-caption text-caption text-text-muted">Screenshot or saved QR image</span>
+              </div>
+            </div>
+            <span class="material-symbols-rounded text-[20px] text-text-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <div id="qr-selected-chip" class="hidden rounded-sm bg-surface border border-glass-border px-md py-sm flex items-center justify-between gap-xs">
+            <div class="flex items-center gap-xs min-w-0">
+              <span class="material-symbols-rounded text-[18px] text-low shrink-0" aria-hidden="true">check_circle</span>
+              <span id="qr-selected-label" class="font-caption text-caption text-on-surface truncate"></span>
+            </div>
+            <button id="clear-qr-btn" type="button" class="min-h-[48px] px-xs font-label text-label text-text-secondary hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Clear
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Validation / Status Feedback -->
+      <div id="validation-banner" role="alert" class="hidden rounded-md bg-medium-surface border border-glass-border px-md py-sm flex items-start gap-xs">
+        <span class="material-symbols-rounded text-[18px] text-medium mt-0.5 shrink-0" aria-hidden="true">info</span>
+        <p id="validation-text" class="font-caption text-caption text-on-surface text-pretty"></p>
+      </div>
+
+      <!-- Consent & Offline Availability Notice -->
+      <section aria-label="Privacy and availability" class="rounded-lg bg-surface border border-glass-border p-md flex flex-col gap-xs">
+        <div class="flex items-start gap-xs">
+          <span class="material-symbols-rounded text-[18px] text-primary mt-0.5 shrink-0" aria-hidden="true">lock</span>
+          <p class="font-body-small text-body-small text-on-surface text-pretty" data-design-text-token="body-small">
+            Only the content you choose to share is analysed.
+          </p>
+        </div>
+        <p class="font-caption text-caption text-text-secondary text-pretty pl-xl" data-design-text-token="caption">
+          Pattern and UPI format checks work offline; link reputation checks require a connection.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Bottom CTA & Android Gesture Bar -->
+    <footer class="px-lg pt-xs pb-md flex flex-col gap-xs">
+      <!-- COMPONENT: button-primary -->
+      <button id="analyse-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Analyse</span>
+      </button>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xxs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let currentMode = 'message';
+      let qrSelected = '';
+
+      const tabs = document.querySelectorAll('.mode-tab');
+      const panels = {
+        message: document.getElementById('panel-message'),
+        link: document.getElementById('panel-link'),
+        qr: document.getElementById('panel-qr')
+      };
+
+      const messageInput = document.getElementById('message-input');
+      const clearMessageBtn = document.getElementById('clear-message-btn');
+      const pasteMessageBtn = document.getElementById('paste-message-btn');
+      const shareMessageBtn = document.getElementById('share-message-btn');
+
+      const linkInput = document.getElementById('link-input');
+      const clearLinkBtn = document.getElementById('clear-link-btn');
+      const pasteLinkBtn = document.getElementById('paste-link-btn');
+
+      const qrScanBtn = document.getElementById('qr-scan-btn');
+      const qrGalleryBtn = document.getElementById('qr-gallery-btn');
+      const qrSelectedChip = document.getElementById('qr-selected-chip');
+      const qrSelectedLabel = document.getElementById('qr-selected-label');
+      const clearQrBtn = document.getElementById('clear-qr-btn');
+
+      const validationBanner = document.getElementById('validation-banner');
+      const validationText = document.getElementById('validation-text');
+      const analyseBtn = document.getElementById('analyse-btn');
+
+      function hideValidation() {
+        validationBanner.classList.add('hidden');
+      }
+
+      function showValidation(msg) {
+        validationText.textContent = msg;
+        validationBanner.classList.remove('hidden');
+      }
+
+      function switchMode(mode) {
+        currentMode = mode;
+        hideValidation();
+        tabs.forEach(function (tab) {
+          const isActive = tab.getAttribute('data-mode') === mode;
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          tab.classList.toggle('bg-surface-raised', isActive);
+          tab.classList.toggle('text-on-surface', isActive);
+          tab.classList.toggle('border-glass-border', isActive);
+          tab.classList.toggle('bg-transparent', !isActive);
+          tab.classList.toggle('text-text-secondary', !isActive);
+          tab.classList.toggle('border-transparent', !isActive);
+        });
+        Object.keys(panels).forEach(function (key) {
+          if (key === mode) {
+            panels[key].classList.remove('hidden');
+            panels[key].classList.add('flex');
+          } else {
+            panels[key].classList.add('hidden');
+            panels[key].classList.remove('flex');
+          }
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          switchMode(tab.getAttribute('data-mode'));
+        });
+      });
+
+      function syncClearButtons() {
+        clearMessageBtn.classList.toggle('hidden', messageInput.value.trim().length === 0);
+        clearLinkBtn.classList.toggle('hidden', linkInput.value.trim().length === 0);
+      }
+
+      messageInput.addEventListener('input', function () {
+        hideValidation();
+        syncClearButtons();
+      });
+
+      linkInput.addEventListener('input', function () {
+        hideValidation();
+        syncClearButtons();
+      });
+
+      pasteMessageBtn.addEventListener('click', function () {
+        messageInput.value = 'Congratulations! You won ₹50,000 cashback. Pay ₹499 processing fee first to claim.desk@okaxis within 10 minutes or reward expires.';
+        hideValidation();
+        syncClearButtons();
+      });
+
+      shareMessageBtn.addEventListener('click', function () {
+        messageInput.value = 'Urgent: Your electricity connection will be disconnected tonight. Verify by paying ₹12 to helpdesk.pay@ybl immediately.';
+        hideValidation();
+        syncClearButtons();
+      });
+
+      clearMessageBtn.addEventListener('click', function () {
+        messageInput.value = '';
+        hideValidation();
+        syncClearButtons();
+        messageInput.focus();
+      });
+
+      pasteLinkBtn.addEventListener('click', function () {
+        linkInput.value = 'upi://pay?pa=claim.desk@okaxis&pn=Cashback%20Desk&am=499';
+        hideValidation();
+        syncClearButtons();
+      });
+
+      clearLinkBtn.addEventListener('click', function () {
+        linkInput.value = '';
+        hideValidation();
+        syncClearButtons();
+        linkInput.focus();
+      });
+
+      qrScanBtn.addEventListener('click', function () {
+        qrSelected = 'Scanned QR · claim.desk@okaxis (₹499)';
+        qrSelectedLabel.textContent = qrSelected;
+        qrSelectedChip.classList.remove('hidden');
+        hideValidation();
+      });
+
+      qrGalleryBtn.addEventListener('click', function () {
+        qrSelected = 'Screenshot_20261223.png · QR detected';
+        qrSelectedLabel.textContent = qrSelected;
+        qrSelectedChip.classList.remove('hidden');
+        hideValidation();
+      });
+
+      clearQrBtn.addEventListener('click', function () {
+        qrSelected = '';
+        qrSelectedChip.classList.add('hidden');
+        hideValidation();
+      });
+
+      analyseBtn.addEventListener('click', function () {
+        if (currentMode === 'message') {
+          if (messageInput.value.trim().length === 0) {
+            showValidation('Paste a message or use Android share before analysing.');
+            return;
+          }
+          validationText.innerHTML = 'Message ready for review. <a href="../scam-checker-result/ScamCheckerResult.html" class="underline text-primary font-label">Open analysis result</a>';
+          validationBanner.classList.remove('hidden');
+        } else if (currentMode === 'link') {
+          const val = linkInput.value.trim();
+          if (val.length === 0) {
+            showValidation('Paste a UPI link or web URL to inspect.');
+            return;
+          }
+          if (!/^((upi:\/\/)|(https?:\/\/))/i.test(val)) {
+            showValidation('Unsupported link format. Only upi:// or http(s):// links can be inspected.');
+            return;
+          }
+          validationText.innerHTML = 'Link inspected safely. <a href="../qr-safety-analysis/QrSafetyAnalysis.html" class="underline text-primary font-label">Open link analysis</a>';
+          validationBanner.classList.remove('hidden');
+        } else {
+          if (!qrSelected) {
+            showValidation('Scan a QR code or choose a saved image to analyse.');
+            return;
+          }
+          validationText.innerHTML = 'QR payload decoded. <a href="../qr-safety-analysis/QrSafetyAnalysis.html" class="underline text-primary font-label">Open QR analysis</a>';
+          validationBanner.classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

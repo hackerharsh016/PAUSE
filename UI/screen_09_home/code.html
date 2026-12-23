@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 90% 4%, rgba(25, 60, 66, 0.58) 0%, rgba(9, 20, 25, 0) 56%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.9) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android System Status Bar Inset -->
+    <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+      <span class="font-label text-caption tabular-nums text-on-surface">9:41</span>
+      <div class="flex items-center gap-xs">
+        <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+        <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+        <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Top App Bar -->
+    <header class="px-lg pt-xs pb-md flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-xs min-h-[48px] pr-sm rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="PAUSE Safe Pay home">
+        <span class="inline-flex items-center justify-center gap-xxs w-6 h-6 rounded-xs bg-low-surface border border-glass-border" aria-hidden="true">
+          <span class="w-xxs h-sm rounded-pill bg-primary"></span>
+          <span class="w-xxs h-sm rounded-pill bg-primary"></span>
+        </span>
+        <span class="font-h1 text-h1 text-on-surface" data-design-text-token="h1">pause.</span>
+      </a>
+
+      <div class="flex items-center gap-xs">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications, 1 unread" class="relative w-[48px] h-[48px] rounded-pill bg-glass backdrop-blur-md border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-sm right-sm w-xs h-xs rounded-pill bg-primary" aria-hidden="true"></span>
+        </button>
+
+        <!-- COMPONENT: avatar-editable -->
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Open profile for Kavya" class="w-[48px] h-[48px] rounded-pill bg-secondary border border-glass-border flex items-center justify-center text-primary transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-label text-label text-primary" data-design-text-token="label">K</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="px-lg flex-1 flex flex-col gap-lg pb-[120px]">
+
+      <!-- Compact Protection Status -->
+      <section aria-label="Protection status">
+        <div class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-low-surface border border-glass-border">
+          <span class="material-symbols-rounded text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label text-primary" data-design-text-token="label">PAUSE Intelligence active</span>
+        </div>
+      </section>
+
+      <!-- Large Asymmetric Smoked-Glass Scan & Pay Tile + Four Quick Send Targets -->
+      <section aria-label="Pay someone" class="flex flex-col gap-md">
+        <!-- COMPONENT: card-interactive -->
+        <a href="#scan-pay" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[132px] rounded-xl bg-glass backdrop-blur-md border border-glass-border p-lg flex items-center justify-between gap-md shadow-[0_8px_24px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(216,242,233,0.14)] transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="flex flex-col justify-between gap-sm">
+            <div class="flex flex-col gap-xxs">
+              <h1 class="font-h1 text-h1 text-on-surface" data-design-text-token="h1">Scan &amp; Pay</h1>
+              <p class="font-body text-body-small text-text-secondary text-pretty" data-design-text-token="body-small">
+                Scan any UPI QR code before opening your payment app
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-xxs text-primary">
+              <span class="font-label text-label text-primary" data-design-text-token="label">Open camera</span>
+              <span class="material-symbols-rounded text-[18px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+
+          <div class="w-[72px] h-[72px] rounded-lg bg-low-surface border border-glass-border flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded text-[34px] text-primary" aria-hidden="true">qr_code_scanner</span>
+          </div>
+        </a>
+
+        <!-- Four Equal Touch Targets: UPI ID, Contacts, Number, Recent -->
+        <div class="grid grid-cols-4 gap-xs" role="group" aria-label="Other payment routes">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[76px] px-xs py-sm rounded-md bg-glass backdrop-blur-md border border-glass-border text-on-surface flex flex-col items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[22px] text-primary" aria-hidden="true">alternate_email</span>
+            <span class="font-label text-caption text-on-surface" data-design-text-token="caption">UPI ID</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[76px] px-xs py-sm rounded-md bg-glass backdrop-blur-md border border-glass-border text-on-surface flex flex-col items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[22px] text-primary" aria-hidden="true">contacts</span>
+            <span class="font-label text-caption text-on-surface" data-design-text-token="caption">Contacts</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[76px] px-xs py-sm rounded-md bg-glass backdrop-blur-md border border-glass-border text-on-surface flex flex-col items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[22px] text-primary" aria-hidden="true">dialpad</span>
+            <span class="font-label text-caption text-on-surface" data-design-text-token="caption">Number</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[76px] px-xs py-sm rounded-md bg-glass backdrop-blur-md border border-glass-border text-on-surface flex flex-col items-center justify-center gap-xs transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[22px] text-primary" aria-hidden="true">history</span>
+            <span class="font-label text-caption text-on-surface" data-design-text-token="caption">Recent</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent Receivers (Horizontal Scroll) -->
+      <section aria-label="Recent receivers" class="flex flex-col gap-sm">
+        <div class="flex items-baseline justify-between gap-sm">
+          <h2 class="font-h2 text-h2 text-on-surface" data-design-text-token="h2">Recent receivers</h2>
+          <span class="font-caption text-caption text-text-muted" data-design-text-token="caption">PAUSE history</span>
+        </div>
+
+        <div class="flex items-start gap-md overflow-x-auto no-scrollbar pb-xxs">
+          <button type="button" class="min-w-[64px] min-h-[76px] flex flex-col items-center gap-xs shrink-0 rounded-sm p-xxs hover:bg-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <!-- COMPONENT: avatar-initials -->
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Amit" class="w-[52px] h-[52px] rounded-pill bg-surface-raised border border-glass-border flex items-center justify-center text-on-surface">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">AM</span>
+            </div>
+            <span class="font-body text-body-small text-on-surface" data-design-text-token="body-small">Amit</span>
+          </button>
+
+          <button type="button" class="min-w-[64px] min-h-[76px] flex flex-col items-center gap-xs shrink-0 rounded-sm p-xxs hover:bg-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Aai" class="w-[52px] h-[52px] rounded-pill bg-surface-raised border border-glass-border flex items-center justify-center text-on-surface">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">AA</span>
+            </div>
+            <span class="font-body text-body-small text-on-surface" data-design-text-token="body-small">Aai</span>
+          </button>
+
+          <button type="button" class="min-w-[64px] min-h-[76px] flex flex-col items-center gap-xs shrink-0 rounded-sm p-xxs hover:bg-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Rahul" class="w-[52px] h-[52px] rounded-pill bg-surface-raised border border-glass-border flex items-center justify-center text-on-surface">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">RA</span>
+            </div>
+            <span class="font-body text-body-small text-on-surface" data-design-text-token="body-small">Rahul</span>
+          </button>
+
+          <button type="button" class="min-w-[64px] min-h-[76px] flex flex-col items-center gap-xs shrink-0 rounded-sm p-xxs hover:bg-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Priya" class="w-[52px] h-[52px] rounded-pill bg-surface-raised border border-glass-border flex items-center justify-center text-on-surface">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">PR</span>
+            </div>
+            <span class="font-body text-body-small text-on-surface" data-design-text-token="body-small">Priya</span>
+          </button>
+
+          <button type="button" class="min-w-[64px] min-h-[76px] flex flex-col items-center gap-xs shrink-0 rounded-sm p-xxs hover:bg-glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Vikram" class="w-[52px] h-[52px] rounded-pill bg-surface-raised border border-glass-border flex items-center justify-center text-on-surface">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">VI</span>
+            </div>
+            <span class="font-body text-body-small text-on-surface" data-design-text-token="body-small">Vikram</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Guardian Status Row & Contextual Safety Tip -->
+      <section aria-label="Guardian and safety guidance" class="flex flex-col gap-md">
+        <!-- One Guardian Status Row -->
+        <!-- COMPONENT: card-interactive-2 -->
+        <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[64px] rounded-lg bg-glass backdrop-blur-md border border-glass-border px-md py-sm flex items-center justify-between gap-sm transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="flex items-center gap-sm">
+            <div class="w-[40px] h-[40px] rounded-pill bg-low-surface border border-glass-border flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px] text-primary" aria-hidden="true">supervisor_account</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">Guardian: Meera</span>
+              <span class="font-body text-body-small text-text-secondary" data-design-text-token="body-small">Advisory alerts ready on high-risk drafts</span>
+            </div>
+          </div>
+          <span class="material-symbols-rounded text-[20px] text-text-muted shrink-0" aria-hidden="true">chevron_right</span>
+        </div>
+
+        <!-- One Contextual Safety Tip -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-surface border border-glass-border p-md flex items-start gap-sm">
+          <span class="material-symbols-rounded text-[20px] text-primary mt-xxs shrink-0" aria-hidden="true">lightbulb</span>
+          <div class="flex flex-col gap-xxs">
+            <h3 class="font-label text-label text-on-surface" data-design-text-token="label">Safety tip</h3>
+            <p class="font-body text-body-small text-text-secondary text-pretty" data-design-text-token="body-small">
+              You never enter a UPI PIN inside PAUSE. Final payment always happens in your installed UPI app.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Four-Tab Glass Navigation + Android Gesture Inset -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-lg pb-sm pt-xs pointer-events-none z-30">
+      <!-- COMPONENT: tabs-with-icon -->
+      <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="pointer-events-auto w-full h-[72px] rounded-xl bg-surface/90 backdrop-blur-lg border border-glass-border px-xs flex items-center justify-around shadow-[0_8px_24px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(216,242,233,0.14)]">
+        <a href="#home" aria-current="page" class="min-w-[64px] min-h-[48px] px-sm py-xs rounded-lg bg-low-surface text-primary flex flex-col items-center justify-center gap-xxs focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-caption text-caption text-primary" data-design-text-token="caption">Home</span>
+        </a>
+        <a href="#activity" class="min-w-[64px] min-h-[48px] px-sm py-xs rounded-lg text-text-muted flex flex-col items-center justify-center gap-xxs hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">receipt_long</span>
+          <span class="font-caption text-caption text-text-muted" data-design-text-token="caption">Activity</span>
+        </a>
+        <a href="#safety" class="min-w-[64px] min-h-[48px] px-sm py-xs rounded-lg text-text-muted flex flex-col items-center justify-center gap-xxs hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">verified_user</span>
+          <span class="font-caption text-caption text-text-muted" data-design-text-token="caption">Safety</span>
+        </a>
+        <a href="#profile" class="min-w-[64px] min-h-[48px] px-sm py-xs rounded-lg text-text-muted flex flex-col items-center justify-center gap-xxs hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">person</span>
+          <span class="font-caption text-caption text-text-muted" data-design-text-token="caption">Profile</span>
+        </a>
+      </nav>
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="w-full flex justify-center pt-xs" aria-hidden="true">
+        <div class="w-[108px] h-[4px] rounded-pill bg-text-muted/40"></div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

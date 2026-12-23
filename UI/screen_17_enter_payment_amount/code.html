@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Enter Payment Amount</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 90% 4%, rgba(25, 60, 66, 0.58) 0%, rgba(9, 20, 25, 0) 56%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.92) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Section: Status Bar + Child Header + Receiver + Hero Amount -->
+    <div class="flex flex-col">
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:41</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Screen Header -->
+      <header class="px-lg pt-xxs pb-sm flex items-center justify-between gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="w-[48px] h-[48px] rounded-pill bg-glass backdrop-blur-md border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 class="font-h2 text-h2 text-on-surface" data-design-text-token="h2">Enter amount</h1>
+
+        <div class="w-[48px] h-[48px]" aria-hidden="true"></div>
+      </header>
+
+      <!-- Receiver Summary -->
+      <section aria-label="Receiver details" class="px-lg pb-md">
+        <div class="w-full rounded-lg bg-glass backdrop-blur-md border border-glass-border px-md py-sm flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <!-- COMPONENT: avatar-initials -->
+            <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Amit Sharma" class="w-[48px] h-[48px] rounded-pill bg-surface-raised border border-glass-border flex items-center justify-center text-on-surface shrink-0">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">AM</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="font-body text-body text-on-surface" data-design-text-token="body">Amit Sharma</span>
+                <span class="font-caption text-caption text-primary px-xs py-xxs rounded-pill bg-low-surface border border-glass-border" data-design-text-token="caption">Recent</span>
+              </div>
+              <span class="font-body text-body-small text-text-secondary break-all" data-design-text-token="body-small">amit.sharma@okicici</span>
+            </div>
+          </div>
+
+          <button type="button" id="edit-receiver-btn" aria-label="Change receiver" class="min-w-[48px] min-h-[48px] px-xs rounded-sm text-text-secondary flex items-center justify-center gap-xxs transition-colors duration-press ease-press hover:bg-surface-raised hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+            <span class="material-symbols-rounded text-[18px]" aria-hidden="true">edit</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Hero Amount Display -->
+      <section aria-label="Payment amount" class="px-lg py-sm flex flex-col items-center justify-center gap-xs">
+        <div id="amount-display" class="font-amount text-amount tabular-nums text-on-surface text-center" data-design-text-token="amount" aria-live="polite">₹25,000</div>
+
+        <!-- Inline Error (shown when amount is zero or invalid) -->
+        <div id="amount-error" hidden role="alert" class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-high-surface border border-glass-border text-high">
+          <span class="material-symbols-rounded text-[18px] text-high" aria-hidden="true">error</span>
+          <span class="font-body text-body-small text-high" data-design-text-token="body-small">Enter an amount of ₹1 or more</span>
+        </div>
+
+        <!-- Optional Note Input -->
+        <div class="w-full pt-xs">
+          <label for="payment-note" class="sr-only">Optional payment note</label>
+          <input id="payment-note" type="text" maxlength="40" placeholder="Add a note (optional)" class="w-full min-h-[48px] px-md py-sm rounded-md bg-surface border border-glass-border font-body text-body-small text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-0 focus:outline-none">
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Section: Provider Picker + 3x4 Amount Keypad + Sticky CTA -->
+    <div class="px-lg pb-md flex flex-col gap-md">
+
+      <!-- Selected Payment Provider Row -->
+      <section aria-label="Payment provider">
+        <!-- COMPONENT: card-interactive-2 -->
+        <button type="button" id="provider-picker-btn" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full min-h-[56px] rounded-lg bg-glass backdrop-blur-md border border-glass-border px-md py-sm flex items-center justify-between gap-sm transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="flex items-center gap-sm">
+            <div class="w-[40px] h-[40px] rounded-sm bg-surface-raised border border-glass-border flex items-center justify-center shrink-0">
+              <span class="material-symbols-rounded text-[20px] text-primary" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label text-on-surface" data-design-text-token="label">Google Pay</span>
+              <span class="font-caption text-caption text-text-secondary" data-design-text-token="caption">Installed UPI app</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-xxs text-primary shrink-0">
+            <span class="font-label text-label text-primary" data-design-text-token="label">Change</span>
+            <span class="material-symbols-rounded text-[18px]" aria-hidden="true">chevron_right</span>
+          </div>
+        </button>
+      </section>
+
+      <!-- Custom 3x4 Glass Amount Keypad (Not a PIN keypad) -->
+      <section aria-label="Amount keypad">
+        <div class="grid grid-cols-3 gap-xs" id="amount-keypad">
+          <button type="button" data-key="1" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">1</button>
+          <button type="button" data-key="2" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">2</button>
+          <button type="button" data-key="3" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">3</button>
+
+          <button type="button" data-key="4" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">4</button>
+          <button type="button" data-key="5" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">5</button>
+          <button type="button" data-key="6" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">6</button>
+
+          <button type="button" data-key="7" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">7</button>
+          <button type="button" data-key="8" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">8</button>
+          <button type="button" data-key="9" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">9</button>
+
+          <button type="button" data-key="." aria-label="Decimal point" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">.</button>
+          <button type="button" data-key="0" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">0</button>
+          <button type="button" data-key="backspace" aria-label="Delete digit" class="min-h-[56px] rounded-md bg-glass backdrop-blur-md border border-glass-border text-on-surface flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.97] hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">backspace</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sticky Jade Pay CTA + Risk Check Caption -->
+      <footer class="flex flex-col items-center gap-xs">
+        <!-- COMPONENT: button-primary -->
+        <button id="pay-cta-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body tabular-nums border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span id="pay-cta-label" data-design-text-token="body">Pay ₹25,000</span>
+        </button>
+
+        <p id="risk-check-caption" class="inline-flex items-start justify-center gap-xs font-caption text-caption text-text-muted text-center" data-design-text-token="caption">
+          <span class="material-symbols-rounded text-[16px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span>Protected by PAUSE Intelligence · Risk check runs before handoff.</span>
+        </p>
+
+        <!-- Android Gesture Navigation Bar Inset -->
+        <div class="w-full flex justify-center pt-xs" aria-hidden="true">
+          <div class="w-[108px] h-[4px] rounded-pill bg-text-muted/40"></div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var rawValue = '25000';
+      var amountDisplay = document.getElementById('amount-display');
+      var amountError = document.getElementById('amount-error');
+      var payBtn = document.getElementById('pay-cta-btn');
+      var payLabel = document.getElementById('pay-cta-label');
+      var riskCaption = document.getElementById('risk-check-caption');
+      var keypad = document.getElementById('amount-keypad');
+
+      function formatIndianAmount(val) {
+        if (!val || val === '0') return '₹0';
+        var parts = val.split('.');
+        var intPart = parts[0] || '0';
+        var num = Number(intPart);
+        var formattedInt = isNaN(num) ? '0' : num.toLocaleString('en-IN');
+        if (parts.length > 1) {
+          return '₹' + formattedInt + '.' + parts[1];
+        }
+        return '₹' + formattedInt;
+      }
+
+      function syncUI() {
+        var numeric = parseFloat(rawValue);
+        var isValid = !isNaN(numeric) && numeric >= 1 && numeric <= 100000;
+        var formatted = formatIndianAmount(rawValue);
+        amountDisplay.textContent = formatted;
+
+        if (!isValid) {
+          amountError.hidden = false;
+          payBtn.disabled = true;
+          payBtn.classList.remove('bg-primary', 'text-on-primary', 'border-glass-border');
+          payBtn.classList.add('bg-disabled', 'text-on-disabled', 'cursor-not-allowed');
+          payLabel.textContent = numeric > 100000 ? 'Limit ₹1,00,000' : 'Enter amount';
+        } else {
+          amountError.hidden = true;
+          payBtn.disabled = false;
+          payBtn.classList.remove('bg-disabled', 'text-on-disabled', 'cursor-not-allowed');
+          payBtn.classList.add('bg-primary', 'text-on-primary', 'border-glass-border');
+          payLabel.textContent = 'Pay ' + formatted;
+        }
+      }
+
+      keypad.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-key]');
+        if (!btn) return;
+        var key = btn.getAttribute('data-key');
+
+        if (key === 'backspace') {
+          rawValue = rawValue.length > 1 ? rawValue.slice(0, -1) : '0';
+        } else if (key === '.') {
+          if (rawValue.indexOf('.') === -1) {
+            rawValue = rawValue + '.';
+          }
+        } else {
+          if (rawValue === '0') {
+            rawValue = key;
+          } else {
+            var parts = rawValue.split('.');
+            if (parts.length > 1 && parts[1].length >= 2) return;
+            if (parts[0].length >= 6 && parts.length === 1) return;
+            rawValue = rawValue + key;
+          }
+        }
+        syncUI();
+      });
+
+      payBtn.addEventListener('click', function () {
+        if (payBtn.disabled) return;
+        riskCaption.textContent = 'Draft locked — running local risk check before handoff...';
+      });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

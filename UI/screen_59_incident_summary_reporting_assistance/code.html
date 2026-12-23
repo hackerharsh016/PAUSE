@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Incident Summary &amp; Reporting</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:54</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between gap-xs">
+        <!-- COMPONENT: button-icon -->
+        <a href="../emergency-assistance/EmergencyAssistance.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to emergency support" class="w-[48px] h-[48px] shrink-0 rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-h2 text-h2 text-on-surface truncate text-center" data-design-text-token="h2">
+          Prepare an incident summary
+        </h1>
+        <div class="w-[48px] h-[48px] shrink-0" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-lg pt-xs pb-md flex-1 flex flex-col gap-md">
+
+      <!-- Associated PAUSE Draft Card -->
+      <section aria-label="Associated PAUSE draft" class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span class="font-label text-label text-text-secondary">PAUSE draft reference</span>
+          <span class="font-caption text-caption text-text-muted tabular-nums">Today, 9:48 AM</span>
+        </div>
+
+        <dl class="divide-y divide-glass-border">
+          <div class="py-xs flex items-center justify-between gap-sm">
+            <dt class="font-caption text-caption text-text-muted">Requested amount</dt>
+            <dd class="font-body-small text-body-small text-on-surface tabular-nums">₹25,000</dd>
+          </div>
+          <div class="py-xs flex items-center justify-between gap-sm">
+            <dt class="font-caption text-caption text-text-muted">Receiver ID</dt>
+            <dd id="preview-receiver" class="font-body-small text-body-small text-primary">r***a@okicici</dd>
+          </div>
+          <div class="pt-xs flex items-start justify-between gap-sm">
+            <dt class="font-caption text-caption text-text-muted shrink-0">Risk reasons</dt>
+            <dd class="font-caption text-caption text-text-secondary text-right">New receiver · Active call · High amount</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Masking & Sharing Scope Controls -->
+      <section aria-label="Privacy and sharing scope" class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-sm">
+        <label class="min-h-[48px] flex items-center justify-between gap-sm cursor-pointer">
+          <div class="flex flex-col">
+            <span class="font-body-small text-body-small text-on-surface">Mask sensitive IDs in export</span>
+            <span class="font-caption text-caption text-text-muted">Hides full UPI ID and phone number</span>
+          </div>
+          <input id="mask-toggle" type="checkbox" checked class="w-5 h-5 rounded-xs bg-surface border-outline text-primary focus:ring-2 focus:ring-primary">
+        </label>
+
+        <div class="flex flex-col gap-xs border-t border-glass-border pt-sm">
+          <span class="font-caption text-caption text-text-secondary">Include in shared summary</span>
+          <div class="flex flex-wrap gap-xs">
+            <button type="button" aria-pressed="true" class="scope-chip min-h-[48px] px-sm rounded-pill bg-surface-raised text-on-surface font-caption text-caption border border-glass-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Draft details
+            </button>
+            <button type="button" aria-pressed="true" class="scope-chip min-h-[48px] px-sm rounded-pill bg-surface-raised text-on-surface font-caption text-caption border border-glass-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              Risk reasons
+            </button>
+            <button type="button" aria-pressed="true" class="scope-chip min-h-[48px] px-sm rounded-pill bg-surface-raised text-on-surface font-caption text-caption border border-glass-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              My notes
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editable Description -->
+      <section class="flex flex-col gap-xs">
+        <label for="incident-notes" class="font-label text-label text-on-surface" data-design-text-token="label">
+          What happened (optional)
+        </label>
+        <textarea id="incident-notes" rows="3" placeholder="Describe who contacted you and what they asked for..." class="w-full rounded-md bg-surface border border-glass-border px-md py-sm text-body-small text-on-surface placeholder:text-text-muted resize-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Caller claimed to be from courier support and asked for ₹25,000 while on a voice call.</textarea>
+      </section>
+
+      <!-- Official Complaint Disclaimer -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Official complaint notice" class="rounded-lg bg-surface border border-glass-border border-l-2 border-l-medium p-md flex items-start gap-sm">
+        <span class="material-symbols-rounded text-[18px] text-medium mt-0.5 shrink-0" aria-hidden="true">info</span>
+        <div class="flex flex-col gap-xxs">
+          <p class="font-caption text-caption text-on-surface text-pretty">
+            This summary is not an official complaint until submitted to the relevant authority.
+          </p>
+          <p class="font-caption text-caption text-text-muted text-pretty">
+            Stored locally on your device unless you choose to export or share it.
+          </p>
+        </div>
+      </section>
+
+      <div id="export-status" role="status" class="hidden rounded-md bg-low-surface border border-glass-border px-md py-sm flex items-start gap-xs">
+        <span class="material-symbols-rounded text-[18px] text-low mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+        <p id="export-status-text" class="font-caption text-caption text-on-surface text-pretty"></p>
+      </div>
+
+    </main>
+
+    <!-- Bottom Actions & Android Gesture Bar -->
+    <footer class="px-lg pt-xs pb-md flex flex-col gap-xs">
+      <!-- COMPONENT: button-primary -->
+      <button id="export-share-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Export / share summary</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button id="open-official-portal-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[52px] px-lg py-md rounded-md bg-surface-raised text-on-surface font-body text-body border border-glass-border transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Open official portal</span>
+      </button>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xxs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const maskToggle = document.getElementById('mask-toggle');
+      const previewReceiver = document.getElementById('preview-receiver');
+      const scopeChips = document.querySelectorAll('.scope-chip');
+      const exportStatus = document.getElementById('export-status');
+      const exportStatusText = document.getElementById('export-status-text');
+
+      maskToggle.addEventListener('change', function () {
+        previewReceiver.textContent = maskToggle.checked ? 'r***a@okicici' : 'rahul.verma@okicici';
+      });
+
+      scopeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const active = chip.getAttribute('aria-pressed') === 'true';
+          const next = !active;
+          chip.setAttribute('aria-pressed', next ? 'true' : 'false');
+          chip.classList.toggle('bg-surface-raised', next);
+          chip.classList.toggle('text-on-surface', next);
+          chip.classList.toggle('bg-glass', !next);
+          chip.classList.toggle('text-text-secondary', !next);
+        });
+      });
+
+      document.getElementById('export-share-btn').addEventListener('click', function () {
+        const maskedLabel = maskToggle.checked ? 'with masked IDs' : 'with unmasked IDs';
+        exportStatusText.textContent = 'Summary prepared (' + maskedLabel + ') for Android native share.';
+        exportStatus.classList.remove('hidden');
+      });
+
+      document.getElementById('open-official-portal-btn').addEventListener('click', function () {
+        exportStatusText.textContent = 'Ready to open cybercrime.gov.in in your browser to submit an official report.';
+        exportStatus.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

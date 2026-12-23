@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Receivers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:41</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-[48px] h-[48px] rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 class="font-h2 text-h2 text-on-surface" data-design-text-token="h2">Receivers</h1>
+
+        <div class="w-[48px] h-[48px]" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-lg pt-xs pb-md flex-1 flex flex-col gap-md">
+
+      <!-- Search Field -->
+      <div class="min-h-[48px] px-md rounded-lg bg-glass backdrop-blur-md border border-glass-border flex items-center gap-sm focus-within:border-primary">
+        <span class="material-symbols-rounded text-[20px] text-text-muted shrink-0" aria-hidden="true">search</span>
+        <input id="receiver-search" type="search" placeholder="Search name or UPI ID" aria-label="Search receivers" class="w-full bg-transparent border-0 p-0 font-body-small text-body-small text-on-surface placeholder:text-text-muted focus:ring-0 focus:outline-none">
+      </div>
+
+      <!-- Two Understated Segmented Tabs: Recent & Saved -->
+      <div role="tablist" aria-label="Receiver filter" class="grid grid-cols-2 gap-xxs p-xxs rounded-lg bg-glass border border-glass-border">
+        <button type="button" role="tab" aria-selected="true" data-tab="recent" class="seg-tab min-h-[48px] rounded-md bg-surface-raised text-on-surface font-label text-label flex items-center justify-center transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="label">Recent</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="saved" class="seg-tab min-h-[48px] rounded-md text-text-secondary font-label text-label flex items-center justify-center transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="label">Saved</span>
+        </button>
+      </div>
+
+      <!-- Receiver Rows -->
+      <div id="receivers-list" class="divide-y divide-glass-border border-y border-glass-border">
+
+        <!-- Row 1 -->
+        <div class="receiver-item py-sm flex items-center justify-between gap-xs" data-group="recent saved" data-search="amit sharma amit.sharma@okicici">
+          <button type="button" class="flex-1 min-h-[52px] flex items-center gap-sm text-left min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-pill bg-surface border border-glass-border flex items-center justify-center font-label text-label text-on-surface shrink-0">A</div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="font-body-small text-body-small text-on-surface truncate" data-design-text-token="body-small">Amit Sharma</span>
+                <span class="font-caption text-caption text-text-muted tabular-nums shrink-0" data-design-text-token="caption">20 Dec</span>
+              </div>
+              <span class="font-caption text-caption text-text-muted truncate" data-design-text-token="caption">amit.sharma@okicici · Saved by you</span>
+            </div>
+          </button>
+          <button type="button" aria-label="Options for Amit Sharma" class="w-[48px] h-[48px] rounded-pill text-text-muted flex items-center justify-center shrink-0 hover:bg-glass hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="receiver-item py-sm flex items-center justify-between gap-xs" data-group="recent" data-search="rahul rahul@example">
+          <button type="button" class="flex-1 min-h-[52px] flex items-center gap-sm text-left min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-pill bg-surface border border-glass-border flex items-center justify-center font-label text-label text-on-surface shrink-0">R</div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="font-body-small text-body-small text-on-surface truncate" data-design-text-token="body-small">Rahul</span>
+                <span class="font-caption text-caption text-text-muted tabular-nums shrink-0" data-design-text-token="caption">19 Dec</span>
+              </div>
+              <span class="font-caption text-caption text-text-muted truncate" data-design-text-token="caption">rahul@example · Entered by you</span>
+            </div>
+          </button>
+          <button type="button" aria-label="Options for Rahul" class="w-[48px] h-[48px] rounded-pill text-text-muted flex items-center justify-center shrink-0 hover:bg-glass hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="receiver-item py-sm flex items-center justify-between gap-xs" data-group="recent saved" data-search="aai aai.deshmukh@oksbi">
+          <button type="button" class="flex-1 min-h-[52px] flex items-center gap-sm text-left min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-pill bg-surface border border-glass-border flex items-center justify-center font-label text-label text-on-surface shrink-0">A</div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="font-body-small text-body-small text-on-surface truncate" data-design-text-token="body-small">Aai</span>
+                <span class="font-caption text-caption text-text-muted tabular-nums shrink-0" data-design-text-token="caption">16 Dec</span>
+              </div>
+              <span class="font-caption text-caption text-text-muted truncate" data-design-text-token="caption">aai.deshmukh@oksbi · Saved by you</span>
+            </div>
+          </button>
+          <button type="button" aria-label="Options for Aai" class="w-[48px] h-[48px] rounded-pill text-text-muted flex items-center justify-center shrink-0 hover:bg-glass hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="receiver-item py-sm flex items-center justify-between gap-xs" data-group="saved" data-search="priya nair priya.nair@okhdfcbank">
+          <button type="button" class="flex-1 min-h-[52px] flex items-center gap-sm text-left min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div class="w-10 h-10 rounded-pill bg-surface border border-glass-border flex items-center justify-center font-label text-label text-on-surface shrink-0">P</div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-xs">
+                <span class="font-body-small text-body-small text-on-surface truncate" data-design-text-token="body-small">Priya Nair</span>
+                <span class="font-caption text-caption text-text-muted tabular-nums shrink-0" data-design-text-token="caption">11 Dec</span>
+              </div>
+              <span class="font-caption text-caption text-text-muted truncate" data-design-text-token="caption">priya.nair@okhdfcbank · From QR</span>
+            </div>
+          </button>
+          <button type="button" aria-label="Options for Priya Nair" class="w-[48px] h-[48px] rounded-pill text-text-muted flex items-center justify-center shrink-0 hover:bg-glass hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">more_vert</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Empty State (Shown when search yields no match) -->
+      <div id="empty-state" class="hidden rounded-xl bg-glass border border-glass-border p-lg text-center flex-col items-center gap-xs">
+        <span class="material-symbols-rounded text-[24px] text-text-muted" aria-hidden="true">person_search</span>
+        <p class="font-body-small text-body-small text-on-surface" data-design-text-token="body-small">No matching receivers</p>
+        <p class="font-caption text-caption text-text-muted text-pretty" data-design-text-token="caption">
+          Save a receiver when reviewing a payment, or tap Add UPI ID below.
+        </p>
+      </div>
+
+      <p class="font-caption text-caption text-text-muted text-pretty px-xxs" data-design-text-token="caption">
+        Request history is local to PAUSE and does not confirm a bank-verified payee.
+      </p>
+
+    </main>
+
+    <!-- Bottom Add UPI ID CTA & Android Gesture Bar -->
+    <footer class="px-lg pt-sm pb-md flex flex-col gap-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Add UPI ID</span>
+      </button>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let currentTab = 'recent';
+      const tabs = document.querySelectorAll('.seg-tab');
+      const items = document.querySelectorAll('.receiver-item');
+      const searchInput = document.getElementById('receiver-search');
+      const emptyState = document.getElementById('empty-state');
+
+      function filterRows() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        items.forEach(function (item) {
+          const groups = (item.getAttribute('data-group') || '').split(' ');
+          const hay = item.getAttribute('data-search') || '';
+          const matchesTab = groups.includes(currentTab);
+          const matchesQuery = q.length === 0 || hay.includes(q);
+          const show = matchesTab && matchesQuery;
+          item.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+        emptyState.classList.toggle('flex', visibleCount === 0);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentTab = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-surface-raised', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('text-text-secondary', !active);
+          });
+          filterRows();
+        });
+      });
+
+      searchInput.addEventListener('input', filterRows);
+      filterRows();
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

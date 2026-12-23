@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Choose Language</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;family=Noto+Sans+Devanagari:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:41</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-[48px] h-[48px] rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <span class="font-label text-label text-text-muted" data-design-text-token="label">Language</span>
+        <div class="w-[48px] h-[48px]" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Language Selection Content -->
+    <main class="px-lg pt-sm pb-md flex-1 flex flex-col gap-xl">
+
+      <!-- Heading & Change-Later Explanation -->
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-h1 text-h1 text-on-surface text-balance" data-design-text-token="h1">
+          Choose your language
+        </h1>
+        <p class="font-body-small text-body-small text-text-secondary text-pretty" data-design-text-token="body-small">
+          Safety prompts and alerts will appear in this language. You can change it later in Profile.
+        </p>
+      </div>
+
+      <!-- Three Large Frosted Radio Rows -->
+      <div role="radiogroup" aria-label="App language" class="flex flex-col gap-sm">
+
+        <!-- English (Selected) -->
+        <button type="button" role="radio" aria-checked="true" data-lang="en" class="lang-option w-full min-h-[48px] text-left rounded-xl bg-low-surface/50 backdrop-blur-md border border-primary p-md flex items-start justify-between gap-md transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="flex flex-col gap-xs">
+            <span class="font-h2 text-h2 text-on-surface" data-design-text-token="h2">English</span>
+            <p class="font-body-small text-body-small text-text-secondary text-pretty" data-design-text-token="body-small">
+              “Pause before you pay. No payment has been sent.”
+            </p>
+          </div>
+          <span class="lang-icon material-symbols-rounded text-[24px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- हिन्दी -->
+        <button type="button" role="radio" aria-checked="false" data-lang="hi" class="lang-option w-full min-h-[48px] text-left rounded-xl bg-glass backdrop-blur-md border border-glass-border p-md flex items-start justify-between gap-md transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-baseline gap-xs">
+              <span class="font-h2 text-h2 text-on-surface" lang="hi" data-design-text-token="h2">हिन्दी</span>
+              <span class="font-caption text-caption text-text-muted" data-design-text-token="caption">Hindi</span>
+            </div>
+            <p class="font-body-small text-body-small text-text-secondary text-pretty" lang="hi" data-design-text-token="body-small">
+              “भुगतान करने से पहले रुकें। अभी कोई पैसा नहीं भेजा गया है।”
+            </p>
+          </div>
+          <span class="lang-icon material-symbols-rounded text-[24px] text-text-muted shrink-0" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <!-- मराठी -->
+        <button type="button" role="radio" aria-checked="false" data-lang="mr" class="lang-option w-full min-h-[48px] text-left rounded-xl bg-glass backdrop-blur-md border border-glass-border p-md flex items-start justify-between gap-md transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-baseline gap-xs">
+              <span class="font-h2 text-h2 text-on-surface" lang="mr" data-design-text-token="h2">मराठी</span>
+              <span class="font-caption text-caption text-text-muted" data-design-text-token="caption">Marathi</span>
+            </div>
+            <p class="font-body-small text-body-small text-text-secondary text-pretty" lang="mr" data-design-text-token="body-small">
+              “पेमेंट करण्यापूर्वी थांबा. अद्याप कोणतेही पैसे पाठवलेले नाहीत.”
+            </p>
+          </div>
+          <span class="lang-icon material-symbols-rounded text-[24px] text-text-muted shrink-0" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom Continue CTA & Android Gesture Bar -->
+    <footer class="px-lg pt-sm pb-md flex flex-col gap-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Continue</span>
+      </button>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const options = document.querySelectorAll('.lang-option');
+      options.forEach(function (option) {
+        option.addEventListener('click', function () {
+          options.forEach(function (item) {
+            const isSelected = item === option;
+            item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            item.classList.toggle('border-primary', isSelected);
+            item.classList.toggle('bg-low-surface/50', isSelected);
+            item.classList.toggle('border-glass-border', !isSelected);
+            item.classList.toggle('bg-glass', !isSelected);
+            const icon = item.querySelector('.lang-icon');
+            icon.textContent = isSelected ? 'check_circle' : 'radio_button_unchecked';
+            icon.classList.toggle('text-primary', isSelected);
+            icon.classList.toggle('text-text-muted', !isSelected);
+            icon.style.fontVariationSettings = isSelected ? "'FILL' 1" : "'FILL' 0";
+          });
+        });
+      });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

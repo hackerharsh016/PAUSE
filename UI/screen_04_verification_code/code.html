@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Verification Code</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:41</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-[48px] h-[48px] rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <span class="font-label text-label text-text-muted" data-design-text-token="label">Verification</span>
+        <div class="w-[48px] h-[48px]" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Verification Content -->
+    <main class="px-lg pt-sm pb-md flex-1 flex flex-col justify-between gap-md">
+
+      <div class="flex flex-col gap-md">
+        <!-- Title & Masked Number -->
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-h1 text-h1 text-on-surface text-balance" data-design-text-token="h1">
+            Verify your PAUSE account
+          </h1>
+          <div class="flex flex-wrap items-center gap-xs">
+            <span class="font-body-small text-body-small text-text-secondary tabular-nums" data-design-text-token="body-small">
+              Code sent to +91 •••••• 1234
+            </span>
+            <button type="button" class="min-h-[48px] px-xs font-label text-label text-primary underline underline-offset-4 inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="label">Edit number</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Six Accessible Code Slots as One Semantic Input -->
+        <div class="flex flex-col gap-sm">
+          <div class="relative">
+            <input id="otp-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="6-digit PAUSE verification code" value="482" class="absolute inset-0 w-full h-full opacity-0 z-10 cursor-pointer">
+            <div id="otp-slots" class="grid grid-cols-6 gap-xs" aria-hidden="true">
+              <div class="h-14 rounded-md bg-glass border border-glass-border flex items-center justify-center font-h2 text-h2 tabular-nums text-on-surface">4</div>
+              <div class="h-14 rounded-md bg-glass border border-glass-border flex items-center justify-center font-h2 text-h2 tabular-nums text-on-surface">8</div>
+              <div class="h-14 rounded-md bg-glass border border-glass-border flex items-center justify-center font-h2 text-h2 tabular-nums text-on-surface">2</div>
+              <div class="h-14 rounded-md bg-glass border border-primary flex items-center justify-center font-h2 text-h2 tabular-nums text-on-surface"></div>
+              <div class="h-14 rounded-md bg-glass border border-glass-border flex items-center justify-center font-h2 text-h2 tabular-nums text-on-surface"></div>
+              <div class="h-14 rounded-md bg-glass border border-glass-border flex items-center justify-center font-h2 text-h2 tabular-nums text-on-surface"></div>
+            </div>
+          </div>
+
+          <!-- Inline Invalid / Expired Code Feedback -->
+          <div id="otp-feedback" role="alert" class="hidden rounded-sm bg-high-surface border border-high/30 px-sm py-xs flex items-start gap-xs">
+            <span class="material-symbols-rounded text-[18px] text-high shrink-0" aria-hidden="true">error</span>
+            <span id="otp-feedback-text" class="font-caption text-caption text-high text-pretty" data-design-text-token="caption">
+              Enter all 6 digits of your PAUSE sign-in code.
+            </span>
+          </div>
+
+          <!-- Explicit Non-Bank / Non-PIN Helper -->
+          <div class="flex items-start gap-xs">
+            <span class="material-symbols-rounded text-[16px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <p class="font-caption text-caption text-text-secondary text-pretty" data-design-text-token="caption">
+              This is a PAUSE sign-in code, not a bank OTP or UPI PIN.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resend Countdown & Primary Verify CTA -->
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between">
+          <span id="resend-status" class="font-caption text-caption text-text-muted tabular-nums" data-design-text-token="caption">
+            Resend available in 0:28
+          </span>
+          <button id="resend-btn" type="button" class="min-h-[48px] px-sm font-label text-label text-primary flex items-center justify-center transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label">Resend code</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="verify-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="body">Verify</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Android Numeric Keyboard & Gesture Bar -->
+    <section aria-label="Numeric keyboard" class="bg-surface-sheet border-t border-glass-border px-sm pt-sm pb-md flex flex-col gap-sm">
+      <div class="grid grid-cols-3 gap-xs">
+        <button type="button" data-key="1" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">1</button>
+        <button type="button" data-key="2" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">2</button>
+        <button type="button" data-key="3" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">3</button>
+        <button type="button" data-key="4" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">4</button>
+        <button type="button" data-key="5" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">5</button>
+        <button type="button" data-key="6" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">6</button>
+        <button type="button" data-key="7" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">7</button>
+        <button type="button" data-key="8" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">8</button>
+        <button type="button" data-key="9" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">9</button>
+        <div class="min-h-[48px]" aria-hidden="true"></div>
+        <button type="button" data-key="0" class="min-h-[48px] rounded-sm bg-glass border border-glass-border font-h2 text-h2 tabular-nums text-on-surface flex items-center justify-center active:bg-surface-raised">0</button>
+        <button type="button" id="backspace-btn" aria-label="Delete digit" class="min-h-[48px] rounded-sm bg-glass border border-glass-border text-on-surface flex items-center justify-center active:bg-surface-raised">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">backspace</span>
+        </button>
+      </div>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xxs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const otpInput = document.getElementById('otp-input');
+      const slots = document.getElementById('otp-slots').children;
+      const feedback = document.getElementById('otp-feedback');
+      const feedbackText = document.getElementById('otp-feedback-text');
+      const resendBtn = document.getElementById('resend-btn');
+      const resendStatus = document.getElementById('resend-status');
+
+      function renderSlots() {
+        const val = otpInput.value.replace(/\D/g, '').slice(0, 6);
+        otpInput.value = val;
+        for (let i = 0; i < 6; i++) {
+          slots[i].textContent = val[i] || '';
+          slots[i].classList.remove('border-primary', 'border-high');
+          slots[i].classList.add('border-glass-border');
+          if (i === val.length && val.length < 6) {
+            slots[i].classList.remove('border-glass-border');
+            slots[i].classList.add('border-primary');
+          }
+        }
+      }
+
+      function showError(msg) {
+        feedbackText.textContent = msg;
+        feedback.classList.remove('hidden');
+      }
+
+      function clearError() {
+        feedback.classList.add('hidden');
+      }
+
+      otpInput.addEventListener('input', function () {
+        clearError();
+        renderSlots();
+      });
+
+      document.querySelectorAll('[data-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          clearError();
+          if (otpInput.value.length < 6) {
+            otpInput.value += btn.getAttribute('data-key');
+            renderSlots();
+          }
+        });
+      });
+
+      document.getElementById('backspace-btn').addEventListener('click', function () {
+        clearError();
+        otpInput.value = otpInput.value.slice(0, -1);
+        renderSlots();
+      });
+
+      document.getElementById('verify-btn').addEventListener('click', function () {
+        if (otpInput.value.length < 6) {
+          showError('Enter all 6 digits of your PAUSE sign-in code.');
+          return;
+        }
+        if (otpInput.value === '000000') {
+          showError('Code expired or invalid. Request a new code.');
+          return;
+        }
+        clearError();
+      });
+
+      resendBtn.addEventListener('click', function () {
+        resendStatus.textContent = 'Sending new code…';
+        setTimeout(function () {
+          resendStatus.textContent = 'New code sent · 0:30';
+        }, 400);
+      });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

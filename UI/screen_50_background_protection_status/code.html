@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Background Protection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:54</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-[48px] h-[48px] rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-h2 text-h2 text-on-surface truncate" data-design-text-token="h2">Background protection</h1>
+        <div class="w-[48px] h-[48px]" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-lg pt-xs pb-md flex-1 flex flex-col gap-md">
+
+      <!-- Service State Switcher (Active / Off / Interrupted) -->
+      <div role="tablist" aria-label="Service state" class="rounded-lg bg-glass border border-glass-border p-xxs grid grid-cols-3 gap-xxs">
+        <button type="button" role="tab" aria-selected="true" data-svc="active" class="svc-tab min-h-[48px] rounded-md bg-surface-raised text-on-surface font-label text-caption px-xs transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Active
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-svc="off" class="svc-tab min-h-[48px] rounded-md text-text-muted font-label text-caption px-xs transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Off
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-svc="interrupted" class="svc-tab min-h-[48px] rounded-md text-text-muted font-label text-caption px-xs transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Interrupted
+        </button>
+      </div>
+
+      <!-- Calm Service State Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Service status" class="rounded-lg bg-surface border border-glass-border p-md flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="svc-badge" class="px-sm py-xxs rounded-pill bg-low-surface text-low font-label text-label" data-design-text-token="label">
+            Service active
+          </span>
+          <span id="svc-indicator" class="w-2.5 h-2.5 rounded-pill bg-low" aria-hidden="true"></span>
+        </div>
+        <p id="svc-scope" class="font-body-small text-body-small text-on-surface text-pretty" data-design-text-token="body-small">
+          Optional context warnings while supported financial apps are open.
+        </p>
+        <p class="font-caption text-caption text-text-muted text-pretty" data-design-text-token="caption">
+          PAUSE cannot see payment amounts or control external UPI apps. Not a 24/7 guarantee; battery saver may pause background checks.
+        </p>
+      </section>
+
+      <!-- Permission Rows -->
+      <section aria-label="Required signals" class="rounded-lg bg-glass border border-glass-border divide-y divide-glass-border">
+        <div class="px-md py-sm flex items-center justify-between gap-sm">
+          <span class="font-body-small text-body-small text-on-surface" data-design-text-token="body-small">App usage access</span>
+          <span class="px-xs py-xxs rounded-pill bg-low-surface text-low font-caption text-caption">Available</span>
+        </div>
+        <div class="px-md py-sm flex items-center justify-between gap-sm">
+          <span class="font-body-small text-body-small text-on-surface" data-design-text-token="body-small">Call state</span>
+          <span class="px-xs py-xxs rounded-pill bg-medium-surface text-medium font-caption text-caption">Missing</span>
+        </div>
+        <div class="px-md py-sm flex items-center justify-between gap-sm">
+          <span class="font-body-small text-body-small text-on-surface" data-design-text-token="body-small">Notifications</span>
+          <span class="px-xs py-xxs rounded-pill bg-low-surface text-low font-caption text-caption">Available</span>
+        </div>
+      </section>
+
+      <!-- Persistent Notification Preview -->
+      <section aria-label="Android notification preview" class="rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-md bg-surface flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-rounded text-[18px] text-primary">notifications_active</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-caption text-on-surface" data-design-text-token="caption">PAUSE · Context protection active</span>
+          <span class="font-caption text-caption text-text-muted truncate" data-design-text-token="caption">Watching Google Pay, PhonePe, Paytm · Tap to manage</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Actions & Android Gesture Bar -->
+    <footer class="px-lg pt-xs pb-md flex flex-col gap-xs">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Manage permissions</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[52px] px-lg py-md rounded-md bg-surface-raised text-on-surface font-body text-body border border-glass-border transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Supported apps checklist</span>
+      </button>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xxs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const states = {
+        active: {
+          badge: 'Service active',
+          badgeClass: 'px-sm py-xxs rounded-pill bg-low-surface text-low font-label text-label',
+          dot: 'w-2.5 h-2.5 rounded-pill bg-low',
+          scope: 'Optional context warnings while supported financial apps are open.'
+        },
+        off: {
+          badge: 'Service off',
+          badgeClass: 'px-sm py-xxs rounded-pill bg-surface-raised text-text-muted font-label text-label',
+          dot: 'w-2.5 h-2.5 rounded-pill bg-text-muted',
+          scope: 'Background context warnings are turned off. Enable with your explicit consent.'
+        },
+        interrupted: {
+          badge: 'Service interrupted',
+          badgeClass: 'px-sm py-xxs rounded-pill bg-medium-surface text-medium font-label text-label',
+          dot: 'w-2.5 h-2.5 rounded-pill bg-medium',
+          scope: 'Android battery optimization stopped the service. Reopen or adjust battery settings.'
+        }
+      };
+
+      const tabs = document.querySelectorAll('.svc-tab');
+      const badgeEl = document.getElementById('svc-badge');
+      const dotEl = document.getElementById('svc-indicator');
+      const scopeEl = document.getElementById('svc-scope');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-svc');
+          const next = states[key];
+          if (!next) return;
+
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'svc-tab min-h-[48px] rounded-md bg-surface-raised text-on-surface font-label text-caption px-xs transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+              : 'svc-tab min-h-[48px] rounded-md text-text-muted font-label text-caption px-xs transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+          });
+
+          badgeEl.className = next.badgeClass;
+          badgeEl.textContent = next.badge;
+          dotEl.className = next.dot;
+          scopeEl.textContent = next.scope;
+        });
+      });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>

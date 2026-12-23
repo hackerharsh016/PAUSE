@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — QR &amp; Payment-Link Safety Analysis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div>
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:54</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header -->
+      <header class="px-lg py-xs flex items-center justify-between gap-xs">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-[48px] h-[48px] shrink-0 rounded-pill bg-glass border border-glass-border text-on-surface flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-h2 text-h2 text-on-surface truncate text-center" data-design-text-token="h2">
+          QR &amp; link analysis
+        </h1>
+        <div class="w-[48px] h-[48px] shrink-0" aria-hidden="true"></div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-lg pt-xs pb-md flex-1 flex flex-col gap-md">
+
+      <!-- Variant Switcher: Eligible UPI Request vs Unsupported Non-UPI -->
+      <div class="p-xxs rounded-md bg-glass border border-glass-border grid grid-cols-2 gap-xxs" role="tablist" aria-label="Decoded payload example">
+        <button id="tab-upi" type="button" role="tab" aria-selected="true" class="min-h-[48px] px-sm rounded-sm bg-surface-raised text-on-surface font-label text-label border border-glass-border transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          UPI request
+        </button>
+        <button id="tab-unsupported" type="button" role="tab" aria-selected="false" class="min-h-[48px] px-sm rounded-sm bg-transparent text-text-secondary font-label text-label border border-transparent transition-colors duration-press ease-press hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          Non-UPI / unknown
+        </button>
+      </div>
+
+      <!-- STATE 1: Decoded UPI Payment Request -->
+      <div id="view-upi" class="flex flex-col gap-md">
+        <!-- Warning Banner: Pay to Receive -->
+        <!-- COMPONENT: card-elevated -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Pay to receive warning" class="rounded-lg bg-surface border border-glass-border border-l-2 border-l-medium p-md flex items-start gap-sm">
+          <span class="material-symbols-rounded text-[20px] text-medium mt-0.5 shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-xxs">
+            <h2 class="font-label text-label text-medium" data-design-text-token="label">
+              Paying does not release incoming money
+            </h2>
+            <p class="font-caption text-caption text-text-secondary text-pretty" data-design-text-token="caption">
+              This request asks you to send ₹499. You never need to pay or enter a UPI PIN to receive a refund, prize, or cashback.
+            </p>
+          </div>
+        </section>
+
+        <!-- Glass Evidence Card -->
+        <section aria-label="Decoded request details" class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-label text-label text-text-secondary" data-design-text-token="label">Decoded payload</span>
+            <span class="px-sm py-xxs rounded-pill bg-medium-surface text-medium font-caption text-caption">
+              Unverified identity
+            </span>
+          </div>
+
+          <dl class="divide-y divide-glass-border">
+            <div class="py-xs flex items-center justify-between gap-sm">
+              <dt class="font-caption text-caption text-text-muted">Request type</dt>
+              <dd class="font-body-small text-body-small text-on-surface text-right">UPI pay intent</dd>
+            </div>
+            <div class="py-xs flex items-center justify-between gap-sm">
+              <dt class="font-caption text-caption text-text-muted shrink-0">UPI ID</dt>
+              <dd class="font-body-small text-body-small text-primary text-right break-all">claim.desk@okaxis</dd>
+            </div>
+            <div class="py-xs flex items-center justify-between gap-sm">
+              <dt class="font-caption text-caption text-text-muted">Supplied name</dt>
+              <dd class="font-body-small text-body-small text-on-surface text-right">Cashback Desk</dd>
+            </div>
+            <div class="py-xs flex items-center justify-between gap-sm">
+              <dt class="font-caption text-caption text-text-muted">Encoded amount</dt>
+              <dd class="font-body-small text-body-small text-on-surface tabular-nums text-right">₹499</dd>
+            </div>
+            <div class="py-xs flex items-center justify-between gap-sm">
+              <dt class="font-caption text-caption text-text-muted">Source</dt>
+              <dd class="font-body-small text-body-small text-on-surface text-right">Uploaded QR image</dd>
+            </div>
+            <div class="pt-xs flex items-center justify-between gap-sm">
+              <dt class="font-caption text-caption text-text-muted">Identity check</dt>
+              <dd class="font-body-small text-body-small text-medium text-right">Self-declared name only</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Safe Verification Guidance -->
+        <p class="font-caption text-caption text-text-secondary text-pretty px-xxs" data-design-text-token="caption">
+          Confirm the exact UPI ID and whether you expect to pay this person before continuing to a payment review.
+        </p>
+      </div>
+
+      <!-- STATE 2: Unsupported Non-UPI / Unknown Variant -->
+      <div id="view-unsupported" class="hidden flex-col gap-md">
+        <section class="flex flex-col gap-xs">
+          <div class="flex items-center gap-xs">
+            <span class="px-sm py-xxs rounded-pill bg-high-surface text-high font-label text-label" data-design-text-token="label">
+              Unsupported format
+            </span>
+          </div>
+          <h2 class="font-h1 text-h1 text-on-surface text-balance" data-design-text-token="h1">
+            Not a supported UPI request
+          </h2>
+          <p class="font-body-small text-body-small text-text-secondary text-pretty" data-design-text-token="body-small">
+            This QR code or link does not contain a standard UPI payment address. PAUSE will not open external links automatically.
+          </p>
+        </section>
+
+        <section aria-label="Unsupported payload details" class="rounded-lg bg-glass border border-glass-border p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="font-label text-label text-text-secondary" data-design-text-token="label">Inspected content</span>
+            <span class="px-sm py-xxs rounded-pill bg-surface-raised text-text-secondary font-caption text-caption">
+              Not launched
+            </span>
+          </div>
+          <p class="rounded-sm bg-surface border border-glass-border p-sm font-body-small text-body-small text-text-secondary break-all">
+            https://bit.ly/claim-499-now
+          </p>
+          <p class="font-caption text-caption text-text-muted text-pretty">
+            Shortened or unknown web links can hide their destination. Open only if you trust the sender directly.
+          </p>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Bottom Actions & Android Gesture Bar -->
+    <footer class="px-lg pt-xs pb-md flex flex-col gap-xs">
+      <!-- COMPONENT: button-primary -->
+      <a id="primary-cta-btn" href="../review-receiver/ReviewReceiver.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] flex items-center justify-center text-center transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span id="primary-cta-label" data-design-text-token="body">Review payment</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-xs">
+        <!-- COMPONENT: button-secondary -->
+        <a id="check-another-btn" href="../scam-checker-input/ScamCheckerInput.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[52px] px-md py-sm rounded-md bg-surface-raised text-on-surface font-body-small text-body-small border border-glass-border flex items-center justify-center text-center transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="body-small">Check another</span>
+        </a>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="report-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[52px] px-md py-sm rounded-md bg-surface-raised text-on-surface font-body-small text-body-small border border-glass-border transition-colors duration-press ease-press hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="body-small">Report</span>
+        </button>
+      </div>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xxs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabUpi = document.getElementById('tab-upi');
+      const tabUnsupported = document.getElementById('tab-unsupported');
+      const viewUpi = document.getElementById('view-upi');
+      const viewUnsupported = document.getElementById('view-unsupported');
+      const primaryCtaBtn = document.getElementById('primary-cta-btn');
+      const primaryCtaLabel = document.getElementById('primary-cta-label');
+
+      function setMode(upi) {
+        tabUpi.setAttribute('aria-selected', upi ? 'true' : 'false');
+        tabUnsupported.setAttribute('aria-selected', upi ? 'false' : 'true');
+
+        tabUpi.classList.toggle('bg-surface-raised', upi);
+        tabUpi.classList.toggle('text-on-surface', upi);
+        tabUpi.classList.toggle('border-glass-border', upi);
+        tabUpi.classList.toggle('bg-transparent', !upi);
+        tabUpi.classList.toggle('text-text-secondary', !upi);
+        tabUpi.classList.toggle('border-transparent', !upi);
+
+        tabUnsupported.classList.toggle('bg-surface-raised', !upi);
+        tabUnsupported.classList.toggle('text-on-surface', !upi);
+        tabUnsupported.classList.toggle('border-glass-border', !upi);
+        tabUnsupported.classList.toggle('bg-transparent', upi);
+        tabUnsupported.classList.toggle('text-text-secondary', upi);
+        tabUnsupported.classList.toggle('border-transparent', upi);
+
+        if (upi) {
+          viewUpi.classList.remove('hidden');
+          viewUpi.classList.add('flex');
+          viewUnsupported.classList.add('hidden');
+          viewUnsupported.classList.remove('flex');
+          primaryCtaBtn.setAttribute('href', '../review-receiver/ReviewReceiver.html');
+          primaryCtaLabel.textContent = 'Review payment';
+        } else {
+          viewUnsupported.classList.remove('hidden');
+          viewUnsupported.classList.add('flex');
+          viewUpi.classList.add('hidden');
+          viewUpi.classList.remove('flex');
+          primaryCtaBtn.setAttribute('href', '../scam-checker-input/ScamCheckerInput.html');
+          primaryCtaLabel.textContent = 'Check another';
+        }
+      }
+
+      tabUpi.addEventListener('click', function () { setMode(true); });
+      tabUnsupported.addEventListener('click', function () { setMode(false); });
+    })();
+  </script>
+
+
+  <script src="../../prototype.js"></script>
+</body></html>
