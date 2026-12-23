@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAUSE Safe Pay — Payment-Purpose Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C1E7D8',
+        'on-primary': '#102B27',
+        'secondary': '#193C42',
+        'tertiary': '#E8B978',
+        'neutral': '#091419',
+        'background': '#091419',
+        'background-deep': '#071014',
+        'surface': '#14272D',
+        'surface-raised': '#20363B',
+        'surface-sheet': '#17292E',
+        'on-surface': '#F4F5EF',
+        'text-secondary': '#B6C8C8',
+        'text-muted': '#9BAEB1',
+        'outline': '#597478',
+        'glass': 'rgba(255,255,255,0.07)',
+        'glass-border': 'rgba(216,242,233,0.16)',
+        'low': '#C1E7D8',
+        'medium': '#E8B978',
+        'high': '#F2A19A',
+        'high-surface': '#40282B',
+        'medium-surface': '#392F24',
+        'low-surface': '#193A34',
+        'disabled': '#43595C',
+        'on-disabled': '#BECDCC',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'sheet': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xxs': '4px',
+        'xs': '8px',
+        'sm': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'xxl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'amount': ['"Manrope"', 'sans-serif'],
+        'h1': ['"Manrope"', 'sans-serif'],
+        'h2': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'caption': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['40px', { lineHeight: '1.15', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'amount': ['48px', { lineHeight: '1.12', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'h1': ['28px', { lineHeight: '1.25', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '1.35', fontWeight: '650' }],
+        'body': ['16px', { lineHeight: '1.5', fontWeight: '500' }],
+        'body-small': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+        'label': ['13px', { lineHeight: '1.4', fontWeight: '650' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'standard': '220ms',
+        'sheet': '280ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'standard': 'ease-out',
+        'sheet': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .obsidian-field {
+      background-color: #091419;
+      background-image:
+        radial-gradient(circle at 86% 10%, rgba(25, 60, 66, 0.52) 0%, rgba(9, 20, 25, 0) 54%),
+        linear-gradient(180deg, rgba(9, 20, 25, 0) 0%, rgba(7, 16, 20, 0.94) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="obsidian-field min-h-[884px] w-full max-w-[430px] mx-auto relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Status Bar + Child Header -->
+    <div class="flex flex-col">
+      <!-- Android System Status Bar Inset -->
+      <div class="px-lg pt-sm pb-xs flex items-center justify-between text-text-secondary" aria-hidden="true">
+        <span class="font-label text-caption tabular-nums text-on-surface">9:41</span>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-rounded text-[16px] text-on-surface">signal_cellular_alt</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">wifi</span>
+          <span class="material-symbols-rounded text-[16px] text-on-surface">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Child Flow Header (Back & Cancel) -->
+      <header class="px-lg py-xs flex items-center justify-between gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../medium-risk-warning/MediumRiskWarning.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="w-[48px] h-[48px] rounded-pill bg-glass border border-glass-border text-on-surface inline-flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <span class="font-label text-label text-text-muted" data-design-text-token="label">Safety question</span>
+
+        <!-- COMPONENT: button-icon -->
+        <a href="../payment-cancelled/PaymentCancelled.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Cancel request" class="w-[48px] h-[48px] rounded-pill bg-glass border border-glass-border text-on-surface inline-flex items-center justify-center transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">close</span>
+        </a>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-lg pt-xs pb-md flex-1 flex flex-col gap-md">
+
+      <!-- Context Line + Question Header -->
+      <section aria-label="Payment purpose question" class="flex flex-col gap-xs">
+        <div class="self-start px-sm py-xxs rounded-pill bg-glass border border-glass-border inline-flex items-center gap-xs">
+          <span class="font-label text-label text-on-surface tabular-nums" data-design-text-token="label">₹15,000</span>
+          <span class="text-text-muted" aria-hidden="true">·</span>
+          <span class="font-caption text-caption text-text-secondary truncate max-w-[220px]" data-design-text-token="caption">rohan.verma92@okaxis</span>
+        </div>
+
+        <h1 class="font-h1 text-h1 text-on-surface text-balance" data-design-text-token="h1">
+          What is this payment for?
+        </h1>
+
+        <p class="font-body-small text-body-small text-text-secondary text-pretty" data-design-text-token="body-small">
+          Your answer helps us identify common scam patterns.
+        </p>
+      </section>
+
+      <!-- Large Selectable Radio Rows -->
+      <div id="purpose-group" role="radiogroup" aria-label="Payment purpose options" class="flex flex-col gap-xs">
+        <button type="button" role="radio" aria-checked="false" data-purpose="personal" class="purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-body text-body text-on-surface" data-design-text-token="body">Personal transfer</span>
+          <span class="radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="radio-dot w-2.5 h-2.5 rounded-pill bg-on-primary hidden"></span>
+          </span>
+        </button>
+
+        <button type="button" role="radio" aria-checked="false" data-purpose="goods" class="purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-body text-body text-on-surface" data-design-text-token="body">Goods or services</span>
+          <span class="radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="radio-dot w-2.5 h-2.5 rounded-pill bg-on-primary hidden"></span>
+          </span>
+        </button>
+
+        <button type="button" role="radio" aria-checked="false" data-purpose="job-loan" class="purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-body text-body text-on-surface" data-design-text-token="body">Job or loan fee</span>
+          <span class="radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="radio-dot w-2.5 h-2.5 rounded-pill bg-on-primary hidden"></span>
+          </span>
+        </button>
+
+        <button type="button" role="radio" aria-checked="false" data-purpose="prize-refund" class="purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-body text-body text-on-surface" data-design-text-token="body">Prize or refund</span>
+          <span class="radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="radio-dot w-2.5 h-2.5 rounded-pill bg-on-primary hidden"></span>
+          </span>
+        </button>
+
+        <button type="button" role="radio" aria-checked="false" data-purpose="investment" class="purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-body text-body text-on-surface" data-design-text-token="body">Investment</span>
+          <span class="radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="radio-dot w-2.5 h-2.5 rounded-pill bg-on-primary hidden"></span>
+          </span>
+        </button>
+
+        <button type="button" role="radio" aria-checked="false" data-purpose="not-sure" class="purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="font-body text-body text-on-surface" data-design-text-token="body">Other / Not sure</span>
+          <span class="radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="radio-dot w-2.5 h-2.5 rounded-pill bg-on-primary hidden"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Uncertainty Retention Note (shown when Other / Not sure is selected) -->
+      <div id="uncertainty-note" hidden class="rounded-lg bg-surface border border-glass-border px-md py-sm flex items-start gap-sm">
+        <span class="material-symbols-rounded text-[18px] text-medium mt-0.5 shrink-0" aria-hidden="true">info</span>
+        <p class="font-caption text-caption text-text-secondary text-pretty" data-design-text-token="caption">
+          If you&#39;re not sure, PAUSE keeps your current risk check active rather than marking this payment safe.
+        </p>
+      </div>
+
+    </main>
+
+    <!-- Bottom Sticky Action & Android Gesture Bar -->
+    <footer class="px-lg pt-xs pb-md flex flex-col gap-xs">
+      <!-- COMPONENT: button-primary -->
+      <a id="review-cta" href="../purpose-result/PurposeResult.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-lg py-md rounded-md bg-primary text-on-primary font-body text-body border border-glass-border shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] inline-flex items-center justify-center transition-transform duration-press ease-press active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="body">Review my payment</span>
+      </a>
+
+      <!-- Android Gesture Navigation Bar Inset -->
+      <div class="pt-xxs flex justify-center" aria-hidden="true">
+        <div class="w-[108px] h-1 rounded-pill bg-text-muted/40"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const options = document.querySelectorAll('.purpose-option');
+      const uncertaintyNote = document.getElementById('uncertainty-note');
+
+      options.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          const selectedPurpose = opt.getAttribute('data-purpose');
+
+          options.forEach(function (item) {
+            const isSelected = item === opt;
+            item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            const ring = item.querySelector('.radio-ring');
+            const dot = item.querySelector('.radio-dot');
+
+            if (isSelected) {
+              item.className = 'purpose-option w-full min-h-[56px] rounded-lg bg-surface-raised border border-primary px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+              ring.className = 'radio-ring w-5 h-5 rounded-pill border border-primary bg-primary flex items-center justify-center shrink-0';
+              dot.classList.remove('hidden');
+            } else {
+              item.className = 'purpose-option w-full min-h-[56px] rounded-lg bg-glass border border-glass-border px-md py-sm flex items-center justify-between gap-sm text-left transition-colors duration-press ease-press hover:bg-surface-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
+              ring.className = 'radio-ring w-5 h-5 rounded-pill border border-outline flex items-center justify-center shrink-0';
+              dot.classList.add('hidden');
+            }
+          });
+
+          if (uncertaintyNote) {
+            uncertaintyNote.hidden = selectedPurpose !== 'not-sure';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
