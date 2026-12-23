@@ -1,0 +1,9 @@
+{
+  "platforms": ["android", "ios"],
+  "android": {
+    "modules": ["expo.modules.pausedevintel.PauseDeviceIntelligenceModule"]
+  },
+  "ios": {
+    "modules": ["PauseDeviceIntelligenceModule"]
+  }
+}
