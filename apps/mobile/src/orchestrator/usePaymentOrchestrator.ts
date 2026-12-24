@@ -23,7 +23,8 @@ import { usePaymentDraftStore, type FrozenDraftSnapshot } from '../stores/paymen
 import { systemClock } from './clock';
 import { computeDraftHashHex, sha256Hex } from './draftHash';
 import { maskVpaForHistory } from './evidenceCopy';
-import { unavailableGuardianService, type GuardianAlertSnapshot } from './guardianInterface';
+import { type GuardianAlertSnapshot } from './guardianInterface';
+import { guardianService } from '../services/guardianService';
 import { useRequestHistoryStore } from './historyStore';
 import { paymentReducer } from './paymentReducer';
 import {
@@ -298,7 +299,7 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
   requestGuardianInfo: async () => {
     const curr = get();
     if (!curr.frozenDraft || !curr.draftHash || !curr.assessment) return;
-    const snap = await unavailableGuardianService.requestAdvisoryAlert({
+    const snap = await guardianService.requestAdvisoryAlert({
       draftId: curr.frozenDraft.draftId,
       revision: curr.frozenDraft.revision,
       draftHash: curr.draftHash,

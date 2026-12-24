@@ -36,10 +36,12 @@ export default function GuardianPendingScreen() {
                 <Text style={styles.badgeText}>{guardianStatus?.status ?? 'SERVICE_UNAVAILABLE'}</Text>
               </View>
             </View>
-            <Text style={styles.title}>Cloud guardian alerts not active yet</Text>
+            <Text style={styles.title}>
+              {guardianStatus?.available ? 'Waiting for guardian advice' : 'Cloud guardian push not configured'}
+            </Text>
             <Text style={styles.body}>
               {guardianStatus?.message ??
-                'Trusted guardian notifications activate in Task 08. No notification has been sent. You remain in full control of this request.'}
+                'Cloud push credentials are not configured on this build. No notification has been sent. You remain in full control of this request.'}
             </Text>
           </GlassSurface>
 
