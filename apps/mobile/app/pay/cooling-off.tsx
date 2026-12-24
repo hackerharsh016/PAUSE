@@ -21,6 +21,8 @@ export default function CoolingOffScreen() {
   const router = useRouter();
   const cooldown = usePaymentOrchestrator((s) => s.cooldown);
   const frozenDraft = usePaymentOrchestrator((s) => s.frozenDraft);
+  const isOfflineFallback = usePaymentOrchestrator((s) => s.isOfflineFallback);
+  const guardianStatus = usePaymentOrchestrator((s) => s.guardianStatus);
   const tickCooldown = usePaymentOrchestrator((s) => s.tickCooldown);
   const dispatch = usePaymentOrchestrator((s) => s.dispatch);
   const cancelFlow = usePaymentOrchestrator((s) => s.cancelFlow);
@@ -78,7 +80,12 @@ export default function CoolingOffScreen() {
               <View style={styles.divider} />
               <View style={styles.guardRow}>
                 <Users size={16} color={Colors.textSecondary} />
-                <Text style={styles.guardText}>Guardian alerts unavailable until Task 08 (no alert sent)</Text>
+                <Text style={styles.guardText}>
+                  {guardianStatus?.message ??
+                    (isOfflineFallback
+                      ? 'Offline mode: server guardian alerts are unavailable.'
+                      : 'Check guardian status to view advisory alert delivery.')}
+                </Text>
               </View>
             </GlassSurface>
           ) : null}

@@ -187,6 +187,18 @@
             "minimum": 0.0,
             "title": "Draft Revision",
             "type": "integer"
+          },
+          "masked_receiver": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Masked Receiver"
           }
         },
         "required": [
@@ -1528,7 +1540,7 @@
     }
   },
   "info": {
-    "description": "Pre-payment scam-prevention intelligence & guardian API. Task 06 serves live hybrid risk inference with honest RULES_ONLY fallback; guardian and safety endpoints remain honest 501 stubs pending Tasks 08\u201309.",
+    "description": "Pre-payment scam-prevention intelligence, guardian advisory network, and safety/privacy API. Serves hybrid risk inference with SHA-256 verified artefacts and honest RULES_ONLY fallback.",
     "title": "PAUSE Safe Pay API",
     "version": "0.1.0"
   },

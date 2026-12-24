@@ -1,15 +1,19 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Info } from 'lucide-react-native';
+import { getActiveAccessToken } from '../../src/auth/supabaseAuth';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { StateView } from '../../src/components/StateView';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useGuardianStore } from '../../src/services/guardianService';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 /** Screen 45 — Relationship status (Pending / Connected / Expired / Revoked). */
 export default function RelationshipDetailScreen() {
@@ -17,6 +21,7 @@ export default function RelationshipDetailScreen() {
   const router = useRouter();
   const rel = useGuardianStore((s) => s.relationships.find((r) => r.id === id) ?? null);
   const revoke = useGuardianStore((s) => s.revokeRelationshipLocal);
+  const [revoking, setRevoking] = useState(false);
 
   if (!rel) {
     return (
@@ -35,6 +40,23 @@ export default function RelationshipDetailScreen() {
       </AppBackground>
     );
   }
+
+  const handleRevoke = async () => {
+    setRevoking(true);
+    try {
+      const authToken = await getActiveAccessToken();
+      if (authToken && !rel.id.startsWith('rel-')) {
+        const api = new PauseApiClient({ baseUrl: DEFAULT_API_BASE, getAccessToken: async () => authToken });
+        await api.revokeGuardian(rel.id);
+      }
+      revoke(rel.id);
+      router.replace('/guardians');
+    } catch (err) {
+      Alert.alert('Revoke failed', err instanceof Error ? err.message : 'Unable to revoke relationship.');
+    } finally {
+      setRevoking(false);
+    }
+  };
 
   return (
     <AppBackground>
@@ -77,10 +99,9 @@ export default function RelationshipDetailScreen() {
               <GlassButton
                 label={rel.status === 'pending' ? 'Cancel invite' : 'Revoke access'}
                 variant="secondary"
-                onPress={() => {
-                  revoke(rel.id);
-                  router.replace('/guardians');
-                }}
+                loading={revoking}
+                disabled={revoking}
+                onPress={() => void handleRevoke()}
               />
             ) : null}
             <GlassButton label="Back to contacts" variant="ghost" onPress={() => router.replace('/guardians')} />

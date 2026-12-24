@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PhoneCall } from 'lucide-react-native';
+import { getActiveAccessToken } from '../../../src/auth/supabaseAuth';
 import { AppBackground } from '../../../src/components/AppBackground';
 import { GlassButton } from '../../../src/components/GlassButton';
 import { GlassSurface } from '../../../src/components/GlassSurface';
@@ -10,10 +11,12 @@ import { ScreenHeader } from '../../../src/components/ScreenHeader';
 import { StateView } from '../../../src/components/StateView';
 import { formatPaiseInrDisplay } from '../../../src/lib/formatInr';
 import { getEvidenceCopy } from '../../../src/orchestrator/evidenceCopy';
-import { useGuardianStore } from '../../../src/services/guardianService';
+import { PauseApiClient } from '../../../src/services/apiClient';
+import { sanitizeNoteLocal, useGuardianStore } from '../../../src/services/guardianService';
 import { Colors, Radii, Spacing, Typography } from '../../../src/theme/tokens';
 
 type AdviceOption = 'RECOMMEND_CANCEL' | 'LOOKS_OKAY_AFTER_VERIFICATION';
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 /**
  * Screen 47 — Guardian incoming alert (/guardians/alert/[alertId]).
@@ -23,10 +26,45 @@ export default function GuardianIncomingAlertScreen() {
   const { alertId } = useLocalSearchParams<{ alertId: string }>();
   const router = useRouter();
   const alert = useGuardianStore((s) => (alertId ? s.alerts[alertId] ?? null : null));
+  const upsertAlert = useGuardianStore((s) => s.upsertAlert);
   const recordResponse = useGuardianStore((s) => s.recordAdvisoryResponseLocal);
 
   const [advice, setAdvice] = useState<AdviceOption | null>(null);
   const [note, setNote] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!alertId || alert) return;
+    let active = true;
+    void (async () => {
+      const token = await getActiveAccessToken();
+      if (!token || !active) return;
+      try {
+        const api = new PauseApiClient({ baseUrl: DEFAULT_API_BASE, getAccessToken: async () => token });
+        const remote = await api.getGuardianAlert(alertId);
+        if (!active) return;
+        upsertAlert({
+          alertId: remote.alert_id,
+          assessmentId: remote.assessment_id,
+          relationshipId: remote.relationship_id,
+          senderLabel: 'Sender',
+          draftRevision: remote.draft_revision,
+          deliveryStatus: remote.delivery_status,
+          amountPaise: remote.amount_paise ?? null,
+          maskedReceiver: remote.masked_receiver ?? null,
+          reasonCodes: remote.reason_codes,
+          expiresAt: remote.expires_at,
+          advice: remote.advice ?? null,
+          adviceNote: null,
+        });
+      } catch {
+        // Unavailable / revoked / expired handled by StateView below
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [alertId, alert, upsertAlert]);
 
   if (!alert) {
     return (
@@ -55,6 +93,29 @@ export default function GuardianIncomingAlertScreen() {
         { text: 'Open dialer', onPress: () => void Linking.openURL('tel:') },
       ],
     );
+  };
+
+  const handleSubmit = async () => {
+    if (!advice) return;
+    setSubmitting(true);
+    try {
+      const token = await getActiveAccessToken();
+      const cleanedNote = sanitizeNoteLocal(note);
+      if (token) {
+        const api = new PauseApiClient({ baseUrl: DEFAULT_API_BASE, getAccessToken: async () => token });
+        await api.respondGuardianAlert(
+          alert.alertId,
+          { advice, note: cleanedNote },
+          `resp-${alert.alertId}`,
+        );
+      }
+      recordResponse({ alertId: alert.alertId, advice, note: cleanedNote });
+      router.replace('/guardians/response-sent');
+    } catch (err) {
+      Alert.alert('Could not submit response', err instanceof Error ? err.message : 'Request failed.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -118,12 +179,9 @@ export default function GuardianIncomingAlertScreen() {
 
           <GlassButton
             label={advice ? 'Send advisory response' : 'Select an option to respond'}
-            disabled={!advice}
-            onPress={() => {
-              if (!advice) return;
-              recordResponse({ alertId: alert.alertId, advice, note });
-              router.replace('/guardians/response-sent');
-            }}
+            disabled={!advice || submitting}
+            loading={submitting}
+            onPress={() => void handleSubmit()}
           />
 
           <Text style={styles.footer}>

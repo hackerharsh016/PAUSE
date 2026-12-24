@@ -53,8 +53,7 @@ def export_privacy_data(
     user: AuthenticatedUser = Depends(get_current_user),
 ) -> PrivacyActionResponse:
     g_store = getattr(request.app.state, "guardian_store", None)
-    rel_count = len(g_store.list_relationships(user.user_id)) if g_store else 0
-    inbox_count = len(g_store.list_notifications(user.user_id)) if g_store else 0
+    rel_count, inbox_count = g_store.privacy_summary(user.user_id) if g_store else (0, 0)
     return PrivacyActionResponse(
         request_id=uuid.uuid4(),
         status="COMPLETED",
@@ -72,20 +71,7 @@ def delete_privacy_data(
     user: AuthenticatedUser = Depends(get_current_user),
 ) -> PrivacyActionResponse:
     g_store = getattr(request.app.state, "guardian_store", None)
-    revoked_rels = 0
-    revoked_devs = 0
-    if g_store is not None:
-        for rel in list(g_store.list_relationships(user.user_id)):
-            if rel.status in ("pending", "accepted"):
-                g_store.revoke_relationship(relationship_id=rel.id, actor_id=user.user_id)
-                revoked_rels += 1
-        with g_store._lock:
-            for dev in g_store.devices.values():
-                if dev.user_id == user.user_id and dev.active:
-                    dev.active = False
-                    revoked_devs += 1
-            g_store.policies.pop(user.user_id, None)
-            g_store.inbox = {k: v for k, v in g_store.inbox.items() if v.user_id != user.user_id}
+    revoked_rels, revoked_devs = g_store.privacy_revoke_all(user.user_id) if g_store else (0, 0)
 
     # Honest status: external Supabase Auth account deletion / backup retention require manual/admin flow
     return PrivacyActionResponse(

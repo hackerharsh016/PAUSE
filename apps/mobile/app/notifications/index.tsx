@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BellOff } from 'lucide-react-native';
 import { AppBackground } from '../../src/components/AppBackground';
@@ -17,7 +17,14 @@ export default function NotificationsInboxScreen() {
   const router = useRouter();
   const inbox = useGuardianStore((s) => s.inbox);
   const markAllRead = useGuardianStore((s) => s.markAllInboxRead);
+  const syncWithBackend = useGuardianStore((s) => s.syncWithBackend);
   const [tab, setTab] = useState<FilterTab>('all');
+
+  useFocusEffect(
+    useCallback(() => {
+      void syncWithBackend();
+    }, [syncWithBackend]),
+  );
 
   const items = useMemo(
     () => inbox.filter((i) => tab === 'all' || i.category === tab),

@@ -1,5 +1,5 @@
 /**
- * Reactive local request history store (screens 40–42).
+ * Reactive local request history store (screens 40–42) backed by SQLite (Task 10).
  *
  * Security & privacy invariants:
  * - Stores masked receiver + evidence codes ONLY — NEVER raw UPI URI or PIN/OTP.
@@ -9,12 +9,19 @@
  */
 
 import { create } from 'zustand';
+import {
+  loadPersistedHistoryRecords,
+  purgeAllLocalData,
+  savePersistedHistoryRecord,
+} from '../database/localStore';
 import type { LocalHistoryEntry } from '../services/featureSnapshotService';
 import type { RequestHistoryRecord } from './paymentTypes';
 import { sha256Hex } from './draftHash';
 
 export interface HistoryStoreState {
   records: RequestHistoryRecord[];
+  hydrated: boolean;
+  hydrateHistory: () => Promise<void>;
   addRecord: (record: RequestHistoryRecord) => void;
   getById: (id: string) => RequestHistoryRecord | null;
   toFeatureHistoryEntries: () => LocalHistoryEntry[];
@@ -23,12 +30,29 @@ export interface HistoryStoreState {
 
 export const useRequestHistoryStore = create<HistoryStoreState>((set, get) => ({
   records: [],
+  hydrated: false,
+
+  hydrateHistory: async () => {
+    const persisted = await loadPersistedHistoryRecords();
+    if (persisted.length === 0) {
+      set({ hydrated: true });
+      return;
+    }
+    set((prev) => {
+      const seen = new Set(prev.records.map((r) => r.id));
+      const merged = [...prev.records, ...persisted.filter((r) => !seen.has(r.id))];
+      merged.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+      return { records: merged, hydrated: true };
+    });
+  },
 
   addRecord: (record) => {
     set((prev) => {
-      // Prevent duplicate record IDs
       const filtered = prev.records.filter((r) => r.id !== record.id);
       return { records: [record, ...filtered] };
+    });
+    void savePersistedHistoryRecord(record).catch(() => {
+      // Never block UI if background SQLite write fails in test/restricted env
     });
   },
 
@@ -54,5 +78,8 @@ export const useRequestHistoryStore = create<HistoryStoreState>((set, get) => ({
       warningDismissed: r.riskLevel === 'HIGH' && r.outcome !== 'CANCELLED_BY_USER',
     })),
 
-  clearAll: () => set({ records: [] }),
+  clearAll: () => {
+    set({ records: [] });
+    void purgeAllLocalData().catch(() => {});
+  },
 }));

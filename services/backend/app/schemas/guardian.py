@@ -73,6 +73,7 @@ class GuardianAlertCreateRequest(BaseModel):
 
     assessment_id: uuid.UUID
     draft_revision: int = Field(ge=0)
+    masked_receiver: str | None = Field(default=None, max_length=64)
 
 
 class GuardianAlertDetail(BaseModel):

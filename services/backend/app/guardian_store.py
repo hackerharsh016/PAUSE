@@ -150,6 +150,7 @@ class GuardianDomainStore:
         self.outbox_dedup: set[str] = set()
         self.inbox: dict[uuid.UUID, InboxRecord] = {}
         self.inbox_dedup: set[tuple[str, str]] = set()
+        self.alert_idempotency: dict[tuple[str, int, str], tuple[str, uuid.UUID]] = {}
         self.response_idempotency: dict[tuple[str, str, str], tuple[str, dict[str, str]]] = {}
         self.invite_rate_log: dict[str, list[datetime]] = {}
 
@@ -463,10 +464,24 @@ class GuardianDomainStore:
         masked_receiver: str,
         reason_codes: list[str],
         assessment_expires_at: datetime,
+        idempotency_key: str | None = None,
+        body_hash: str | None = None,
         now: datetime | None = None,
     ) -> AlertRecord:
         ts = now or self._utcnow()
         with self._lock:
+            if idempotency_key and body_hash:
+                slot = (str(sender_id), draft_revision, idempotency_key)
+                saved = self.alert_idempotency.get(slot)
+                if saved is not None:
+                    saved_hash, saved_alert_id = saved
+                    if saved_hash != body_hash:
+                        raise PauseApiError(
+                            status_code=409,
+                            code="IDEMPOTENCY_CONFLICT",
+                            message="Idempotency key was already used with a different alert payload.",
+                        )
+                    return self.alerts[saved_alert_id]
             if assessment_expires_at <= ts:
                 raise PauseApiError(
                     status_code=409,
@@ -555,6 +570,8 @@ class GuardianDomainStore:
                 alert_id=alert_id,
                 now=ts,
             )
+            if idempotency_key and body_hash:
+                self.alert_idempotency[(str(sender_id), draft_revision, idempotency_key)] = (body_hash, alert_id)
             return rec
 
     def get_alert(self, *, alert_id: uuid.UUID, actor_id: uuid.UUID, now: datetime | None = None) -> AlertRecord:
@@ -683,3 +700,24 @@ class GuardianDomainStore:
                     }
                 )
             return out
+
+    def privacy_summary(self, user_id: uuid.UUID) -> tuple[int, int]:
+        rel_count = len(self.list_relationships(user_id))
+        inbox_count = len(self.list_notifications(user_id))
+        return rel_count, inbox_count
+
+    def privacy_revoke_all(self, user_id: uuid.UUID) -> tuple[int, int]:
+        revoked_rels = 0
+        for rel in list(self.list_relationships(user_id)):
+            if rel.status in ("pending", "accepted"):
+                self.revoke_relationship(relationship_id=rel.id, actor_id=user_id)
+                revoked_rels += 1
+        revoked_devs = 0
+        with self._lock:
+            for dev in self.devices.values():
+                if dev.user_id == user_id and dev.active:
+                    dev.active = False
+                    revoked_devs += 1
+            self.policies.pop(user_id, None)
+            self.inbox = {k: v for k, v in self.inbox.items() if v.user_id != user_id}
+        return revoked_rels, revoked_devs

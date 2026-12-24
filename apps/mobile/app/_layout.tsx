@@ -1,8 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useRequestHistoryStore } from '../src/orchestrator/historyStore';
+import { usePaymentOrchestrator } from '../src/orchestrator/usePaymentOrchestrator';
+import { configureGenericNotificationHandler } from '../src/services/pushRegistration';
+import { useOnboardingStore } from '../src/stores/onboardingStore';
 import { Colors } from '../src/theme/tokens';
 
 const queryClient = new QueryClient({
@@ -13,6 +18,20 @@ const queryClient = new QueryClient({
 });
 
 export default function RootLayout() {
+  useEffect(() => {
+    void configureGenericNotificationHandler().catch(() => {});
+    void useOnboardingStore.getState().hydrateSession();
+    void useRequestHistoryStore.getState().hydrateHistory();
+    void usePaymentOrchestrator.getState().hydrateRecovery();
+
+    const sub = AppState.addEventListener('change', (next) => {
+      usePaymentOrchestrator.getState().dispatch({
+        type: next === 'active' ? 'APP_FOREGROUNDED' : 'APP_BACKGROUNDED',
+      });
+    });
+    return () => sub.remove();
+  }, []);
+
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>

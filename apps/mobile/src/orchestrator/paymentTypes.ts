@@ -134,6 +134,17 @@ export type PaymentEvent =
       providerEligible: boolean;
     }
   | {
+      type: 'PREFLIGHT_REFRESHED';
+      attemptId: string;
+      draftId: string;
+      revision: number;
+      draftHash: string;
+      response: RiskAssessResponse;
+      isOfflineFallback: boolean;
+      fallbackReason: string | null;
+      nowUtcMs: number;
+    }
+  | {
       type: 'ASSESSMENT_FAILED';
       attemptId: string;
       reason: string;

@@ -191,6 +191,68 @@ export function paymentReducer(state: OrchestratorState, event: PaymentEvent): O
       };
     }
 
+    case 'PREFLIGHT_REFRESHED': {
+      if (
+        !state.frozenDraft ||
+        event.draftId !== state.frozenDraft.draftId ||
+        event.revision !== state.frozenDraft.revision ||
+        event.draftHash !== state.draftHash
+      ) {
+        return state;
+      }
+      const res = event.response;
+      if (isAssessmentExpired(res, event.nowUtcMs)) {
+        return {
+          ...state,
+          phase: 'OFFLINE_LIMITED',
+          assessment: res,
+          isOfflineFallback: true,
+          fallbackReason: 'expired_preflight_response',
+          offlineAcknowledged: false,
+        };
+      }
+      if (event.isOfflineFallback || res.mode === 'OFFLINE_RULES' || res.risk_level === 'INCOMPLETE') {
+        return {
+          ...state,
+          phase: 'OFFLINE_LIMITED',
+          assessment: res,
+          isOfflineFallback: event.isOfflineFallback,
+          fallbackReason: event.fallbackReason,
+          offlineAcknowledged: false,
+        };
+      }
+      const newKey = buildEvidenceKey(res);
+      const completedSameEvidence =
+        Boolean(state.cooldown?.completed) && state.cooldown?.evidenceKey === newKey;
+      if (state.phase === 'FINAL_REVIEW' && state.cooldown && (state.cooldown.completed || state.cooldown.clockUncertain)) {
+        if (completedSameEvidence || res.risk_level !== 'HIGH') {
+          // Do not restart an already-completed cooldown solely because TTL expired with unchanged evidence
+          return {
+            ...state,
+            phase: 'FINAL_REVIEW',
+            assessment: res,
+            isOfflineFallback: false,
+            fallbackReason: null,
+          };
+        }
+        // Materially new/worsened high-risk evidence requires fresh high-risk review
+        return {
+          ...state,
+          phase: 'HIGH_INTERVENTION',
+          assessment: res,
+          cooldown: null,
+          isOfflineFallback: false,
+          fallbackReason: null,
+        };
+      }
+      return {
+        ...state,
+        assessment: res,
+        isOfflineFallback: event.isOfflineFallback,
+        fallbackReason: event.fallbackReason,
+      };
+    }
+
     case 'ASSESSMENT_FAILED': {
       if (state.phase !== 'ASSESSING' && state.phase !== 'REASSESSING') {
         return state;

@@ -24,6 +24,7 @@ apps/mobile/ios/
 
 # Java / Gradle / Android
 .gradle/
+.cxx/
 build/
 local.properties
 *.apk

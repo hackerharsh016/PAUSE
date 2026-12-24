@@ -2,12 +2,16 @@ import React, { useState } from 'react';
 import { ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { getActiveAccessToken } from '../../src/auth/supabaseAuth';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { maskContactHint, useGuardianStore } from '../../src/services/guardianService';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 /**
  * Screen 44 — Add / invite trusted contact (/guardians/invite).
@@ -19,6 +23,7 @@ export default function InviteGuardianScreen() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleInvite = async () => {
     const cleanName = name.trim();
@@ -32,9 +37,35 @@ export default function InviteGuardianScreen() {
       return;
     }
     setError(null);
-    const id = `rel-${Date.now()}`;
-    const now = new Date();
-    const expiresAt = new Date(now.getTime() + 48 * 3600 * 1000).toISOString();
+    setSubmitting(true);
+
+    let id = `rel-${Date.now()}`;
+    let expiresAt = new Date(Date.now() + 48 * 3600 * 1000).toISOString();
+    let shareMessage =
+      'Join me on PAUSE Safe Pay as an advisory trusted contact. Invitations expire in 48 hours. (Sign in to generate a live single-use token.)';
+
+    try {
+      const authToken = await getActiveAccessToken();
+      if (authToken) {
+        const api = new PauseApiClient({ baseUrl: DEFAULT_API_BASE, getAccessToken: async () => authToken });
+        const res = await api.inviteGuardian({
+          intended_contact_hint: cleanContact,
+          display_label: cleanName,
+          expires_in_hours: 48,
+        });
+        id = res.relationship_id;
+        expiresAt = res.expires_at;
+        useGuardianStore.setState({ connectedToBackend: true });
+        if (res.invitation_token_once) {
+          shareMessage = `Join me on PAUSE Safe Pay as an advisory trusted contact. Single-use token (expires in 48h): ${res.invitation_token_once}`;
+        }
+      }
+    } catch (err) {
+      setSubmitting(false);
+      setError(err instanceof Error ? err.message : 'Unable to create guardian invite.');
+      return;
+    }
+
     upsertRelationship({
       id,
       senderId: 'local-user',
@@ -43,15 +74,14 @@ export default function InviteGuardianScreen() {
       displayLabel: cleanName,
       contactMasked: maskContactHint(cleanContact),
       expiresAt,
-      createdAt: now.toISOString(),
+      createdAt: new Date().toISOString(),
     });
-    // Explicit user-initiated native share (never claims SMS sent automatically)
+    setSubmitting(false);
+
     try {
-      await Share.share({
-        message: `Join me on PAUSE Safe Pay as an advisory trusted contact. Invitations expire in 48 hours. (Connect cloud backend to generate a live single-use token.)`,
-      });
+      await Share.share({ message: shareMessage });
     } catch {
-      // User dismissed share sheet — relationship stays pending locally
+      // User dismissed share sheet — relationship stays pending
     }
     router.replace(`/guardians/${id}`);
   };
@@ -100,7 +130,12 @@ export default function InviteGuardianScreen() {
           {error ? <Text style={styles.err}>{error}</Text> : null}
 
           <View style={styles.actions}>
-            <GlassButton label="Share invitation" onPress={() => void handleInvite()} />
+            <GlassButton
+              label="Share invitation"
+              loading={submitting}
+              disabled={submitting}
+              onPress={() => void handleInvite()}
+            />
             <GlassButton label="Cancel" variant="secondary" onPress={() => router.back()} />
           </View>
         </ScrollView>

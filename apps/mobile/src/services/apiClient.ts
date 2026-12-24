@@ -5,11 +5,21 @@
 
 import type { z } from 'zod';
 import {
+  DeviceRegisterResponseSchema,
   ErrorEnvelopeSchema,
+  GuardianAlertDetailSchema,
+  GuardianInviteResponseSchema,
+  GuardianPolicyResponseSchema,
+  GuardianRelationshipListSchema,
+  GuardianRelationshipSummarySchema,
+  GuardianResponseResultSchema,
   HealthResponseSchema,
+  NotificationInboxListSchema,
+  PrivacyActionResponseSchema,
   ReadinessResponseSchema,
   RiskAssessResponseSchema,
   RiskConfigResponseSchema,
+  ScamCheckResponseSchema,
 } from '../contracts/schemas';
 
 export class ApiClientError extends Error {
@@ -176,6 +186,168 @@ export class PauseApiClient {
       method: 'POST',
       body: payload,
       idempotencyKey,
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  listGuardians(signal?: AbortSignal) {
+    return this.requestJson('/api/v1/guardians', GuardianRelationshipListSchema, {
+      method: 'GET',
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  inviteGuardian(
+    payload: { intended_contact_hint: string; display_label: string; expires_in_hours?: number },
+    signal?: AbortSignal,
+  ) {
+    return this.requestJson('/api/v1/guardians/invite', GuardianInviteResponseSchema, {
+      method: 'POST',
+      body: payload,
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  acceptGuardianInvite(invitationToken: string, signal?: AbortSignal) {
+    return this.requestJson('/api/v1/guardians/accept', GuardianRelationshipSummarySchema, {
+      method: 'POST',
+      body: { invitation_token: invitationToken },
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  revokeGuardian(relationshipId: string, signal?: AbortSignal) {
+    return this.requestJson(
+      `/api/v1/guardians/${encodeURIComponent(relationshipId)}`,
+      GuardianRelationshipSummarySchema.pick({ status: true }).extend({ relationship_id: GuardianRelationshipSummarySchema.shape.id }),
+      {
+        method: 'DELETE',
+        requiresAuth: true,
+        signal,
+      },
+    );
+  }
+
+  getGuardianPolicy(signal?: AbortSignal) {
+    return this.requestJson('/api/v1/guardians/policy', GuardianPolicyResponseSchema, {
+      method: 'GET',
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  updateGuardianPolicy(
+    payload: {
+      enabled: boolean;
+      threshold_paise: number | null;
+      notify_levels: ('MEDIUM' | 'HIGH')[];
+      timeout_seconds: number;
+      share_amount: boolean;
+      share_masked_receiver: boolean;
+      share_reason_codes: boolean;
+    },
+    signal?: AbortSignal,
+  ) {
+    return this.requestJson('/api/v1/guardians/policy', GuardianPolicyResponseSchema, {
+      method: 'PUT',
+      body: payload,
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  createGuardianAlert(
+    payload: { assessment_id: string; draft_revision: number; masked_receiver?: string | null },
+    idempotencyKey: string,
+    signal?: AbortSignal,
+  ) {
+    return this.requestJson('/api/v1/guardian-alerts', GuardianAlertDetailSchema, {
+      method: 'POST',
+      body: payload,
+      idempotencyKey,
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  getGuardianAlert(alertId: string, signal?: AbortSignal) {
+    return this.requestJson(
+      `/api/v1/guardian-alerts/${encodeURIComponent(alertId)}`,
+      GuardianAlertDetailSchema,
+      {
+        method: 'GET',
+        requiresAuth: true,
+        signal,
+      },
+    );
+  }
+
+  respondGuardianAlert(
+    alertId: string,
+    payload: { advice: 'RECOMMEND_CANCEL' | 'LOOKS_OKAY_AFTER_VERIFICATION'; note?: string | null },
+    idempotencyKey: string,
+    signal?: AbortSignal,
+  ) {
+    return this.requestJson(
+      `/api/v1/guardian-alerts/${encodeURIComponent(alertId)}/response`,
+      GuardianResponseResultSchema,
+      {
+        method: 'POST',
+        body: payload,
+        idempotencyKey,
+        requiresAuth: true,
+        signal,
+      },
+    );
+  }
+
+  registerDevice(
+    payload: { platform: 'android' | 'ios'; push_token: string },
+    signal?: AbortSignal,
+  ) {
+    return this.requestJson('/api/v1/devices/register', DeviceRegisterResponseSchema, {
+      method: 'POST',
+      body: payload,
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  listNotifications(signal?: AbortSignal) {
+    return this.requestJson('/api/v1/notifications', NotificationInboxListSchema, {
+      method: 'GET',
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  exportPrivacyData(signal?: AbortSignal) {
+    return this.requestJson('/api/v1/privacy/export', PrivacyActionResponseSchema, {
+      method: 'POST',
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  deletePrivacyData(signal?: AbortSignal) {
+    return this.requestJson('/api/v1/privacy/delete', PrivacyActionResponseSchema, {
+      method: 'POST',
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  checkScamOnline(
+    payload: { content_type: 'text' | 'link' | 'qr'; content: string },
+    signal?: AbortSignal,
+  ) {
+    return this.requestJson('/api/v1/scam/check', ScamCheckResponseSchema, {
+      method: 'POST',
+      body: payload,
       requiresAuth: true,
       signal,
     });

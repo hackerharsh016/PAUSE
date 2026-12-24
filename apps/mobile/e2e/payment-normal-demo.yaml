@@ -1,0 +1,32 @@
+appId: com.pause.safepay.dev
+---
+- launchApp
+- tapOn:
+    text: "Get started"
+    optional: true
+- tapOn:
+    text: "Continue"
+    optional: true
+- tapOn:
+    text: "Continue in local-only mode"
+    optional: true
+- tapOn:
+    text: "Manage later"
+    optional: true
+- tapOn:
+    text: "Not now"
+    optional: true
+- assertVisible: "Scan & Pay"
+- tapOn: "UPI ID"
+- inputText: "demo.merchant@example"
+- tapOn: "Continue"
+- assertVisible: "Enter amount"
+- tapOn: "Enter amount"
+- tapOn: "1"
+- tapOn: "0"
+- tapOn: "0"
+- tapOn: "Choose payment app"
+- tapOn: "Demo handoff preview (Screen 36)"
+- tapOn: "Use selected app"
+- tapOn: "Pay ₹100"
+- assertVisible: "Demo preview complete|Some checks couldn't run|Review available checks & unlock"

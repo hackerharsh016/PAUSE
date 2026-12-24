@@ -73,25 +73,46 @@ function withPauseNativeConfig(config) {
 
 function withWindowsCmakePathFix(config) {
   return withAppBuildGradle(config, (cfg) => {
-    const contents = cfg.modResults.contents;
-    if (contents.includes('CMAKE_OBJECT_PATH_MAX')) {
-      return cfg;
+    let contents = cfg.modResults.contents;
+    if (!contents.includes('CMAKE_OBJECT_PATH_MAX')) {
+      const anchor = 'buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL",';
+      const idx = contents.indexOf(anchor);
+      if (idx !== -1) {
+        const lineEnd = contents.indexOf('\n', idx);
+        const snippet = [
+          '',
+          '        externalNativeBuild {',
+          '            cmake {',
+          '                arguments "-DCMAKE_OBJECT_PATH_MAX=220"',
+          '            }',
+          '        }',
+        ].join('\n');
+        contents = contents.slice(0, lineEnd) + snippet + contents.slice(lineEnd);
+      }
+    } else {
+      contents = contents.replace(
+        '-DCMAKE_OBJECT_PATH_MAX=128',
+        '-DCMAKE_OBJECT_PATH_MAX=220',
+      );
     }
-    const anchor = 'buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL",';
-    const idx = contents.indexOf(anchor);
-    if (idx === -1) {
-      return cfg;
+
+    if (!contents.includes('buildStagingDirectory')) {
+      const androidAnchor = "namespace 'com.pause.safepay.dev'";
+      const aIdx = contents.indexOf(androidAnchor);
+      if (aIdx !== -1) {
+        const aEnd = contents.indexOf('\n', aIdx);
+        const stageSnippet = [
+          '',
+          '    externalNativeBuild {',
+          '        cmake {',
+          '            buildStagingDirectory = file("${rootDir}/../../../.cxx")',
+          '        }',
+          '    }',
+        ].join('\n');
+        contents = contents.slice(0, aEnd) + stageSnippet + contents.slice(aEnd);
+      }
     }
-    const lineEnd = contents.indexOf('\n', idx);
-    const snippet = [
-      '',
-      '        externalNativeBuild {',
-      '            cmake {',
-      '                arguments "-DCMAKE_OBJECT_PATH_MAX=128"',
-      '            }',
-      '        }',
-    ].join('\n');
-    cfg.modResults.contents = contents.slice(0, lineEnd) + snippet + contents.slice(lineEnd);
+    cfg.modResults.contents = contents;
     return cfg;
   });
 }

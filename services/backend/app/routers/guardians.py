@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Depends, Header, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, Request
 
 from app.auth import AuthenticatedUser, get_current_user
 from app.canonical import idempotency_body_fingerprint
 from app.errors import PauseApiError
 from app.guardian_store import GuardianDomainStore
+from app.outbox_worker import ExpoPushTransport, process_outbox_once
 from app.schemas.common import ErrorEnvelope
 from app.schemas.devices import DeviceRegisterRequest, DeviceRegisterResponse
 from app.schemas.guardian import (
@@ -179,10 +180,10 @@ def update_guardian_policy(
 def create_guardian_alert(
     request: Request,
     body: GuardianAlertCreateRequest,
+    background_tasks: BackgroundTasks,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
     user: AuthenticatedUser = Depends(get_current_user),
 ) -> GuardianAlertDetail:
-    _ = idempotency_key
     risk_store = getattr(request.app.state, "risk_state_store", None)
     if risk_store is None:
         raise PauseApiError(status_code=404, code="ASSESSMENT_NOT_FOUND", message="Assessment not found.")
@@ -194,17 +195,29 @@ def create_guardian_alert(
     if meta["revision"] != body.draft_revision:
         raise PauseApiError(status_code=409, code="REVISION_MISMATCH", message="Draft revision does not match the supplied assessment.")
 
-    rec = _get_guardian_store(request).create_alert_for_assessment(
+    masked = (body.masked_receiver or "").strip()
+    if not masked or "upi://" in masked.lower():
+        masked = "masked-recipient"
+    fp = idempotency_body_fingerprint(body.model_dump(mode="json")) if idempotency_key else None
+
+    g_store = _get_guardian_store(request)
+    rec = g_store.create_alert_for_assessment(
         sender_id=user.user_id,
         assessment_id=body.assessment_id,
         draft_id=uuid.UUID(meta["draft_id"]),
         draft_revision=body.draft_revision,
         risk_level=meta["risk_level"],
         amount_paise=meta["amount_paise"],
-        masked_receiver="masked-recipient",
+        masked_receiver=masked,
         reason_codes=meta["reason_codes"],
         assessment_expires_at=meta["expires_at"],
+        idempotency_key=idempotency_key,
+        body_hash=fp,
     )
+    settings = getattr(request.app.state, "settings", None)
+    token = getattr(settings, "expo_access_token", "") if settings else ""
+    if token.strip():
+        background_tasks.add_task(process_outbox_once, g_store, ExpoPushTransport(access_token=token))
     return _to_alert_detail(rec)
 
 
