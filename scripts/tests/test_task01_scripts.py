@@ -95,18 +95,36 @@ class TestSafeExtractZip(unittest.TestCase):
 
 class TestRepoManifestAndProvenance(unittest.TestCase):
     def test_ui_manifest_covers_all_66_screens(self) -> None:
-        manifest = build_manifest(ROOT / "UI")
+        manifest_path = ROOT / "docs" / "ui-manifest.json"
+        self.assertTrue(manifest_path.is_file(), "docs/ui-manifest.json missing")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(len(manifest), 66)
         ids = [item["screen_id"] for item in manifest]
         self.assertEqual(ids, [f"{i:02d}" for i in range(1, 67)])
         missing = [item["screen_id"] for item in manifest if item["status"] == "missing"]
         self.assertEqual(missing, [])
-        # Screen 11 & 24 are jpg substitutes; screen 25 is png
         by_id = {item["screen_id"]: item for item in manifest}
         self.assertTrue(by_id["11"]["source_png"].endswith("screen.jpg"))
         self.assertTrue(by_id["24"]["source_png"].endswith("screen.jpg"))
         self.assertTrue(by_id["25"]["source_png"].endswith("screen.png"))
         self.assertEqual(by_id["25"]["viewport_px"], {"width": 390, "height": 884})
+
+        ui_dir = ROOT / "UI"
+        if ui_dir.is_dir():
+            built = build_manifest(ui_dir)
+            self.assertEqual(len(built), 66)
+        else:
+            # Verify build_manifest behavior with an isolated fixture when raw UI/ is removed
+            with tempfile.TemporaryDirectory() as td:
+                tmp_ui = Path(td) / "UI"
+                s01 = tmp_ui / "screen_01_splash"
+                s01.mkdir(parents=True)
+                (s01 / "screen.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+                (s01 / "code.html").write_text("<html></html>", encoding="utf-8")
+                built = build_manifest(tmp_ui)
+                self.assertEqual(len(built), 66)
+                self.assertEqual(built[0]["screen_id"], "01")
+                self.assertEqual(built[0]["status"], "reference")
 
     def test_ml_provenance_matches_expected_counts(self) -> None:
         prov_path = ROOT / "ml" / "data" / "provenance.json"
