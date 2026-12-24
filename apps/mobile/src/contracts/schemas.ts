@@ -29,7 +29,7 @@ export const ReadinessResponseSchema = z
     model_loaded: z.boolean(),
     model_version: z.string().nullable(),
     policy_version: z.string().nullable(),
-    mode: z.enum(['ONLINE_HYBRID', 'RULES_ONLY_PENDING']),
+    mode: z.enum(['ONLINE_HYBRID', 'RULES_ONLY', 'RULES_ONLY_PENDING']),
     checked_at: z.string(),
     notes: z.array(z.string()),
   })

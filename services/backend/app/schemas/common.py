@@ -33,6 +33,6 @@ class ReadinessResponse(BaseModel):
     model_loaded: bool
     model_version: str | None = None
     policy_version: str | None = None
-    mode: Literal["ONLINE_HYBRID", "RULES_ONLY_PENDING"]
+    mode: Literal["ONLINE_HYBRID", "RULES_ONLY", "RULES_ONLY_PENDING"]
     checked_at: datetime
     notes: list[str] = Field(default_factory=list)

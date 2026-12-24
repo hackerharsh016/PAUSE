@@ -81,7 +81,7 @@ export interface ReadinessResponse {
   model_loaded: boolean;
   model_version: string | null;
   policy_version: string | null;
-  mode: 'ONLINE_HYBRID' | 'RULES_ONLY_PENDING';
+  mode: 'ONLINE_HYBRID' | 'RULES_ONLY' | 'RULES_ONLY_PENDING';
   checked_at: string;
   notes: string[];
 }
@@ -124,6 +124,11 @@ export interface RiskAssessRequest {
   amount_paise: number;
   features: RiskFeatures;
   availability: Partial<Record<FeatureName, SignalMeta>>;
+}
+
+export interface RiskReassessRequest extends RiskAssessRequest {
+  prior_assessment_id: string;
+  purpose_answer?: PaymentPurpose | null;
 }
 
 export interface EvidenceItem {

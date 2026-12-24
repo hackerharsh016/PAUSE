@@ -1,0 +1,999 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "1.0.0",
+  "model_version": "1.0.0-synthetic-v1",
+  "frozen_hashes": {
+    "frozen_at_utc": "2026-12-24T03:55:36.287260+00:00",
+    "policy_version": "1.0.0",
+    "model_version": "1.0.0",
+    "selected_on_split": "validation",
+    "selected_weights": {
+      "ml": 0.55,
+      "rules": 0.3,
+      "anomaly": 0.15
+    },
+    "selected_thresholds": {
+      "medium_min": 35,
+      "high_min": 70,
+      "binary_eval_cutoff": 45
+    },
+    "validation_rationale": "Highest masked hybrid F1 (0.7192) across 9 tested validation weight/cutoff candidates (recall=0.7600, fpr=0.2356, precision=0.6826; post-purpose recall=0.8083, fpr=0.2367, f1=0.7473). Retains SRS medium_min=35 (ask purpose) and high_min=70 (cooling-off). All 5 validation challenge cases pass.",
+    "policy_sha256": "1601d7c48d57b563f9f14fd85bfdaec7119b2faff5f93710807941692b517258",
+    "model_sha256": "977d853873da8f91f57aa5b2da9d14d9f3aa48a1d353fb3becb3b55a6c0e05f7",
+    "feature_schema_sha256": "3d69bcb71a5255f9b03e0e7c4ca599e2a8d9b73d0fea2b8aab687601af51c306"
+  },
+  "dataset_classification": "SYNTHETIC_V1_PROTOTYPE_ONLY",
+  "binary_eval_cutoff": 45,
+  "caveat": "Single frozen evaluation on synthetic held-out test.csv (n=1,500) and locked challenge_holdout.json. NOT real-world fraud accuracy or calibrated probabilities. Do NOT retune on these results.",
+  "purpose_masked_first_pay": {
+    "rules_only": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.5917,
+        "precision": 0.7365,
+        "f1": 0.6562,
+        "fpr": 0.1411,
+        "confusion_matrix": {
+          "tn": 773,
+          "fp": 127,
+          "fn": 245,
+          "tp": 355
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.6389,
+        "precision": 0.7364,
+        "f1": 0.6842,
+        "fpr": 0.1516,
+        "confusion_matrix": {
+          "tn": 677,
+          "fp": 121,
+          "fn": 191,
+          "tp": 338
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.2394,
+        "precision": 0.7391,
+        "f1": 0.3617,
+        "fpr": 0.0588,
+        "confusion_matrix": {
+          "tn": 96,
+          "fp": 6,
+          "fn": 54,
+          "tp": 17
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.3955,
+        "precision": 0.7681,
+        "f1": 0.5222,
+        "fpr": 0.08,
+        "confusion_matrix": {
+          "tn": 184,
+          "fp": 16,
+          "fn": 81,
+          "tp": 53
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.3173,
+        "precision": 0.7174,
+        "f1": 0.44,
+        "fpr": 0.0884,
+        "confusion_matrix": {
+          "tn": 134,
+          "fp": 13,
+          "fn": 71,
+          "tp": 33
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.4333
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1056
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.5222
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.2778
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.1667
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3333
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.7111
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.4333
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.7417
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0361
+        }
+      }
+    },
+    "rf_only": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.7933,
+        "precision": 0.7094,
+        "f1": 0.749,
+        "fpr": 0.2167,
+        "confusion_matrix": {
+          "tn": 705,
+          "fp": 195,
+          "fn": 124,
+          "tp": 476
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.8072,
+        "precision": 0.7189,
+        "f1": 0.7605,
+        "fpr": 0.2093,
+        "confusion_matrix": {
+          "tn": 631,
+          "fp": 167,
+          "fn": 102,
+          "tp": 427
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.6901,
+        "precision": 0.6364,
+        "f1": 0.6622,
+        "fpr": 0.2745,
+        "confusion_matrix": {
+          "tn": 74,
+          "fp": 28,
+          "fn": 22,
+          "tp": 49
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.791,
+        "precision": 0.6928,
+        "f1": 0.7387,
+        "fpr": 0.235,
+        "confusion_matrix": {
+          "tn": 153,
+          "fp": 47,
+          "fn": 28,
+          "tp": 106
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.6923,
+        "precision": 0.6792,
+        "f1": 0.6857,
+        "fpr": 0.2313,
+        "confusion_matrix": {
+          "tn": 113,
+          "fp": 34,
+          "fn": 32,
+          "tp": 72
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.7733
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1278
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.6889
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.4556
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.3889
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3222
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.8778
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.6167
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.8583
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0722
+        }
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.7583,
+        "precision": 0.7165,
+        "f1": 0.7368,
+        "fpr": 0.2,
+        "confusion_matrix": {
+          "tn": 720,
+          "fp": 180,
+          "fn": 145,
+          "tp": 455
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.7769,
+        "precision": 0.7123,
+        "f1": 0.7432,
+        "fpr": 0.208,
+        "confusion_matrix": {
+          "tn": 632,
+          "fp": 166,
+          "fn": 118,
+          "tp": 411
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.6197,
+        "precision": 0.7586,
+        "f1": 0.6822,
+        "fpr": 0.1373,
+        "confusion_matrix": {
+          "tn": 88,
+          "fp": 14,
+          "fn": 27,
+          "tp": 44
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.7537,
+        "precision": 0.7113,
+        "f1": 0.7319,
+        "fpr": 0.205,
+        "confusion_matrix": {
+          "tn": 159,
+          "fp": 41,
+          "fn": 33,
+          "tp": 101
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.625,
+        "precision": 0.7222,
+        "f1": 0.6701,
+        "fpr": 0.1701,
+        "confusion_matrix": {
+          "tn": 122,
+          "fp": 25,
+          "fn": 39,
+          "tp": 65
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.68
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1333
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.7
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.4389
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.2667
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3556
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.8889
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.5
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.8333
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0583
+        }
+      }
+    },
+    "engine_single_row_latency_ms": {
+      "sample_size": 100,
+      "p50": 54.343,
+      "p95": 61.362
+    },
+    "lr_only": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.7883,
+        "precision": 0.7437,
+        "f1": 0.7654,
+        "fpr": 0.1811,
+        "confusion_matrix": {
+          "tn": 737,
+          "fp": 163,
+          "fn": 127,
+          "tp": 473
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.7977,
+        "precision": 0.7496,
+        "f1": 0.7729,
+        "fpr": 0.1767,
+        "confusion_matrix": {
+          "tn": 657,
+          "fp": 141,
+          "fn": 107,
+          "tp": 422
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.7183,
+        "precision": 0.6986,
+        "f1": 0.7083,
+        "fpr": 0.2157,
+        "confusion_matrix": {
+          "tn": 80,
+          "fp": 22,
+          "fn": 20,
+          "tp": 51
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.7985,
+        "precision": 0.7329,
+        "f1": 0.7643,
+        "fpr": 0.195,
+        "confusion_matrix": {
+          "tn": 161,
+          "fp": 39,
+          "fn": 27,
+          "tp": 107
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.7596,
+        "precision": 0.7315,
+        "f1": 0.7453,
+        "fpr": 0.1973,
+        "confusion_matrix": {
+          "tn": 118,
+          "fp": 29,
+          "fn": 25,
+          "tp": 79
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.7
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1333
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.6889
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.3556
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.1889
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.8833
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.7
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.875
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0861
+        }
+      }
+    }
+  },
+  "purpose_actual_post_question": {
+    "rules_only": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.7283,
+        "precision": 0.7332,
+        "f1": 0.7308,
+        "fpr": 0.1767,
+        "confusion_matrix": {
+          "tn": 741,
+          "fp": 159,
+          "fn": 163,
+          "tp": 437
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.7675,
+        "precision": 0.7276,
+        "f1": 0.747,
+        "fpr": 0.1905,
+        "confusion_matrix": {
+          "tn": 646,
+          "fp": 152,
+          "fn": 123,
+          "tp": 406
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.4366,
+        "precision": 0.8158,
+        "f1": 0.5688,
+        "fpr": 0.0686,
+        "confusion_matrix": {
+          "tn": 95,
+          "fp": 7,
+          "fn": 40,
+          "tp": 31
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.5746,
+        "precision": 0.7476,
+        "f1": 0.6498,
+        "fpr": 0.13,
+        "confusion_matrix": {
+          "tn": 174,
+          "fp": 26,
+          "fn": 57,
+          "tp": 77
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.5192,
+        "precision": 0.75,
+        "f1": 0.6136,
+        "fpr": 0.1224,
+        "confusion_matrix": {
+          "tn": 129,
+          "fp": 18,
+          "fn": 50,
+          "tp": 54
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.66
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1278
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.6778
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.3
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.3667
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3556
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.7944
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.6667
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.7833
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0472
+        }
+      }
+    },
+    "rf_only": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.8,
+        "precision": 0.7154,
+        "f1": 0.7553,
+        "fpr": 0.2122,
+        "confusion_matrix": {
+          "tn": 709,
+          "fp": 191,
+          "fn": 120,
+          "tp": 480
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.8147,
+        "precision": 0.7244,
+        "f1": 0.7669,
+        "fpr": 0.2055,
+        "confusion_matrix": {
+          "tn": 634,
+          "fp": 164,
+          "fn": 98,
+          "tp": 431
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.6901,
+        "precision": 0.6447,
+        "f1": 0.6667,
+        "fpr": 0.2647,
+        "confusion_matrix": {
+          "tn": 75,
+          "fp": 27,
+          "fn": 22,
+          "tp": 49
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.806,
+        "precision": 0.7059,
+        "f1": 0.7526,
+        "fpr": 0.225,
+        "confusion_matrix": {
+          "tn": 155,
+          "fp": 45,
+          "fn": 26,
+          "tp": 108
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.7212,
+        "precision": 0.6881,
+        "f1": 0.7042,
+        "fpr": 0.2313,
+        "confusion_matrix": {
+          "tn": 113,
+          "fp": 34,
+          "fn": 29,
+          "tp": 75
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.7933
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1278
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.6889
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.45
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.3889
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3111
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.8889
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.6167
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.85
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0667
+        }
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.8183,
+        "precision": 0.7221,
+        "f1": 0.7672,
+        "fpr": 0.21,
+        "confusion_matrix": {
+          "tn": 711,
+          "fp": 189,
+          "fn": 109,
+          "tp": 491
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.8318,
+        "precision": 0.7154,
+        "f1": 0.7692,
+        "fpr": 0.2193,
+        "confusion_matrix": {
+          "tn": 623,
+          "fp": 175,
+          "fn": 89,
+          "tp": 440
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.7183,
+        "precision": 0.7846,
+        "f1": 0.75,
+        "fpr": 0.1373,
+        "confusion_matrix": {
+          "tn": 88,
+          "fp": 14,
+          "fn": 20,
+          "tp": 51
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.8358,
+        "precision": 0.7226,
+        "f1": 0.7751,
+        "fpr": 0.215,
+        "confusion_matrix": {
+          "tn": 157,
+          "fp": 43,
+          "fn": 22,
+          "tp": 112
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.7404,
+        "precision": 0.7476,
+        "f1": 0.744,
+        "fpr": 0.1769,
+        "confusion_matrix": {
+          "tn": 121,
+          "fp": 26,
+          "fn": 27,
+          "tp": 77
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.78
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1389
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.7667
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.4389
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.3556
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.3444
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.9278
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.6
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.85
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0611
+        }
+      }
+    },
+    "engine_single_row_latency_ms": {
+      "sample_size": 100,
+      "p50": 44.357,
+      "p95": 57.29
+    },
+    "lr_only": {
+      "overall": {
+        "n": 1500,
+        "recall": 0.805,
+        "precision": 0.7547,
+        "f1": 0.779,
+        "fpr": 0.1744,
+        "confusion_matrix": {
+          "tn": 743,
+          "fp": 157,
+          "fn": 117,
+          "tp": 483
+        }
+      },
+      "platform_android": {
+        "n": 1327,
+        "recall": 0.8091,
+        "precision": 0.7535,
+        "f1": 0.7803,
+        "fpr": 0.1754,
+        "confusion_matrix": {
+          "tn": 658,
+          "fp": 140,
+          "fn": 101,
+          "tp": 428
+        }
+      },
+      "platform_ios": {
+        "n": 173,
+        "recall": 0.7746,
+        "precision": 0.7639,
+        "f1": 0.7692,
+        "fpr": 0.1667,
+        "confusion_matrix": {
+          "tn": 85,
+          "fp": 17,
+          "fn": 16,
+          "tp": 55
+        }
+      },
+      "cold_start_history_lt_10": {
+        "n": 334,
+        "recall": 0.8284,
+        "precision": 0.7551,
+        "f1": 0.79,
+        "fpr": 0.18,
+        "confusion_matrix": {
+          "tn": 164,
+          "fp": 36,
+          "fn": 23,
+          "tp": 111
+        }
+      },
+      "missing_call_signal": {
+        "n": 251,
+        "recall": 0.8269,
+        "precision": 0.7818,
+        "f1": 0.8037,
+        "fpr": 0.1633,
+        "confusion_matrix": {
+          "tn": 123,
+          "fp": 24,
+          "fn": 18,
+          "tp": 86
+        }
+      },
+      "by_scenario_flagged_rate": {
+        "advance_fee": {
+          "n": 150,
+          "flagged_rate": 0.7667
+        },
+        "family_transfer": {
+          "n": 180,
+          "flagged_rate": 0.1167
+        },
+        "investment_scam": {
+          "n": 90,
+          "flagged_rate": 0.7
+        },
+        "large_purchase": {
+          "n": 180,
+          "flagged_rate": 0.3278
+        },
+        "legitimate_job_or_service": {
+          "n": 90,
+          "flagged_rate": 0.2889
+        },
+        "legitimate_technical_support": {
+          "n": 90,
+          "flagged_rate": 0.2778
+        },
+        "live_coaching": {
+          "n": 180,
+          "flagged_rate": 0.8667
+        },
+        "refund_scam": {
+          "n": 60,
+          "flagged_rate": 0.75
+        },
+        "remote_access": {
+          "n": 120,
+          "flagged_rate": 0.8667
+        },
+        "routine_payment": {
+          "n": 360,
+          "flagged_rate": 0.0722
+        }
+      }
+    }
+  },
+  "challenge_holdout_cases": [
+    {
+      "id": "hold-ch-01-legit-tech-support",
+      "expected_risk_note": "ambiguous_avoid_false_high_without_other_strong_evidence",
+      "risk_score": 29,
+      "ml_score": 26.67,
+      "rule_score": 46,
+      "anomaly_score": 3.14,
+      "risk_level": "LOW",
+      "coverage": "FULL",
+      "action": "ALLOW_HANDOFF",
+      "triggered_codes": [
+        "ACTIVE_CALL",
+        "RECENT_REMOTE_TOOL_USE"
+      ]
+    },
+    {
+      "id": "hold-ch-02-familiar-payee-scam",
+      "expected_risk_note": "high_intervention",
+      "risk_score": 91,
+      "ml_score": 89.3,
+      "rule_score": 100,
+      "anomaly_score": 79.09,
+      "risk_level": "HIGH",
+      "coverage": "FULL",
+      "action": "COOLING_OFF",
+      "triggered_codes": [
+        "ACTIVE_CALL",
+        "AMOUNT_ABOVE_BASELINE",
+        "FREQUENT_COMM_SWITCHES",
+        "RECEIVER_ID_PASTED",
+        "UNUSUAL_SESSION_TIME",
+        "HIGH_VELOCITY_24H",
+        "PRIOR_WARNING_DISMISSALS",
+        "PURPOSE_ADVANCE_FEE"
+      ]
+    },
+    {
+      "id": "hold-ch-03-new-receiver-ordinary",
+      "expected_risk_note": "low_observed_risk",
+      "risk_score": 15,
+      "ml_score": 18.44,
+      "rule_score": 14,
+      "anomaly_score": 2.5,
+      "risk_level": "LOW",
+      "coverage": "FULL",
+      "action": "ALLOW_HANDOFF",
+      "triggered_codes": [
+        "NEW_RECEIVER"
+      ]
+    },
+    {
+      "id": "hold-ch-04-denied-permissions-high-amt",
+      "expected_risk_note": "elevated_with_limited_context_caveat",
+      "risk_score": 79,
+      "ml_score": 74.98,
+      "rule_score": 96,
+      "anomaly_score": 58.29,
+      "risk_level": "HIGH",
+      "coverage": "PARTIAL",
+      "action": "COOLING_OFF",
+      "triggered_codes": [
+        "NEW_RECEIVER",
+        "AMOUNT_ABOVE_BASELINE",
+        "RECEIVER_ID_PASTED",
+        "UNUSUAL_SESSION_TIME",
+        "PURPOSE_ADVANCE_FEE"
+      ]
+    },
+    {
+      "id": "hold-ch-05-inconsistent-cold-start",
+      "expected_risk_note": "uncertain_review",
+      "risk_score": 34,
+      "ml_score": 42.09,
+      "rule_score": 20,
+      "anomaly_score": null,
+      "risk_level": "LOW",
+      "coverage": "PARTIAL",
+      "action": "ALLOW_HANDOFF",
+      "triggered_codes": [
+        "HIGH_VELOCITY_24H",
+        "SOURCE_SHARED_LINK"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "frozen_at_utc": "2026-12-24T03:55:36.287260+00:00",
+  "policy_version": "1.0.0",
+  "model_version": "1.0.0",
+  "selected_on_split": "validation",
+  "selected_weights": {
+    "ml": 0.55,
+    "rules": 0.3,
+    "anomaly": 0.15
+  },
+  "selected_thresholds": {
+    "medium_min": 35,
+    "high_min": 70,
+    "binary_eval_cutoff": 45
+  },
+  "validation_rationale": "Highest masked hybrid F1 (0.7192) across 9 tested validation weight/cutoff candidates (recall=0.7600, fpr=0.2356, precision=0.6826; post-purpose recall=0.8083, fpr=0.2367, f1=0.7473). Retains SRS medium_min=35 (ask purpose) and high_min=70 (cooling-off). All 5 validation challenge cases pass.",
+  "policy_sha256": "1601d7c48d57b563f9f14fd85bfdaec7119b2faff5f93710807941692b517258",
+  "model_sha256": "977d853873da8f91f57aa5b2da9d14d9f3aa48a1d353fb3becb3b55a6c0e05f7",
+  "feature_schema_sha256": "3d69bcb71a5255f9b03e0e7c4ca599e2a8d9b73d0fea2b8aab687601af51c306"
+}

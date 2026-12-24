@@ -625,6 +625,7 @@
           "mode": {
             "enum": [
               "ONLINE_HYBRID",
+              "RULES_ONLY",
               "RULES_ONLY_PENDING"
             ],
             "title": "Mode",
@@ -1337,7 +1338,7 @@
     }
   },
   "info": {
-    "description": "Pre-payment scam-prevention intelligence & guardian API. Task 02 provides authoritative contracts, auth, and schema boundaries with honest 501/503 stubs for pending ML/guardian/safety tasks.",
+    "description": "Pre-payment scam-prevention intelligence & guardian API. Task 06 serves live hybrid risk inference with honest RULES_ONLY fallback; guardian and safety endpoints remain honest 501 stubs pending Tasks 08\u201309.",
     "title": "PAUSE Safe Pay API",
     "version": "0.1.0"
   },
@@ -2857,6 +2858,16 @@
             },
             "description": "Successful Response"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -2896,16 +2907,6 @@
               }
             },
             "description": "Unprocessable Entity"
-          },
-          "501": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelope"
-                }
-              }
-            },
-            "description": "Not Implemented"
           },
           "503": {
             "content": {
@@ -3003,6 +3004,16 @@
             },
             "description": "Successful Response"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -3042,16 +3053,6 @@
               }
             },
             "description": "Unprocessable Entity"
-          },
-          "501": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelope"
-                }
-              }
-            },
-            "description": "Not Implemented"
           },
           "503": {
             "content": {
