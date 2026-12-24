@@ -7,6 +7,7 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Process
 import android.os.SystemClock
@@ -179,8 +180,14 @@ class PauseDeviceIntelligenceModule : Module() {
     AsyncFunction("openUsageAccessSettings") {
       val activity = appContext.currentActivity ?: return@AsyncFunction false
       return@AsyncFunction try {
-        val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-        activity.startActivity(intent)
+        val scopedIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
+          data = Uri.parse("package:${activity.packageName}")
+        }
+        try {
+          activity.startActivity(scopedIntent)
+        } catch (_: Exception) {
+          activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+        }
         true
       } catch (_: Exception) {
         false

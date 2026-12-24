@@ -1,6 +1,9 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
   <!-- Optional cellular call-state proxy ONLY (never call audio or phone numbers). -->
   <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+  <!-- Optional UsageStats special access (user enables manually in Android Settings -> Usage access). -->
+  <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
 
   <!-- Targeted package visibility ONLY for known remote-support tools (NO QUERY_ALL_PACKAGES). -->
   <queries>

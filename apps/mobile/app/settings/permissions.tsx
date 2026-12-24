@@ -1,28 +1,53 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AppState, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AppState, Linking, PermissionsAndroid, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getDeviceIntelligence, type PermissionStatesResult } from '../../modules/pause-device-intelligence/src';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import { Colors, Spacing, Typography } from '../../src/theme/tokens';
 
 /** Screen 63 — Permissions management (/settings/permissions). User-triggered; never forces access. */
 export default function PermissionsManagementScreen() {
   const [perms, setPerms] = useState<PermissionStatesResult | null>(null);
+  const setPermission = useOnboardingStore((s) => s.setPermission);
+
+  const syncStorePermissions = useCallback(
+    (res: PermissionStatesResult) => {
+      setPerms(res);
+      setPermission(
+        'phoneState',
+        res.phoneState === 'granted'
+          ? 'granted'
+          : res.phoneState === 'unsupported'
+            ? 'unavailable'
+            : 'denied',
+      );
+      setPermission(
+        'usageAccess',
+        res.usageAccess === 'granted'
+          ? 'granted'
+          : res.usageAccess === 'unsupported'
+            ? 'unavailable'
+            : 'denied',
+      );
+    },
+    [setPermission],
+  );
 
   const refresh = useCallback(async () => {
     const res = await getDeviceIntelligence().getPermissionStates();
-    setPerms(res);
-  }, []);
+    syncStorePermissions(res);
+  }, [syncStorePermissions]);
 
   useEffect(() => {
     let active = true;
     void getDeviceIntelligence()
       .getPermissionStates()
       .then((res) => {
-        if (active) setPerms(res);
+        if (active) syncStorePermissions(res);
       });
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') void refresh();
@@ -31,7 +56,14 @@ export default function PermissionsManagementScreen() {
       active = false;
       sub.remove();
     };
-  }, [refresh]);
+  }, [refresh, syncStorePermissions]);
+
+  const handleRequestCallState = async () => {
+    if (Platform.OS === 'android') {
+      await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.READ_PHONE_STATE);
+      await refresh();
+    }
+  };
 
   return (
     <AppBackground>
@@ -43,6 +75,9 @@ export default function PermissionsManagementScreen() {
             <Row title="Usage Access (special)" value={perms?.usageAccess ?? 'checking'} desc="Checks recent remote-support app usage locally on Android." />
           </GlassSurface>
 
+          {Platform.OS === 'android' ? (
+            <GlassButton label="Allow call state permission" onPress={() => void handleRequestCallState()} />
+          ) : null}
           <GlassButton label="Open Android Usage Access settings" variant="secondary" onPress={() => void getDeviceIntelligence().openUsageAccessSettings()} />
           <GlassButton label="Open app OS settings" variant="ghost" onPress={() => void Linking.openSettings()} />
           <Text style={styles.note}>

@@ -24,6 +24,11 @@ export default function OfflineReviewScreen() {
   const dispatch = usePaymentOrchestrator((s) => s.dispatch);
   const cancelFlow = usePaymentOrchestrator((s) => s.cancelFlow);
 
+  const isAuthMissing =
+    fallbackReason === 'signed_out_local_only' ||
+    fallbackReason?.includes('401') ||
+    fallbackReason?.toLowerCase().includes('sign-in');
+
   return (
     <AppBackground>
       <SafeAreaView style={styles.safe}>
@@ -32,15 +37,22 @@ export default function OfflineReviewScreen() {
           <View style={styles.banner}>
             <WifiOff size={14} color={Colors.medium} />
             <Text style={styles.bannerText}>
-              {assessment?.mode === 'OFFLINE_RULES' ? 'Offline rules mode — online check unavailable' : 'Limited context — missing checks'}
+              {isAuthMissing
+                ? 'Local-only session — sign in for Cloud Hybrid ML'
+                : assessment?.mode === 'OFFLINE_RULES'
+                  ? 'Offline rules mode — online check unavailable'
+                  : 'Limited context — missing checks'}
             </Text>
           </View>
 
           <GlassSurface variant="medium" style={styles.heroCard}>
-            <Text style={styles.title}>Some checks couldn&apos;t run</Text>
+            <Text style={styles.title}>
+              {isAuthMissing ? 'Sign in for Cloud Hybrid ML' : "Some checks couldn't run"}
+            </Text>
             <Text style={styles.body}>
-              On-device rules ran using available signals only ({fallbackReason ?? 'limited_context'}).
-              Missing checks do NOT mean this payment is safe.
+              {isAuthMissing
+                ? 'On-device rules ran because no active PAUSE account session is signed in. Sign in or create a PAUSE account to score with the cloud Hybrid ML model.'
+                : `On-device rules ran using available signals only (${fallbackReason ?? 'limited_context'}). Missing checks do NOT mean this payment is safe.`}
             </Text>
           </GlassSurface>
 
@@ -58,14 +70,21 @@ export default function OfflineReviewScreen() {
           </GlassSurface>
 
           <View style={styles.actions}>
-            <GlassButton
-              label="Retry online check"
-              onPress={() => {
-                if (!frozenDraft) return;
-                void startAssessment(frozenDraft, { signedIn: true });
-                router.replace('/pay/assessing');
-              }}
-            />
+            {isAuthMissing ? (
+              <GlassButton
+                label="Sign in / Create PAUSE account"
+                onPress={() => router.push('/auth/sign-in')}
+              />
+            ) : (
+              <GlassButton
+                label="Retry online check"
+                onPress={() => {
+                  if (!frozenDraft) return;
+                  void startAssessment(frozenDraft);
+                  router.replace('/pay/assessing');
+                }}
+              />
+            )}
             {!offlineAcknowledged ? (
               <GlassButton
                 label="Review available checks & unlock"

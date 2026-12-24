@@ -31,7 +31,9 @@ export default function HighRiskInterventionScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.badge}>
             <AlertTriangle size={14} color={Colors.high} />
-            <Text style={styles.badgeText}>High risk · {assessment?.risk_score ?? '—'}/100</Text>
+            <Text style={styles.badgeText}>
+              High risk · {assessment?.risk_score ?? '—'}/100 · {assessment?.mode === 'ONLINE_HYBRID' ? 'Hybrid ML' : assessment?.mode ?? 'Rules'}
+            </Text>
           </View>
 
           <Text style={styles.title}>Pause before you pay</Text>

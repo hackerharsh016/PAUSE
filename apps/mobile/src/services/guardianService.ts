@@ -24,7 +24,7 @@ function getGuardianApiClient(): PauseApiClient {
   return new PauseApiClient({
     baseUrl: DEFAULT_API_BASE,
     getAccessToken: () => getActiveAccessToken(),
-    timeoutMs: 4000,
+    timeoutMs: 10000,
   });
 }
 

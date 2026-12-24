@@ -3,24 +3,63 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Lock } from 'lucide-react-native';
+import { getActiveAccessToken } from '../../src/auth/supabaseAuth';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { analyzeScamInputOffline, type ScamCheckInputType } from '../../src/safety/scamChecker';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useSafetyStore } from '../../src/stores/safetyStore';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
 
-/** Screen 52 — Scam checker input (/safety/checker). Zero auto URL fetch; offline pattern check. */
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
+
+/** Screen 52 — Scam checker input (/safety/checker). Online-first when signed in with deterministic offline fallback. */
 export default function ScamCheckerInputScreen() {
   const router = useRouter();
   const setLastScamCheck = useSafetyStore((s) => s.setLastScamCheck);
   const [tab, setTab] = useState<ScamCheckInputType>('text');
   const [input, setInput] = useState('');
+  const [checking, setChecking] = useState(false);
 
-  const handleAnalyse = () => {
-    const res = analyzeScamInputOffline(tab, input);
-    setLastScamCheck(res);
+  const handleAnalyse = async () => {
+    const localRes = analyzeScamInputOffline(tab, input);
+    setChecking(true);
+    try {
+      const token = await getActiveAccessToken();
+      if (token) {
+        const api = new PauseApiClient({
+          baseUrl: DEFAULT_API_BASE,
+          getAccessToken: async () => token,
+          timeoutMs: 8000,
+        });
+        const online = await api.checkScamOnline({ content_type: tab, content: input });
+        const level =
+          online.indicator_level === 'STRONG_PATTERN' || online.indicator_level === 'CAUTION'
+            ? online.indicator_level
+            : 'LOW_PATTERN';
+        setLastScamCheck({
+          ...localRes,
+          indicatorLevel: level,
+          findings: online.findings.map((f) => ({
+            code: f.code,
+            severity: f.severity === 'high' ? 'high' : 'medium',
+            explanation: f.explanation,
+          })),
+          redactedPreview: online.redacted_preview,
+          containsUnsafeScheme: online.contains_unsafe_scheme,
+          disclaimer: online.disclaimer,
+        });
+        router.push(tab === 'qr' ? '/safety/qr-analysis' : '/safety/checker-result');
+        return;
+      }
+    } catch {
+      // Fallback transparently to deterministic offline result below
+    } finally {
+      setChecking(false);
+    }
+    setLastScamCheck(localRes);
     router.push(tab === 'qr' ? '/safety/qr-analysis' : '/safety/checker-result');
   };
 
@@ -70,7 +109,12 @@ export default function ScamCheckerInputScreen() {
           </GlassSurface>
 
           <View style={styles.actions}>
-            <GlassButton label="Analyse offline" disabled={!input.trim()} onPress={handleAnalyse} />
+            <GlassButton
+              label="Analyse content"
+              loading={checking}
+              disabled={!input.trim() || checking}
+              onPress={() => void handleAnalyse()}
+            />
           </View>
         </ScrollView>
       </SafeAreaView>

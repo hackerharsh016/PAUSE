@@ -1,5 +1,10 @@
 import type { RiskAssessResponse } from '../../../packages/contracts/src/api';
-import { SessionStore } from '../src/auth/supabaseAuth';
+import {
+  SessionStore,
+  refreshSupabaseSession,
+  signInSupabasePassword,
+  signUpSupabaseEmail,
+} from '../src/auth/supabaseAuth';
 import {
   loadPersistedHistoryRecords,
   loadPersistedRecovery,
@@ -298,5 +303,91 @@ describe('Task 10 SQLite recovery, preflight refresh & API client integration', 
     const out = await client.deletePrivacyData();
     expect(seenAuth).toBe('Bearer jwt-valid-test-token');
     expect(out.status).toBe('PENDING_MANUAL_REVIEW');
+  });
+
+  test('Supabase signup, password sign-in, and refresh session parse real payloads cleanly', async () => {
+    const prevUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+    const prevKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    process.env.EXPO_PUBLIC_SUPABASE_URL = 'https://demo-proj.supabase.co';
+    process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_test_key_12345';
+
+    try {
+      const signupAuthed = await signUpSupabaseEmail(
+        'user@example.com',
+        'secret123',
+        'Test User',
+        async () =>
+          new Response(
+            JSON.stringify({
+              access_token: 'tok-signup',
+              refresh_token: 'ref-signup',
+              expires_in: 3600,
+              user: { id: '77777777-7777-4777-8777-777777777777' },
+            }),
+            { status: 200 },
+          ),
+      );
+      expect(signupAuthed.ok).toBe(true);
+      if (signupAuthed.ok && signupAuthed.status === 'authenticated') {
+        expect(signupAuthed.session.accessToken).toBe('tok-signup');
+      } else {
+        throw new Error('Expected immediate authenticated signup session');
+      }
+
+      const signupConfirm = await signUpSupabaseEmail(
+        'confirm@example.com',
+        'secret123',
+        undefined,
+        async () =>
+          new Response(
+            JSON.stringify({ id: '88888888-8888-4888-8888-888888888888', email: 'confirm@example.com' }),
+            { status: 200 },
+          ),
+      );
+      expect(signupConfirm).toEqual({
+        ok: true,
+        status: 'confirmation_required',
+        email: 'confirm@example.com',
+      });
+
+      const signedIn = await signInSupabasePassword(
+        'user@example.com',
+        'secret123',
+        async () =>
+          new Response(
+            JSON.stringify({
+              access_token: 'tok-pass',
+              refresh_token: 'ref-pass',
+              expires_in: 3600,
+              user: { id: '77777777-7777-4777-8777-777777777777' },
+            }),
+            { status: 200 },
+          ),
+      );
+      expect(signedIn.ok).toBe(true);
+
+      const refreshed = await refreshSupabaseSession(
+        'ref-pass',
+        async () =>
+          new Response(
+            JSON.stringify({
+              access_token: 'tok-refreshed',
+              refresh_token: 'ref-next',
+              expires_in: 3600,
+              user: { id: '77777777-7777-4777-8777-777777777777' },
+            }),
+            { status: 200 },
+          ),
+      );
+      expect(refreshed.ok).toBe(true);
+      if (refreshed.ok) {
+        expect(refreshed.session.accessToken).toBe('tok-refreshed');
+      }
+    } finally {
+      if (prevUrl === undefined) delete process.env.EXPO_PUBLIC_SUPABASE_URL;
+      else process.env.EXPO_PUBLIC_SUPABASE_URL = prevUrl;
+      if (prevKey === undefined) delete process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+      else process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = prevKey;
+    }
   });
 });

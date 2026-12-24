@@ -3,7 +3,8 @@
  */
 
 import { create } from 'zustand';
-import { getSharedSessionStore } from '../auth/supabaseAuth';
+import { getDeviceIntelligence } from '../../modules/pause-device-intelligence/src';
+import { getActiveAccessToken, getSharedSessionStore } from '../auth/supabaseAuth';
 
 export type AppLanguage = 'en' | 'hi' | 'mr';
 export type ConsentStatus = 'not_requested' | 'granted' | 'denied' | 'revoked' | 'unavailable';
@@ -58,12 +59,40 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
   hydrateSession: async () => {
     try {
       const store = await getSharedSessionStore();
-      const session = await store.restoreSession();
+      let session = await store.restoreSession();
+      if (!session) {
+        const refreshed = await getActiveAccessToken();
+        if (refreshed) {
+          session = await store.restoreSession();
+        }
+      }
       if (session) {
         set({ mode: 'authenticated', userId: session.userId });
       }
     } catch {
       // Remain safely in local-only mode if SecureStore read fails
+    }
+    try {
+      const perms = await getDeviceIntelligence().getPermissionStates();
+      set((s) => ({
+        permissions: {
+          ...s.permissions,
+          phoneState:
+            perms.phoneState === 'granted'
+              ? 'granted'
+              : perms.phoneState === 'unsupported'
+                ? 'unavailable'
+                : 'denied',
+          usageAccess:
+            perms.usageAccess === 'granted'
+              ? 'granted'
+              : perms.usageAccess === 'unsupported'
+                ? 'unavailable'
+                : 'denied',
+        },
+      }));
+    } catch {
+      // Ignore native module probe failures in test runtimes
     }
   },
   signOutLocal: async () => {

@@ -27,8 +27,13 @@ const KNOWN_UPI_PACKAGES = [
 function withPauseNativeConfig(config) {
   return withAndroidManifest(config, (cfg) => {
     const manifest = cfg.modResults.manifest;
+    manifest.$ = manifest.$ || {};
+    if (!manifest.$['xmlns:tools']) {
+      manifest.$['xmlns:tools'] = 'http://schemas.android.com/tools';
+    }
 
-    // Ensure optional READ_PHONE_STATE is declared once
+    // Ensure optional READ_PHONE_STATE and PACKAGE_USAGE_STATS are declared so
+    // Android lists PAUSE Safe Pay in Settings -> Usage access.
     manifest['uses-permission'] = manifest['uses-permission'] || [];
     const hasPhonePerm = manifest['uses-permission'].some(
       (item) => item?.$?.['android:name'] === 'android.permission.READ_PHONE_STATE',
@@ -36,6 +41,17 @@ function withPauseNativeConfig(config) {
     if (!hasPhonePerm) {
       manifest['uses-permission'].push({
         $: { 'android:name': 'android.permission.READ_PHONE_STATE' },
+      });
+    }
+    const hasUsagePerm = manifest['uses-permission'].some(
+      (item) => item?.$?.['android:name'] === 'android.permission.PACKAGE_USAGE_STATS',
+    );
+    if (!hasUsagePerm) {
+      manifest['uses-permission'].push({
+        $: {
+          'android:name': 'android.permission.PACKAGE_USAGE_STATS',
+          'tools:ignore': 'ProtectedPermissions',
+        },
       });
     }
 

@@ -26,7 +26,7 @@ export default function MediumWarningScreen() {
           <View style={styles.badge}>
             <AlertTriangle size={14} color={Colors.medium} />
             <Text style={styles.badgeText}>
-              Medium risk · {assessment?.risk_score ?? '—'}/100 indicator
+              Medium risk · {assessment?.risk_score ?? '—'}/100 · {assessment?.mode === 'ONLINE_HYBRID' ? 'Hybrid ML' : assessment?.mode ?? 'Rules'}
             </Text>
           </View>
 

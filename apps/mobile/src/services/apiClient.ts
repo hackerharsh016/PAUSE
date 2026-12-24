@@ -51,7 +51,7 @@ export class PauseApiClient {
   constructor(options: ApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/+$/, '');
     this.getAccessToken = options.getAccessToken ?? (async () => null);
-    this.timeoutMs = options.timeoutMs ?? 3000;
+    this.timeoutMs = options.timeoutMs ?? 10000;
     this.fetchImpl = options.fetchImpl ?? fetch;
   }
 

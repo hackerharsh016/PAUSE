@@ -36,7 +36,7 @@ export default function LowRiskHandoffScreen() {
               <View style={styles.badge}>
                 <Text style={styles.badgeText}>
                   {assessment?.risk_score !== null && assessment?.risk_score !== undefined
-                    ? `${String(assessment.risk_score).padStart(2, '0')}/100 · Risk indicator`
+                    ? `${String(assessment.risk_score).padStart(2, '0')}/100 · ${assessment.mode === 'ONLINE_HYBRID' ? 'Hybrid ML' : assessment.mode}`
                     : 'Context checked'}
                 </Text>
               </View>
