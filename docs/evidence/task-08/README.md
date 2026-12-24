@@ -61,10 +61,16 @@ Task 09 endpoints (`awareness`, `scam/check`, `privacy/export`, `privacy/delete`
   - `npx expo install expo-notifications` → exit `0` (SDK 58 compatible; real `ExpoPushTransport` added to `outbox_worker.py` + `pushRegistration.ts` wrapper)
   - `apps/mobile`: `npm run lint` (exit `0`), `npm run typecheck` (exit `0`), `npm test` → **9/9 suites, 43/43 tests passed**
   - Gitignored `.env` placeholder files created (`services/backend/.env`, `apps/mobile/.env`); verified via `git check-ignore -v`. Setup guide: `docs/evidence/task-08/supabase_setup.md`.
-- **NOT RUN (requires real credentials / physical Android devices):**
-  - Live Supabase Auth/Realtime two-account verification (awaiting real credentials in gitignored `.env` files or `supabase start`).
+  - **Live Supabase Cloud verification (authorized by owner, zero secrets logged, self-cleaning):**
+    - Added `postgresql://` / `postgres://` → `postgresql+psycopg://` normalization (+ `%` escaping for Alembic) in `config.py`, `db/session.py`, and `migrations/env.py`.
+    - Live JWKS (`ES256`, 1 key): HTTP `200`; live Auth health (with publishable key): HTTP `200`.
+    - Applied `alembic upgrade head` → `0001_initial_schema_rls (head)` exit `0`.
+    - Verified live temporary Auth users A & B: real `ES256` JWT validation (`200` valid, `401` unauth/tampered) on FastAPI `/api/v1/guardians`, `PostgresGuardianStore` invite/self-invite/accept/policy-filtering/alert-dedup/idempotency/conflict/revoke, and real Supabase RLS isolation (`A=1`, `B=1`, `C=0`, revoked `B=0`). Both temporary Auth users & cascaded DB rows deleted in `finally`.
+- **NOT RUN (still pending):**
+  - Live Expo Push sends (`EXPO_ACCESS_TOKEN` in `services/backend/.env` is still a placeholder).
   - Two-device physical Android `npx expo run:android --device` rebuild & real FCM/Expo Push receipt verification (`adb devices -l` reported 0 attached devices).
   - Production KMS field encryption for `devices.push_token_encrypted` (currently marked `dev_unencrypted:` inside local/test DB only).
+  - Live Realtime WebSocket subscription test across two physical/emulator clients.
 
 ## 5. Test Matrix (Task 08)
 
