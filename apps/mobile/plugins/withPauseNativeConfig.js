@@ -1,4 +1,4 @@
-const { withAndroidManifest } = require('expo/config-plugins');
+const { withAndroidManifest, withAppBuildGradle } = require('expo/config-plugins');
 
 const TARGETED_REMOTE_PACKAGES = [
   'com.anydesk.anydeskandroid',
@@ -71,4 +71,31 @@ function withPauseNativeConfig(config) {
   });
 }
 
-module.exports = withPauseNativeConfig;
+function withWindowsCmakePathFix(config) {
+  return withAppBuildGradle(config, (cfg) => {
+    const contents = cfg.modResults.contents;
+    if (contents.includes('CMAKE_OBJECT_PATH_MAX')) {
+      return cfg;
+    }
+    const anchor = 'buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL",';
+    const idx = contents.indexOf(anchor);
+    if (idx === -1) {
+      return cfg;
+    }
+    const lineEnd = contents.indexOf('\n', idx);
+    const snippet = [
+      '',
+      '        externalNativeBuild {',
+      '            cmake {',
+      '                arguments "-DCMAKE_OBJECT_PATH_MAX=128"',
+      '            }',
+      '        }',
+    ].join('\n');
+    cfg.modResults.contents = contents.slice(0, lineEnd) + snippet + contents.slice(lineEnd);
+    return cfg;
+  });
+}
+
+module.exports = function withPausePlugins(config) {
+  return withWindowsCmakePathFix(withPauseNativeConfig(config));
+};

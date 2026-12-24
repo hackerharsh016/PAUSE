@@ -66,11 +66,18 @@ Task 09 endpoints (`awareness`, `scam/check`, `privacy/export`, `privacy/delete`
     - Live JWKS (`ES256`, 1 key): HTTP `200`; live Auth health (with publishable key): HTTP `200`.
     - Applied `alembic upgrade head` → `0001_initial_schema_rls (head)` exit `0`.
     - Verified live temporary Auth users A & B: real `ES256` JWT validation (`200` valid, `401` unauth/tampered) on FastAPI `/api/v1/guardians`, `PostgresGuardianStore` invite/self-invite/accept/policy-filtering/alert-dedup/idempotency/conflict/revoke, and real Supabase RLS isolation (`A=1`, `B=1`, `C=0`, revoked `B=0`). Both temporary Auth users & cascaded DB rows deleted in `finally`.
+  - **Android Emulator (`Pixel_9`, `emulator-5554`, `sdk_gphone64_x86_64`) native build & launch:**
+    - Fixed Kotlin `val` → `var` reassignment error in `PauseDeviceIntelligenceModule.kt`.
+    - Added Expo SDK 58 `overrides` in `apps/mobile/package.json` (`react-native-worklets: 0.13.3`, `react-native-reanimated: 4.7.1`) fixing upstream `WORKLETS_STABLE_API_TARGET` mismatch in `expo-modules-core@58.2.4`.
+    - Added `withWindowsCmakePathFix` (`CMAKE_OBJECT_PATH_MAX=128`) in `apps/mobile/plugins/withPauseNativeConfig.js` fixing Windows Ninja 260-char path limit on `RNGestureHandlerDetectorShadowNode.cpp.o`.
+    - `test_manifest_privacy.py` → **OK** (`0` forbidden permissions after `expo prebuild --platform android --no-install`).
+    - `:app:assembleDebug -PreactNativeArchitectures=x86_64` → **`BUILD SUCCESSFUL`** (`app-debug.apk`, 102,609,832 bytes; both Kotlin modules `pause-device-intelligence` & `pause-upi-adapter` + `expo-notifications 58.1.12` compiled and linked).
+    - `adb -s emulator-5554 install -r app-debug.apk` → **`Success`**; launched `com.pause.safepay.dev/.MainActivity` (PID alive, `0` `AndroidRuntime:E` crashes). Screenshot: `docs/evidence/task-08/emulator_launch.png`.
 - **NOT RUN (still pending):**
   - Live Expo Push sends (`EXPO_ACCESS_TOKEN` in `services/backend/.env` is still a placeholder).
-  - Two-device physical Android `npx expo run:android --device` rebuild & real FCM/Expo Push receipt verification (`adb devices -l` reported 0 attached devices).
+  - Two-device physical Android FCM delivery, cellular call-state, & real personal UPI Intent apps (cannot be simulated fully on a single emulator).
   - Production KMS field encryption for `devices.push_token_encrypted` (currently marked `dev_unencrypted:` inside local/test DB only).
-  - Live Realtime WebSocket subscription test across two physical/emulator clients.
+  - Live Realtime WebSocket subscription test across two clients.
 
 ## 5. Test Matrix (Task 08)
 
