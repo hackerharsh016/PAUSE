@@ -1,0 +1,21 @@
+.git/
+.venv/
+venv/
+node_modules/
+apps/
+docs/
+dist/
+ML data/
+ml/data/
+ml/evaluation/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+services/backend/.env
+services/backend/.env.*
+!services/backend/.env.example
+*.log
+*.apk
+*.aab
+*.db
+*.sqlite

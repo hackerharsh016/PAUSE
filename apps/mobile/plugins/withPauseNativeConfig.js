@@ -1,4 +1,8 @@
-const { withAndroidManifest, withAppBuildGradle } = require('expo/config-plugins');
+const {
+  withAndroidManifest,
+  withAppBuildGradle,
+  withProjectBuildGradle,
+} = require('expo/config-plugins');
 
 const TARGETED_REMOTE_PACKAGES = [
   'com.anydesk.anydeskandroid',
@@ -83,17 +87,16 @@ function withWindowsCmakePathFix(config) {
           '',
           '        externalNativeBuild {',
           '            cmake {',
-          '                arguments "-DCMAKE_OBJECT_PATH_MAX=220"',
+          '                arguments "-DCMAKE_OBJECT_PATH_MAX=250"',
           '            }',
           '        }',
         ].join('\n');
         contents = contents.slice(0, lineEnd) + snippet + contents.slice(lineEnd);
       }
     } else {
-      contents = contents.replace(
-        '-DCMAKE_OBJECT_PATH_MAX=128',
-        '-DCMAKE_OBJECT_PATH_MAX=220',
-      );
+      contents = contents
+        .replace('-DCMAKE_OBJECT_PATH_MAX=128', '-DCMAKE_OBJECT_PATH_MAX=250')
+        .replace('-DCMAKE_OBJECT_PATH_MAX=220', '-DCMAKE_OBJECT_PATH_MAX=250');
     }
 
     if (!contents.includes('buildStagingDirectory')) {
@@ -117,6 +120,44 @@ function withWindowsCmakePathFix(config) {
   });
 }
 
+function withWindowsSubprojectCmakeFix(config) {
+  return withProjectBuildGradle(config, (cfg) => {
+    let contents = cfg.modResults.contents;
+    if (!contents.includes('PAUSE Windows CMake subproject path fix')) {
+      const hook = [
+        '',
+        '// PAUSE Windows CMake subproject path fix (avoids 260-char Ninja mkdir failure)',
+        'subprojects { sub ->',
+        '  if (sub.name != "app") {',
+        '    sub.plugins.withId("com.android.library") {',
+        '      def androidExt = sub.extensions.findByName("android")',
+        '      if (androidExt != null) {',
+        '        androidExt.externalNativeBuild {',
+        '          cmake {',
+        '            buildStagingDirectory = new File(rootProject.projectDir, "../../.cxx/${sub.name}")',
+        '          }',
+        '        }',
+        '        androidExt.defaultConfig {',
+        '          externalNativeBuild {',
+        '            cmake {',
+        '              arguments "-DCMAKE_OBJECT_PATH_MAX=250"',
+        '            }',
+        '          }',
+        '        }',
+        '      }',
+        '    }',
+        '  }',
+        '}',
+      ].join('\n');
+      contents = contents + hook + '\n';
+    }
+    cfg.modResults.contents = contents;
+    return cfg;
+  });
+}
+
 module.exports = function withPausePlugins(config) {
-  return withWindowsCmakePathFix(withPauseNativeConfig(config));
+  return withWindowsSubprojectCmakeFix(
+    withWindowsCmakePathFix(withPauseNativeConfig(config)),
+  );
 };
