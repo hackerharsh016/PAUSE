@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import shutil
 import sys
 import time
@@ -10,7 +11,6 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import jwt
-import numpy as np
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -238,5 +238,9 @@ def test_warm_risk_assess_latency_smoke() -> None:
             r = client.post("/api/v1/risk/assess", json=payload, headers=headers)
             timings_ms.append((time.perf_counter() - t0) * 1000.0)
             assert r.status_code == 200
-        p95 = float(np.percentile(timings_ms, 95))
+        timings_ms.sort()
+        idx = 0.95 * (len(timings_ms) - 1)
+        lo = math.floor(idx)
+        hi = math.ceil(idx)
+        p95 = timings_ms[lo] + (timings_ms[hi] - timings_ms[lo]) * (idx - lo)
         assert p95 < 1500.0
