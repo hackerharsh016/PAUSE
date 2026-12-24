@@ -29,6 +29,7 @@ export interface GuardianServiceInterface {
     revision: number;
     draftHash: string;
     assessmentId: string;
+    maskedReceiver?: string;
     isOfflineAssessment: boolean;
   }): Promise<GuardianAlertSnapshot>;
   getAlertStatus(alertId: string): Promise<GuardianAlertSnapshot>;
@@ -44,7 +45,7 @@ export const unavailableGuardianService: GuardianServiceInterface = {
       guardianLabel: null,
       message: isOfflineAssessment
         ? 'Offline assessments cannot send server guardian alerts. Verify independently before paying.'
-        : 'Guardian alert delivery is scheduled for Task 08 and is not active yet. No notification was sent.',
+        : 'Guardian cloud alert delivery is unavailable while signed out or disconnected. No notification was sent.',
       updatedAtIso: new Date().toISOString(),
     };
   },
@@ -54,7 +55,7 @@ export const unavailableGuardianService: GuardianServiceInterface = {
       alertId: null,
       status: 'SERVICE_UNAVAILABLE',
       guardianLabel: null,
-      message: 'Guardian cloud status is unavailable until Task 08.',
+      message: 'Guardian cloud status is unavailable while signed out or disconnected.',
       updatedAtIso: new Date().toISOString(),
     };
   },

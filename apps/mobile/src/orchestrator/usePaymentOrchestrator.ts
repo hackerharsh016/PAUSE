@@ -1,30 +1,33 @@
 /**
- * Zustand payment orchestrator driving the pure `paymentReducer` (Task 07).
+ * Zustand payment orchestrator driving the pure `paymentReducer` (Task 07 + Task 10 persistence & auth wiring).
  *
  * Bridges:
  * - `usePaymentDraftStore` (immutable frozen snapshot & revision invalidation)
  * - `FeatureSnapshotService` + `pause-device-intelligence`
- * - `RiskAssessmentClient` (online-first hybrid API with honest OFFLINE_RULES fallback)
+ * - `RiskAssessmentClient` (online-first hybrid API via SessionStore token with OFFLINE_RULES fallback)
+ * - `localStore` (SQLite persistence for cooldowns, LAUNCHING crash recovery, and history)
  * - `systemClock` (monotonic + UTC deadline tracking)
- * - `unavailableGuardianService` (explicit Task 08 boundary)
+ * - `guardianService` (authenticated guardian advisory alert dispatch)
  * - `getUpiAdapter()` + `demoAdapter` (atomic single-launch, zero live launch without gate)
- * - `useRequestHistoryStore` (screens 40–42 timeline)
  */
 
 import { create } from 'zustand';
 import type { PaymentPurpose, RiskAssessRequest, RiskReassessRequest } from '../../../../packages/contracts/src/api';
 import { getDeviceIntelligence } from '../../modules/pause-device-intelligence/src';
 import { getUpiAdapter } from '../../modules/pause-upi-adapter/src';
+import { getActiveAccessToken } from '../auth/supabaseAuth';
+import { loadPersistedRecovery, savePersistedRecovery } from '../database/localStore';
 import { buildDummyUpiUri } from '../lib/upiUri';
 import { PauseApiClient } from '../services/apiClient';
 import { buildFeatureSnapshot } from '../services/featureSnapshotService';
+import { guardianService } from '../services/guardianService';
 import { RiskAssessmentClient } from '../services/riskAssessmentClient';
+import { useOnboardingStore } from '../stores/onboardingStore';
 import { usePaymentDraftStore, type FrozenDraftSnapshot } from '../stores/paymentDraftStore';
 import { systemClock } from './clock';
 import { computeDraftHashHex, sha256Hex } from './draftHash';
 import { maskVpaForHistory } from './evidenceCopy';
 import { type GuardianAlertSnapshot } from './guardianInterface';
-import { guardianService } from '../services/guardianService';
 import { useRequestHistoryStore } from './historyStore';
 import { paymentReducer } from './paymentReducer';
 import {
@@ -45,6 +48,7 @@ function getRiskClient(): RiskAssessmentClient {
   if (!sharedRiskClient) {
     const api = new PauseApiClient({
       baseUrl: DEFAULT_API_BASE,
+      getAccessToken: () => getActiveAccessToken(),
       timeoutMs: 3000,
     });
     sharedRiskClient = new RiskAssessmentClient(api, () => systemClock.nowUtcMs());
@@ -54,6 +58,41 @@ function getRiskClient(): RiskAssessmentClient {
 
 function makeAttemptId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+}
+
+async function resolveIsSignedIn(explicit?: boolean): Promise<boolean> {
+  if (explicit !== undefined) return explicit;
+  if (useOnboardingStore.getState().mode === 'authenticated') return true;
+  const tok = await getActiveAccessToken();
+  return Boolean(tok);
+}
+
+function syncRecoveryPersistence(state: OrchestratorState): void {
+  if (
+    (state.phase === 'COOLING_OFF' || state.phase === 'FINAL_REVIEW' || state.phase === 'LAUNCHING') &&
+    state.frozenDraft &&
+    state.draftHash
+  ) {
+    void savePersistedRecovery({
+      phase: state.phase,
+      frozenDraft: state.frozenDraft,
+      draftHash: state.draftHash,
+      assessment: state.assessment,
+      cooldown: state.cooldown,
+      isOfflineFallback: state.isOfflineFallback,
+      fallbackReason: state.fallbackReason,
+      savedAtIso: new Date(systemClock.nowUtcMs()).toISOString(),
+    }).catch(() => {});
+    return;
+  }
+  if (
+    state.phase === 'IDLE' ||
+    state.phase === 'CANCELLED' ||
+    state.phase === 'PRE_LAUNCH_REJECTED' ||
+    state.phase.startsWith('OUTCOME_')
+  ) {
+    void savePersistedRecovery(null).catch(() => {});
+  }
 }
 
 function recordOutcomeToHistory(state: OrchestratorState, outcome: RequestOutcome, detail: string | null): void {
@@ -94,8 +133,10 @@ function recordOutcomeToHistory(state: OrchestratorState, outcome: RequestOutcom
 export interface PaymentOrchestratorStore extends OrchestratorState {
   guardianStatus: GuardianAlertSnapshot | null;
   dispatch: (event: PaymentEvent) => void;
+  hydrateRecovery: () => Promise<void>;
   startAssessment: (frozen: FrozenDraftSnapshot, opts?: { signedIn?: boolean }) => Promise<void>;
   submitPurposeAnswer: (purpose: PaymentPurpose, opts?: { signedIn?: boolean }) => Promise<void>;
+  refreshPreflightForFinalReview: (opts?: { signedIn?: boolean }) => Promise<'FINAL_REVIEW' | 'HIGH_INTERVENTION' | 'OFFLINE_LIMITED'>;
   beginCoolingOff: () => void;
   tickCooldown: () => void;
   requestGuardianInfo: () => Promise<void>;
@@ -111,7 +152,52 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
   guardianStatus: null,
 
   dispatch: (event) => {
-    set((curr) => paymentReducer(curr, event));
+    set((curr) => {
+      const next = paymentReducer(curr, event);
+      syncRecoveryPersistence(next);
+      return next;
+    });
+  },
+
+  hydrateRecovery: async () => {
+    const curr = get();
+    if (curr.phase !== 'IDLE') return;
+    const saved = await loadPersistedRecovery();
+    if (!saved) return;
+    if (saved.phase === 'LAUNCHING') {
+      set({
+        ...INITIAL_ORCHESTRATOR_STATE,
+        phase: 'LAUNCHING',
+        frozenDraft: saved.frozenDraft,
+        draftHash: saved.draftHash,
+        assessment: saved.assessment,
+      });
+      get().dispatch({
+        type: 'RECOVER_PERSISTED_LAUNCHING',
+        nowIso: new Date(systemClock.nowUtcMs()).toISOString(),
+      });
+      recordOutcomeToHistory(
+        get(),
+        'UNKNOWN',
+        'App restarted while external UPI handoff was in progress. Verify your UPI app before retrying.',
+      );
+      return;
+    }
+    if ((saved.phase === 'COOLING_OFF' || saved.phase === 'FINAL_REVIEW') && saved.cooldown && saved.assessment) {
+      get().dispatch({
+        type: 'RESTORE_COOLDOWN',
+        draft: saved.frozenDraft,
+        draftHash: saved.draftHash,
+        assessment: saved.assessment,
+        cooldown: saved.cooldown,
+      });
+      get().dispatch({
+        type: 'CHECK_COOLDOWN',
+        nowUtcMs: systemClock.nowUtcMs(),
+        monotonicMs: systemClock.monotonicMs(),
+        bootId: systemClock.bootId(),
+      });
+    }
   },
 
   startAssessment: async (frozen, opts) => {
@@ -143,7 +229,10 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
     });
 
     try {
-      const deviceSnapshot = await getDeviceIntelligence().collectSnapshot();
+      const [deviceSnapshot, signedIn] = await Promise.all([
+        getDeviceIntelligence().collectSnapshot(),
+        resolveIsSignedIn(opts?.signedIn),
+      ]);
       if (controller.signal.aborted) return;
 
       const snap = buildFeatureSnapshot({
@@ -172,7 +261,7 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
 
       const outcome = await getRiskClient().assess(req, `idem-${frozen.draftId}-r${frozen.revision}`, {
         signal: controller.signal,
-        signedIn: opts?.signedIn ?? false, // Safe local-only default when no live auth token wired yet
+        signedIn,
       });
       if (controller.signal.aborted) return;
 
@@ -214,7 +303,10 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
     get().dispatch({ type: 'SUBMIT_PURPOSE', attemptId, purpose });
 
     try {
-      const deviceSnapshot = await getDeviceIntelligence().collectSnapshot();
+      const [deviceSnapshot, signedIn] = await Promise.all([
+        getDeviceIntelligence().collectSnapshot(),
+        resolveIsSignedIn(opts?.signedIn),
+      ]);
       if (controller.signal.aborted) return;
 
       const snap = buildFeatureSnapshot({
@@ -247,7 +339,7 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
       const outcome = await getRiskClient().reassess(
         req,
         `idem-re-${curr.frozenDraft.draftId}-r${curr.frozenDraft.revision}-${purpose}`,
-        { signal: controller.signal, signedIn: opts?.signedIn ?? false },
+        { signal: controller.signal, signedIn },
       );
       if (controller.signal.aborted) return;
 
@@ -273,6 +365,66 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
     } finally {
       if (activeAbortController === controller) activeAbortController = null;
     }
+  },
+
+  refreshPreflightForFinalReview: async (opts) => {
+    const curr = get();
+    if (!curr.frozenDraft || !curr.draftHash || !curr.assessment) {
+      return 'OFFLINE_LIMITED';
+    }
+    const nowMs = systemClock.nowUtcMs();
+    const expMs = Date.parse(curr.assessment.expires_at);
+    if (!Number.isNaN(expMs) && expMs > nowMs) {
+      return curr.phase === 'HIGH_INTERVENTION' ? 'HIGH_INTERVENTION' : 'FINAL_REVIEW';
+    }
+
+    const [deviceSnapshot, signedIn] = await Promise.all([
+      getDeviceIntelligence().collectSnapshot(),
+      resolveIsSignedIn(opts?.signedIn),
+    ]);
+    const snap = buildFeatureSnapshot({
+      frozenDraft: curr.frozenDraft,
+      receiverKeyHash: sha256Hex(maskVpaForHistory(curr.frozenDraft.receiverVpa)),
+      history: useRequestHistoryStore.getState().toFeatureHistoryEntries(),
+      deviceSnapshot,
+      nowMs: systemClock.nowUtcMs(),
+      purposeAnswer: curr.selectedPurpose ?? undefined,
+    });
+    if (!snap) return 'OFFLINE_LIMITED';
+
+    const req: RiskAssessRequest = {
+      draft_id: curr.frozenDraft.draftId,
+      revision: curr.frozenDraft.revision,
+      draft_hash: curr.draftHash,
+      schema_version: '1.0',
+      platform: snap.platform,
+      amount_paise: snap.amountPaise,
+      features: snap.features,
+      availability: snap.availability,
+    };
+    const attemptId = makeAttemptId('preflight');
+    const outcome = await getRiskClient().assess(
+      req,
+      `idem-preflight-${curr.frozenDraft.draftId}-r${curr.frozenDraft.revision}-${Math.floor(nowMs / 1000)}`,
+      { signedIn },
+    );
+
+    get().dispatch({
+      type: 'PREFLIGHT_REFRESHED',
+      attemptId,
+      draftId: curr.frozenDraft.draftId,
+      revision: curr.frozenDraft.revision,
+      draftHash: curr.draftHash,
+      response: outcome.response,
+      isOfflineFallback: outcome.isOfflineFallback,
+      fallbackReason: outcome.fallbackReason,
+      nowUtcMs: systemClock.nowUtcMs(),
+    });
+
+    const nextPhase = get().phase;
+    if (nextPhase === 'HIGH_INTERVENTION') return 'HIGH_INTERVENTION';
+    if (nextPhase === 'OFFLINE_LIMITED') return 'OFFLINE_LIMITED';
+    return 'FINAL_REVIEW';
   },
 
   beginCoolingOff: () => {
@@ -304,6 +456,7 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
       revision: curr.frozenDraft.revision,
       draftHash: curr.draftHash,
       assessmentId: curr.assessment.assessment_id,
+      maskedReceiver: maskVpaForHistory(curr.frozenDraft.receiverVpa),
       isOfflineAssessment: curr.isOfflineFallback || curr.assessment.mode === 'OFFLINE_RULES',
     });
     set({ guardianStatus: snap });
@@ -328,7 +481,7 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
       return;
     }
     if (after.phase === 'HANDOFF_DEMO') {
-      return; // Screen 36 owns explicit demo preview completion
+      return;
     }
     if (after.phase !== 'LAUNCHING') {
       return;
@@ -348,7 +501,6 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
       uri = built.uri;
     }
 
-    // Live launch stays strictly dry-run unless explicitly owner-confirmed on verified device
     const res = await getUpiAdapter().launchUri({
       uri,
       packageName: curr.frozenDraft.providerPackage,
@@ -423,6 +575,7 @@ export const usePaymentOrchestrator = create<PaymentOrchestratorStore>((set, get
       activeAbortController.abort();
       activeAbortController = null;
     }
+    void savePersistedRecovery(null).catch(() => {});
     set({ ...INITIAL_ORCHESTRATOR_STATE, guardianStatus: null });
   },
 }));

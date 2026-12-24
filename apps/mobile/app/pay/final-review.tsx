@@ -11,14 +11,37 @@ import { formatPaiseInrDisplay } from '../../src/lib/formatInr';
 import { usePaymentOrchestrator } from '../../src/orchestrator/usePaymentOrchestrator';
 import { Colors, Spacing, Typography } from '../../src/theme/tokens';
 
-/** Screen 32 — Continue despite risk / final explicit review (/pay/final-review). */
+/**
+ * Screen 32 — Continue despite risk / final explicit review (/pay/final-review).
+ * Runs fresh preflight check if the 120s assessment TTL expired during cooling-off,
+ * without restarting cooldown for identical evidence.
+ */
 export default function FinalReviewScreen() {
   const router = useRouter();
   const frozenDraft = usePaymentOrchestrator((s) => s.frozenDraft);
   const assessment = usePaymentOrchestrator((s) => s.assessment);
   const cooldown = usePaymentOrchestrator((s) => s.cooldown);
+  const refreshPreflightForFinalReview = usePaymentOrchestrator(
+    (s) => s.refreshPreflightForFinalReview,
+  );
   const cancelFlow = usePaymentOrchestrator((s) => s.cancelFlow);
   const [confirmed, setConfirmed] = useState(false);
+  const [checking, setChecking] = useState(false);
+
+  const handleContinue = async () => {
+    setChecking(true);
+    const outcome = await refreshPreflightForFinalReview();
+    setChecking(false);
+    if (outcome === 'HIGH_INTERVENTION') {
+      router.replace('/pay/high-risk');
+      return;
+    }
+    if (outcome === 'OFFLINE_LIMITED') {
+      router.replace('/pay/offline-review');
+      return;
+    }
+    router.replace('/pay/handoff');
+  };
 
   return (
     <AppBackground>
@@ -57,10 +80,11 @@ export default function FinalReviewScreen() {
               }}
             />
             <GlassButton
-              label="Continue to payment app"
+              label={checking ? 'Verifying draft preflight...' : 'Continue to payment app'}
               variant="secondary"
-              disabled={!confirmed}
-              onPress={() => router.replace('/pay/handoff')}
+              disabled={!confirmed || checking}
+              loading={checking}
+              onPress={() => void handleContinue()}
             />
           </View>
         </View>

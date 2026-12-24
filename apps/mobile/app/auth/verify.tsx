@@ -2,30 +2,56 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  getSharedSessionStore,
+  isSupabaseConfigured,
+  verifySupabaseOtp,
+} from '../../src/auth/supabaseAuth';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { useGuardianStore } from '../../src/services/guardianService';
+import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
 
 /**
  * Screen 04 — PAUSE verification code (/auth/verify).
- * Honest shell: real Supabase Auth OTP verification activates once credentials are supplied.
+ * Verifies Supabase Auth OTP into SecureStore when configured; reports honest unconfigured state otherwise.
  */
 export default function VerifyCodeScreen() {
   const router = useRouter();
   const { contact } = useLocalSearchParams<{ contact?: string }>();
+  const setSignedIn = useOnboardingStore((s) => s.setSignedIn);
+  const setLocalOnlyMode = useOnboardingStore((s) => s.setLocalOnlyMode);
   const [code, setCode] = useState('');
   const [status, setStatus] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
     if (!/^\d{6}$/.test(code.trim())) {
       setStatus('Enter the 6-digit PAUSE code (never enter a bank OTP).');
       return;
     }
-    setStatus(
-      'Supabase Auth credentials are not configured in this local dev build. Continue in local-only mode to test payment entry.',
-    );
+    if (!isSupabaseConfigured() || !contact) {
+      setStatus(
+        'Supabase Auth credentials are not configured in this local dev build. Continue in local-only mode to test payment entry.',
+      );
+      return;
+    }
+    setVerifying(true);
+    const res = await verifySupabaseOtp(contact, code.trim());
+    if (!res.ok) {
+      setVerifying(false);
+      setStatus(res.message);
+      return;
+    }
+    const store = await getSharedSessionStore();
+    await store.saveSession(res.session);
+    setSignedIn(res.session.userId);
+    void useGuardianStore.getState().syncWithBackend();
+    setVerifying(false);
+    router.replace('/onboarding/permissions');
   };
 
   return (
@@ -59,11 +85,19 @@ export default function VerifyCodeScreen() {
           {status ? <Text style={styles.status}>{status}</Text> : null}
 
           <View style={styles.footer}>
-            <GlassButton label="Verify PAUSE code" onPress={handleVerify} />
+            <GlassButton
+              label="Verify PAUSE code"
+              loading={verifying}
+              disabled={verifying}
+              onPress={() => void handleVerify()}
+            />
             <GlassButton
               label="Continue in local-only mode"
               variant="secondary"
-              onPress={() => router.push('/onboarding/permissions')}
+              onPress={() => {
+                setLocalOnlyMode();
+                router.push('/onboarding/permissions');
+              }}
             />
           </View>
         </View>

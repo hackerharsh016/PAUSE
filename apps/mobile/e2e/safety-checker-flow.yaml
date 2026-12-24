@@ -1,0 +1,12 @@
+appId: com.pause.safepay.dev
+---
+- launchApp
+- assertVisible: "Scan & Pay"
+- tapOn: "Safety"
+- assertVisible: "Stay a step ahead"
+- tapOn: "Check suspicious message"
+- inputText: "URGENT! Won cashback prize. Install AnyDesk now."
+- tapOn: "Analyse offline"
+- assertVisible: "Strong scam indicators|Caution indicators"
+- tapOn: "Emergency"
+    optional: true

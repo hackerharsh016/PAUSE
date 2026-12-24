@@ -31,7 +31,7 @@ export default function GuardianIntroScreen() {
           <StateView
             icon={<Users size={28} color={Colors.primary} />}
             title="Add a second pair of eyes"
-            body="In Task 08, you can invite a trusted family member to receive optional advisory alerts on high-risk drafts. They can never approve or block bank funds."
+            body="Invite a trusted family member to receive optional advisory alerts on high-risk drafts. They can never approve or block bank funds."
             primaryLabel="Continue to Home"
             onPrimary={finishToHome}
           />

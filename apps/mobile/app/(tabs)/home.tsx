@@ -17,6 +17,9 @@ import {
 } from 'lucide-react-native';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassSurface } from '../../src/components/GlassSurface';
+import { formatPaiseInrDisplay } from '../../src/lib/formatInr';
+import { useRequestHistoryStore } from '../../src/orchestrator/historyStore';
+import { useGuardianStore } from '../../src/services/guardianService';
 import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import {
   BOTTOM_TAB_RESERVED_PADDING,
@@ -29,19 +32,23 @@ import {
 
 /**
  * Screen 09 — Home payment dashboard anchor (/home).
- * Note: dynamic honest protection status (never fake "Active") & reserved bottom padding
- * so floating nav never overlaps the Safety tip card.
+ * Dynamic honest protection status, real recent PAUSE request history, and notifications routing.
  */
 export default function HomeScreen() {
   const router = useRouter();
   const mode = useOnboardingStore((s) => s.mode);
   const perms = useOnboardingStore((s) => s.permissions);
+  const records = useRequestHistoryStore((s) => s.records);
+  const relationships = useGuardianStore((s) => s.relationships);
 
+  const acceptedGuardians = relationships.filter((r) => r.status === 'accepted').length;
   const anyOptionalSignalGranted =
     perms.phoneState === 'granted' || perms.usageAccess === 'granted';
   const protectionLabel = anyOptionalSignalGranted
     ? 'Limited local checks active'
     : 'Limited mode · Optional signals off';
+
+  const recentNonDemo = records.slice(0, 3);
 
   const quickActions = [
     { label: 'UPI ID', Icon: AtSign, onPress: () => router.push('/pay/upi-id') },
@@ -65,8 +72,8 @@ export default function HomeScreen() {
             <View style={styles.headerActions}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="Notifications inbox (Task 08)"
-                onPress={() => router.push('/safety')}
+                accessibilityLabel="Notifications inbox"
+                onPress={() => router.push('/notifications')}
                 style={styles.circleBtn}
               >
                 <Bell size={20} color={Colors.onSurface} />
@@ -121,15 +128,39 @@ export default function HomeScreen() {
             <Text style={styles.sectionTitle}>Recent receivers</Text>
             <Text style={styles.sectionMeta}>PAUSE history</Text>
           </View>
-          <GlassSurface style={styles.emptyRecent}>
-            <Text style={styles.emptyRecentText}>
-              No local PAUSE requests yet. Receivers you choose will appear here on this device.
-            </Text>
-          </GlassSurface>
+          {recentNonDemo.length === 0 ? (
+            <GlassSurface style={styles.emptyRecent}>
+              <Text style={styles.emptyRecentText}>
+                No local PAUSE requests yet. Receivers you choose will appear here on this device.
+              </Text>
+            </GlassSurface>
+          ) : (
+            <GlassSurface style={styles.recentList}>
+              {recentNonDemo.map((item) => (
+                <Pressable
+                  key={item.id}
+                  style={styles.recentRow}
+                  onPress={() => router.push(`/activity/${item.id}`)}
+                >
+                  <View style={styles.recentCopy}>
+                    <Text style={styles.recentName} numberOfLines={1}>
+                      {item.receiverLabel}
+                    </Text>
+                    <Text style={styles.recentSub} numberOfLines={1}>
+                      {item.receiverMasked} · {item.riskLevel ?? 'UNASSESSED'}
+                    </Text>
+                  </View>
+                  <Text style={styles.recentAmount}>{formatPaiseInrDisplay(item.amountPaise)}</Text>
+                </Pressable>
+              ))}
+            </GlassSurface>
+          )}
 
           <Pressable
             accessibilityRole="button"
-            onPress={() => router.push('/onboarding/guardian')}
+            onPress={() =>
+              router.push(mode === 'authenticated' || acceptedGuardians > 0 ? '/guardians' : '/onboarding/guardian')
+            }
             style={({ pressed }) => [pressed && styles.pressed]}
           >
             <GlassSurface style={styles.guardianRow}>
@@ -138,12 +169,16 @@ export default function HomeScreen() {
               </View>
               <View style={styles.guardianCopy}>
                 <Text style={styles.guardianTitle}>
-                  {mode === 'authenticated'
-                    ? 'Guardian network · Not configured'
-                    : 'Guardian: Local-only mode'}
+                  {acceptedGuardians > 0
+                    ? `Guardian network · ${acceptedGuardians} active`
+                    : mode === 'authenticated'
+                      ? 'Guardian network · Set up contact'
+                      : 'Guardian: Local-only mode'}
                 </Text>
                 <Text style={styles.guardianSub}>
-                  Sign in &amp; invite a trusted contact (Task 08) for optional high-risk alerts.
+                  {acceptedGuardians > 0
+                    ? 'Advisory alerts configured for high-risk requests.'
+                    : 'Sign in & invite a trusted contact for optional high-risk alerts.'}
                 </Text>
               </View>
               <ChevronRight size={20} color={Colors.textMuted} />
@@ -258,6 +293,12 @@ const styles = StyleSheet.create({
   sectionMeta: { ...Typography.caption, color: Colors.textMuted },
   emptyRecent: { paddingVertical: Spacing.md },
   emptyRecentText: { ...Typography.bodySmall, color: Colors.textMuted },
+  recentList: { padding: Spacing.sm, gap: Spacing.xs },
+  recentRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 6, paddingHorizontal: Spacing.xs, gap: Spacing.sm },
+  recentCopy: { flex: 1, gap: 2 },
+  recentName: { ...Typography.bodySmall, color: Colors.onSurface, fontWeight: '600' },
+  recentSub: { ...Typography.caption, color: Colors.textMuted },
+  recentAmount: { ...Typography.bodySmall, color: Colors.primary, fontWeight: '700' },
   guardianRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, padding: Spacing.md },
   guardianIcon: {
     width: 40,

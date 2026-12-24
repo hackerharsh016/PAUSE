@@ -1,8 +1,9 @@
 /**
- * Onboarding, language, consent, and local-only session state store (Zustand).
+ * Onboarding, language, consent, and session state store (Zustand).
  */
 
 import { create } from 'zustand';
+import { getSharedSessionStore } from '../auth/supabaseAuth';
 
 export type AppLanguage = 'en' | 'hi' | 'mr';
 export type ConsentStatus = 'not_requested' | 'granted' | 'denied' | 'revoked' | 'unavailable';
@@ -27,6 +28,8 @@ export interface OnboardingState {
   setPermission: (key: keyof OnboardingState['permissions'], status: ConsentStatus) => void;
   setSignedIn: (userId: string) => void;
   setLocalOnlyMode: () => void;
+  hydrateSession: () => Promise<void>;
+  signOutLocal: () => Promise<void>;
   setPreferredProvider: (pkg: string | null) => void;
   completeOnboarding: () => void;
 }
@@ -52,6 +55,26 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
     set((s) => ({ permissions: { ...s.permissions, [key]: status } })),
   setSignedIn: (userId) => set({ mode: 'authenticated', userId }),
   setLocalOnlyMode: () => set({ mode: 'signed_out_local', userId: null }),
+  hydrateSession: async () => {
+    try {
+      const store = await getSharedSessionStore();
+      const session = await store.restoreSession();
+      if (session) {
+        set({ mode: 'authenticated', userId: session.userId });
+      }
+    } catch {
+      // Remain safely in local-only mode if SecureStore read fails
+    }
+  },
+  signOutLocal: async () => {
+    try {
+      const store = await getSharedSessionStore();
+      await store.clearSession();
+    } catch {
+      // Ignore storage cleanup errors
+    }
+    set({ mode: 'signed_out_local', userId: null });
+  },
   setPreferredProvider: (preferredProviderPkg) => set({ preferredProviderPkg }),
   completeOnboarding: () => set({ hasCompletedOnboarding: true, lastStep: '/home' }),
 }));

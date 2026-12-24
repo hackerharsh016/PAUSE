@@ -31,7 +31,7 @@ export default function GuardianAdviceScreen() {
             </Text>
             <Text style={styles.body}>
               {guardianStatus?.message ??
-                'Live guardian advice arrives once Task 08 cloud dispatch is enabled. Guardians only advise — they never authorise bank transfers.'}
+                'Live guardian advice arrives when you are signed in with an active guardian. Guardians only advise — they never authorise bank transfers.'}
             </Text>
           </GlassSurface>
           <View style={styles.actions}>

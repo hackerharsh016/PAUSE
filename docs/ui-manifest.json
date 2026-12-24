@@ -11,7 +11,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -27,7 +27,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "verified",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -43,7 +43,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -59,7 +59,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -75,7 +75,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -91,7 +91,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "verified",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -107,7 +107,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -123,7 +123,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -139,7 +139,7 @@
       "width": 390,
       "height": 925
     },
-    "status": "reference",
+    "status": "verified",
     "mapping_confidence": "high",
     "notes": "Visual PNG shows floating bottom nav overlapping bottom edge of Safety tip card; reserve scroll padding in RN. Make intelligence status badge dynamic. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -155,7 +155,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -171,7 +171,7 @@
       "width": 487,
       "height": 1105
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high_jpg_substitute",
     "notes": "Exported image is screen.jpg (487x1105) rather than screen.png; usable reference. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -187,7 +187,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -203,7 +203,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -219,7 +219,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -235,7 +235,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -251,7 +251,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -267,7 +267,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -283,7 +283,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -299,7 +299,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -315,7 +315,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -331,7 +331,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -347,7 +347,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -363,9 +363,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/low-risk"
   },
   {
     "screen_id": "24",
@@ -379,9 +380,10 @@
       "width": 487,
       "height": 1105
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high_jpg_substitute",
-    "notes": "Exported image is screen.jpg (487x1105) rather than screen.png. Change static 'pasted from clipboard' copy to 'pasted into PAUSE' (no clipboard surveillance). HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "Exported image is screen.jpg (487x1105) rather than screen.png. Change static 'pasted from clipboard' copy to 'pasted into PAUSE' (no clipboard surveillance). HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/medium-warning"
   },
   {
     "screen_id": "25",
@@ -395,9 +397,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "Added 2026-12-23. In RN (Task 07), keep 'Review my payment' CTA disabled until a radio option (incl. 'Other / Not sure') is selected. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "Added 2026-12-23. In RN (Task 07), keep 'Review my payment' CTA disabled until a radio option (incl. 'Other / Not sure') is selected. HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/purpose"
   },
   {
     "screen_id": "26",
@@ -411,9 +414,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/purpose-result"
   },
   {
     "screen_id": "27",
@@ -427,9 +431,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/high-risk"
   },
   {
     "screen_id": "28",
@@ -443,9 +448,10 @@
       "width": 390,
       "height": 945
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/evidence"
   },
   {
     "screen_id": "29",
@@ -459,9 +465,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/cooling-off"
   },
   {
     "screen_id": "30",
@@ -475,9 +482,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/guardian-pending"
   },
   {
     "screen_id": "31",
@@ -491,9 +499,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/guardian-advice"
   },
   {
     "screen_id": "32",
@@ -507,9 +516,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/final-review"
   },
   {
     "screen_id": "33",
@@ -523,7 +533,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -539,9 +549,10 @@
       "width": 390,
       "height": 927
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/offline-review"
   },
   {
     "screen_id": "35",
@@ -555,7 +566,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -571,9 +582,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "Demo-only illustrative Google Pay handoff frame; no PIN/OTP/credential inputs permitted. HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "Demo-only illustrative Google Pay handoff frame; no PIN/OTP/credential inputs permitted. HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/demo-gpay"
   },
   {
     "screen_id": "37",
@@ -587,9 +599,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/handoff-rejected"
   },
   {
     "screen_id": "38",
@@ -603,9 +616,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/pay/outcome-success"
   },
   {
     "screen_id": "39",
@@ -619,7 +633,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -635,7 +649,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -651,9 +665,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/activity/[id]"
   },
   {
     "screen_id": "42",
@@ -667,9 +682,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/activity"
   },
   {
     "screen_id": "43",
@@ -683,9 +699,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/guardians"
   },
   {
     "screen_id": "44",
@@ -699,9 +716,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/guardians/invite"
   },
   {
     "screen_id": "45",
@@ -715,9 +733,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/guardians/[id]"
   },
   {
     "screen_id": "46",
@@ -731,9 +750,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/guardians/policy"
   },
   {
     "screen_id": "47",
@@ -747,9 +767,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/guardians/alert/[alertId]"
   },
   {
     "screen_id": "48",
@@ -763,9 +784,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/guardians/response-sent"
   },
   {
     "screen_id": "49",
@@ -779,7 +801,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "Make 'Background protection' pill dynamic (disabled/unavailable unless P1 foreground service is implemented and enabled). HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -795,9 +817,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/background"
   },
   {
     "screen_id": "51",
@@ -811,7 +834,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -827,9 +850,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/checker"
   },
   {
     "screen_id": "53",
@@ -843,9 +867,10 @@
       "width": 390,
       "height": 1083
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/checker-result"
   },
   {
     "screen_id": "54",
@@ -859,9 +884,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/qr-analysis"
   },
   {
     "screen_id": "55",
@@ -875,9 +901,10 @@
       "width": 390,
       "height": 898
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/awareness"
   },
   {
     "screen_id": "56",
@@ -891,9 +918,10 @@
       "width": 390,
       "height": 919
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/awareness/[id]"
   },
   {
     "screen_id": "57",
@@ -907,7 +935,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -923,7 +951,7 @@
       "width": 390,
       "height": 942
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -939,9 +967,10 @@
       "width": 390,
       "height": 906
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/safety/incident"
   },
   {
     "screen_id": "60",
@@ -955,7 +984,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   },
@@ -971,9 +1000,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/settings/payment"
   },
   {
     "screen_id": "62",
@@ -987,9 +1017,10 @@
       "width": 390,
       "height": 887
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/settings/language"
   },
   {
     "screen_id": "63",
@@ -1003,9 +1034,10 @@
       "width": 390,
       "height": 967
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/settings/permissions"
   },
   {
     "screen_id": "64",
@@ -1019,9 +1051,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/settings/privacy"
   },
   {
     "screen_id": "65",
@@ -1035,9 +1068,10 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
-    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
+    "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release.",
+    "implemented_route": "/settings/help"
   },
   {
     "screen_id": "66",
@@ -1051,7 +1085,7 @@
       "width": 390,
       "height": 884
     },
-    "status": "reference",
+    "status": "ported",
     "mapping_confidence": "high",
     "notes": "HTML uses Tailwind CDN (design ref only; do not execute). HTML references Material Symbols Rounded. References missing ../../prototype.js (ignore in RN port). Asset licence: owner-supplied Stitch export; review before public release."
   }

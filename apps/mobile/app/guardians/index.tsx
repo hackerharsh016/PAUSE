@@ -1,15 +1,19 @@
-import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import React, { useCallback, useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ShieldCheck } from 'lucide-react-native';
+import { getActiveAccessToken } from '../../src/auth/supabaseAuth';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { formatPaiseInrDisplay } from '../../src/lib/formatInr';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useGuardianStore } from '../../src/services/guardianService';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 /** Screen 43 — Trusted contacts / Guardian centre (/guardians). */
 export default function GuardianCentreScreen() {
@@ -17,12 +21,48 @@ export default function GuardianCentreScreen() {
   const relationships = useGuardianStore((s) => s.relationships);
   const policy = useGuardianStore((s) => s.policy);
   const connectedToBackend = useGuardianStore((s) => s.connectedToBackend);
+  const syncWithBackend = useGuardianStore((s) => s.syncWithBackend);
+  const registerPushDevice = useGuardianStore((s) => s.registerPushDevice);
+
+  const [inviteTokenInput, setInviteTokenInput] = useState('');
+  const [acceptBusy, setAcceptBusy] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      void syncWithBackend();
+    }, [syncWithBackend]),
+  );
+
+  const handleAcceptToken = async () => {
+    const tok = inviteTokenInput.trim();
+    if (tok.length < 16) {
+      Alert.alert('Invalid token', 'Paste the complete invitation token shared by the sender.');
+      return;
+    }
+    const authToken = await getActiveAccessToken();
+    if (!authToken) {
+      Alert.alert('Sign-in required', 'Sign in to a PAUSE account before accepting a guardian invitation.');
+      return;
+    }
+    setAcceptBusy(true);
+    try {
+      const api = new PauseApiClient({ baseUrl: DEFAULT_API_BASE, getAccessToken: async () => authToken });
+      await api.acceptGuardianInvite(tok);
+      setInviteTokenInput('');
+      await syncWithBackend();
+      Alert.alert('Invitation accepted', 'You are now registered as an advisory trusted contact.');
+    } catch (err) {
+      Alert.alert('Could not accept invite', err instanceof Error ? err.message : 'Request failed.');
+    } finally {
+      setAcceptBusy(false);
+    }
+  };
 
   return (
     <AppBackground>
       <SafeAreaView style={styles.safe}>
         <ScreenHeader title="Trusted contacts" />
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <GlassSurface style={styles.statusCard}>
             <View style={styles.statusLeft}>
               <ShieldCheck size={20} color={policy.enabled ? Colors.low : Colors.medium} />
@@ -33,7 +73,7 @@ export default function GuardianCentreScreen() {
                     ? policy.enabled
                       ? 'Enabled for configured drafts'
                       : 'Paused by your policy'
-                    : 'Local setup mode — cloud push not connected'}
+                    : 'Local setup mode — sign in to sync with cloud'}
                 </Text>
               </View>
             </View>
@@ -100,6 +140,25 @@ export default function GuardianCentreScreen() {
           </GlassSurface>
 
           <GlassSurface style={styles.policyCard}>
+            <Text style={styles.policyLabel}>Have an invitation token?</Text>
+            <TextInput
+              style={styles.tokenInput}
+              value={inviteTokenInput}
+              onChangeText={setInviteTokenInput}
+              placeholder="Paste single-use guardian invite token"
+              placeholderTextColor={Colors.textMuted}
+              autoCapitalize="none"
+            />
+            <GlassButton
+              label="Accept invite"
+              variant="secondary"
+              loading={acceptBusy}
+              disabled={acceptBusy || inviteTokenInput.trim().length < 16}
+              onPress={() => void handleAcceptToken()}
+            />
+          </GlassSurface>
+
+          <GlassSurface style={styles.policyCard}>
             <View style={styles.rowBetween}>
               <Text style={styles.policyLabel}>Alert policy</Text>
               <Text style={styles.policyMeta}>v{policy.version}</Text>
@@ -120,6 +179,15 @@ export default function GuardianCentreScreen() {
               label="Manage alert policy"
               variant="secondary"
               onPress={() => router.push('/guardians/policy')}
+            />
+            <GlassButton
+              label="Enable push notifications"
+              variant="secondary"
+              onPress={() =>
+                void registerPushDevice().then((res) =>
+                  Alert.alert(res.ok ? 'Push registered' : 'Push unavailable', `Status: ${res.status}`),
+                )
+              }
             />
             <GlassButton
               label="View received alerts"
@@ -158,6 +226,16 @@ const styles = StyleSheet.create({
   pillTextPending: { color: Colors.medium },
   pillTextOff: { color: Colors.textMuted },
   policyCard: { padding: Spacing.md, gap: Spacing.xs },
+  tokenInput: {
+    minHeight: 46,
+    borderRadius: Radii.md,
+    borderWidth: 1,
+    borderColor: Colors.glassBorder,
+    backgroundColor: Colors.surface,
+    color: Colors.onSurface,
+    paddingHorizontal: Spacing.sm,
+    ...Typography.caption,
+  },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between' },
   policyLabel: { ...Typography.caption, color: Colors.textMuted },
   policyMeta: { ...Typography.caption, color: Colors.primary },

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AppState, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AppState, PermissionsAndroid, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Bell, Camera, Contact, Activity, PhoneCall, Shield } from 'lucide-react-native';
@@ -64,9 +64,9 @@ export default function PermissionsOnboardingScreen() {
       Icon: Bell,
       title: 'Notifications',
       tag: 'Optional',
-      desc: 'Risk warnings & advisory guardian replies (Task 08).',
+      desc: 'Risk warnings & advisory guardian replies when Guardian Network is enabled.',
       status: permissions.notifications,
-      onEnable: () => setNotice('Notification delivery activates with Guardian setup in Task 08.'),
+      onEnable: () => setNotice('Enable notifications when you set up a trusted guardian contact.'),
     },
     {
       key: 'phoneState' as const,
@@ -75,9 +75,21 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Optional · Android',
       desc: 'Active-call proxy only. Never reads call audio or numbers.',
       status: permissions.phoneState,
-      onEnable: () => {
-        setPermission('phoneState', 'unavailable');
-        setNotice('Native call-state signal collector is enabled in Task 04 (marked unavailable for now).');
+      onEnable: async () => {
+        if (Platform.OS !== 'android') {
+          await refreshNativePermissions();
+          setNotice('Active-call detection is only supported on Android — continuing safely.');
+          return;
+        }
+        const status = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.READ_PHONE_STATE,
+        );
+        await refreshNativePermissions();
+        setNotice(
+          status === PermissionsAndroid.RESULTS.GRANTED
+            ? 'Active-call proxy enabled (boolean state only, never audio or numbers).'
+            : 'Call-state permission declined — continuing with safe reduced protection.',
+        );
       },
     },
     {

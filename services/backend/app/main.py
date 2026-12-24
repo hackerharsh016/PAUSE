@@ -76,9 +76,9 @@ def create_app(
         title="PAUSE Safe Pay API",
         version="0.1.0",
         description=(
-            "Pre-payment scam-prevention intelligence & guardian API. "
-            "Task 06 serves live hybrid risk inference with honest RULES_ONLY fallback; "
-            "guardian and safety endpoints remain honest 501 stubs pending Tasks 08–09."
+            "Pre-payment scam-prevention intelligence, guardian advisory network, "
+            "and safety/privacy API. Serves hybrid risk inference with SHA-256 verified "
+            "artefacts and honest RULES_ONLY fallback."
         ),
         lifespan=_lifespan,
     )
