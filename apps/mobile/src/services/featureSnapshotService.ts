@@ -257,7 +257,7 @@ export function buildFeatureSnapshot(
     is_new_receiver: isNewReceiver,
     receiver_request_count: receiverRequestCount,
     payment_velocity_24h: velocity24h,
-    payment_purpose: input.purposeAnswer ?? 'unknown',
+    payment_purpose: input.purposeAnswer ?? null,
     payment_source: normalizedSource,
     active_call: callObs.value,
     call_duration_seconds: callDurObs.value,

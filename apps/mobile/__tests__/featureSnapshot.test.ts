@@ -68,7 +68,7 @@ describe('FeatureSnapshotService (exact 20-feature allowlist)', () => {
     expect(res!.features.amount_to_baseline_ratio).toBe(0.5003);
     expect(res!.features.is_new_receiver).toBe(true);
     expect(res!.features.receiver_request_count).toBe(0);
-    expect(res!.features.payment_purpose).toBe('unknown'); // masked before question
+    expect(res!.features.payment_purpose).toBeNull(); // masked before question without contradicting not_applicable
     expect(res!.features.receiver_id_pasted).toBe(true);
     expect(res!.features.previous_warning_dismissals).toBe(1);
     expect(res!.features.active_call).toBe(true);

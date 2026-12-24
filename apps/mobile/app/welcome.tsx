@@ -81,13 +81,13 @@ export default function WelcomeScreen() {
           <View style={styles.footer}>
             <Text style={styles.boundary}>PAUSE does not hold money or ask for your UPI PIN.</Text>
             <GlassButton
-              label="Get started"
-              onPress={() => router.push('/onboarding/language')}
+              label="Continue"
+              onPress={() => router.push('/auth/sign-in')}
             />
             <GlassButton
               label="I already have an account"
               variant="ghost"
-              onPress={() => router.push('/auth/sign-in')}
+              onPress={() => router.push({ pathname: '/auth/sign-in', params: { tab: 'signin' } })}
             />
           </View>
         </ScrollView>

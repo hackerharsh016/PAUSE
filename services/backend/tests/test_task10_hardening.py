@@ -156,3 +156,84 @@ def test_warm_risk_assess_p50_p95_benchmark_under_1500ms() -> None:
         p95 = samples[math.floor(idx)] + (samples[math.ceil(idx)] - samples[math.floor(idx)]) * (idx - math.floor(idx))
         assert p50 < 500.0
         assert p95 < 1500.0
+
+
+def test_mobile_20_feature_cold_start_payload_and_profile_sync() -> None:
+    app = create_app(_settings())
+    user_id = str(uuid.uuid4())
+    headers = _headers(user_id, idem="mobile-20-cold")
+    ts = "2026-12-24T12:00:00Z"
+
+    for purpose_val in (None, "unknown"):
+        payload = {
+            "draft_id": str(uuid.uuid4()),
+            "revision": 2,
+            "draft_hash": "d" * 64,
+            "schema_version": "1.0",
+            "platform": "android",
+            "amount_paise": 50000,
+            "features": {
+                "amount": 500.0,
+                "amount_to_baseline_ratio": None,
+                "is_new_receiver": None,
+                "receiver_request_count": None,
+                "payment_velocity_24h": 0,
+                "payment_purpose": purpose_val,
+                "payment_source": "upi_id",
+                "active_call": False,
+                "call_duration_seconds": 0,
+                "recent_remote_app_install": False,
+                "recent_remote_app_usage": False,
+                "communication_app_switch_count": 0,
+                "unusual_session_time": None,
+                "amount_entry_duration_ms": 4200,
+                "amount_edit_count": 1,
+                "receiver_edit_count": 0,
+                "receiver_id_pasted": False,
+                "session_duration_seconds": 15,
+                "previous_warning_dismissals": 0,
+                "history_count": 0,
+            },
+            "availability": {
+                "amount": {"availability": "observed", "source": "draft", "observed_at": ts},
+                "amount_to_baseline_ratio": {"availability": "no_history", "source": "local_baseline", "observed_at": ts},
+                "is_new_receiver": {"availability": "no_history", "source": "local_history", "observed_at": ts},
+                "receiver_request_count": {"availability": "no_history", "source": "local_history", "observed_at": ts},
+                "payment_velocity_24h": {"availability": "derived", "source": "local_history", "observed_at": ts},
+                "payment_purpose": {"availability": "not_applicable", "source": "pre_question", "observed_at": ts},
+                "payment_source": {"availability": "observed", "source": "draft", "observed_at": ts},
+                "active_call": {"availability": "observed", "source": "android_telephony", "observed_at": ts},
+                "call_duration_seconds": {"availability": "observed", "source": "android_telephony", "observed_at": ts},
+                "recent_remote_app_install": {"availability": "observed", "source": "android_package_manager", "observed_at": ts},
+                "recent_remote_app_usage": {"availability": "observed", "source": "android_usage_stats", "observed_at": ts},
+                "communication_app_switch_count": {"availability": "observed", "source": "android_usage_stats", "observed_at": ts},
+                "unusual_session_time": {"availability": "no_history", "source": "local_baseline", "observed_at": ts},
+                "amount_entry_duration_ms": {"availability": "observed", "source": "in_app", "observed_at": ts},
+                "amount_edit_count": {"availability": "observed", "source": "in_app", "observed_at": ts},
+                "receiver_edit_count": {"availability": "observed", "source": "in_app", "observed_at": ts},
+                "receiver_id_pasted": {"availability": "observed", "source": "in_app", "observed_at": ts},
+                "session_duration_seconds": {"availability": "observed", "source": "in_app", "observed_at": ts},
+                "previous_warning_dismissals": {"availability": "derived", "source": "local_history", "observed_at": ts},
+                "history_count": {"availability": "derived", "source": "local_history", "observed_at": ts},
+            },
+        }
+        with TestClient(app) as client:
+            resp = client.post(
+                "/api/v1/risk/assess",
+                json=payload,
+                headers=_headers(user_id, idem=f"mobile-20-{purpose_val}"),
+            )
+            assert resp.status_code == 200
+            body = resp.json()
+            assert body["mode"] == "ONLINE_HYBRID"
+            assert body["model_version"] == "1.0.0-synthetic-v1"
+
+            prof = client.post(
+                "/api/v1/profile/sync",
+                json={"locale": "hi"},
+                headers=_headers(user_id),
+            )
+            assert prof.status_code == 200
+            assert prof.json()["user_id"] == user_id
+            assert prof.json()["locale"] == "hi-IN"
+    _ = headers

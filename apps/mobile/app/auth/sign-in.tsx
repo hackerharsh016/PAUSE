@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ShieldCheck } from 'lucide-react-native';
 import {
+  getActiveAccessToken,
   getSharedSessionStore,
   isSupabaseConfigured,
   requestSupabaseOtp,
@@ -14,24 +15,31 @@ import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useGuardianStore } from '../../src/services/guardianService';
 import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 type AuthTab = 'signup' | 'signin' | 'otp';
 
 /**
  * Screen 03 — Create account / Sign in to PAUSE (/auth/sign-in).
  * Supports Email+Password registration, Password sign-in, and OTP sign-in via Supabase Auth.
- * Explicitly NOT a banking login.
+ * Flows cleanly into /onboarding/language during onboarding. Explicitly NOT a banking login.
  */
 export default function SignInScreen() {
   const router = useRouter();
+  const { tab: initialTabParam } = useLocalSearchParams<{ tab?: string }>();
   const hasCompletedOnboarding = useOnboardingStore((s) => s.hasCompletedOnboarding);
+  const language = useOnboardingStore((s) => s.language);
   const setSignedIn = useOnboardingStore((s) => s.setSignedIn);
   const setLocalOnlyMode = useOnboardingStore((s) => s.setLocalOnlyMode);
 
-  const [tab, setTab] = useState<AuthTab>('signup');
+  const initialTab: AuthTab =
+    initialTabParam === 'signin' || initialTabParam === 'otp' ? initialTabParam : 'signup';
+  const [tab, setTab] = useState<AuthTab>(initialTab);
   const [fullName, setFullName] = useState('');
   const [emailOrContact, setEmailOrContact] = useState('');
   const [password, setPassword] = useState('');
@@ -39,7 +47,7 @@ export default function SignInScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const nextRouteAfterAuth = () =>
-    hasCompletedOnboarding ? '/(tabs)/home' : '/onboarding/permissions';
+    hasCompletedOnboarding ? '/(tabs)/home' : '/onboarding/language';
 
   const completeAuthenticatedLogin = async (userId: string, sessionStorePayload: {
     accessToken: string;
@@ -50,6 +58,13 @@ export default function SignInScreen() {
     const store = await getSharedSessionStore();
     await store.saveSession(sessionStorePayload);
     setSignedIn(userId);
+    void new PauseApiClient({
+      baseUrl: DEFAULT_API_BASE,
+      getAccessToken: () => getActiveAccessToken(),
+      timeoutMs: 10000,
+    })
+      .syncProfile(language)
+      .catch(() => {});
     void useGuardianStore.getState().syncWithBackend();
     router.replace(nextRouteAfterAuth());
   };

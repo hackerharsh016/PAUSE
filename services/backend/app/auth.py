@@ -33,15 +33,23 @@ class JwtVerifier(Protocol):
     def verify(self, token: str) -> AuthenticatedUser: ...
 
 
+_JWKS_CLIENTS: dict[str, PyJWKClient] = {}
+
+
+def _get_shared_jwks_client(url: str) -> PyJWKClient:
+    client = _JWKS_CLIENTS.get(url)
+    if client is None:
+        client = PyJWKClient(url, cache_keys=True, lifespan=300)
+        _JWKS_CLIENTS[url] = client
+    return client
+
+
 class SupabaseJwtVerifier:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
-        self._jwks_client: PyJWKClient | None = None
 
     def _get_jwks_client(self) -> PyJWKClient:
-        if self._jwks_client is None:
-            self._jwks_client = PyJWKClient(self._settings.supabase_jwks_url, cache_keys=True)
-        return self._jwks_client
+        return _get_shared_jwks_client(self._settings.supabase_jwks_url)
 
     def verify(self, token: str) -> AuthenticatedUser:
         if not token or token.count(".") != 2:

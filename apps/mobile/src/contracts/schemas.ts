@@ -204,3 +204,12 @@ export const ScamCheckResponseSchema = z
     disclaimer: z.string(),
   })
   .strict();
+
+export const ProfileSyncResponseSchema = z
+  .object({
+    user_id: z.string().uuid(),
+    locale: z.string(),
+    status: z.string(),
+    synced_to_postgres: z.boolean(),
+  })
+  .strict();

@@ -26,8 +26,12 @@ export default function OfflineReviewScreen() {
 
   const isAuthMissing =
     fallbackReason === 'signed_out_local_only' ||
-    fallbackReason?.includes('401') ||
-    fallbackReason?.toLowerCase().includes('sign-in');
+    Boolean(fallbackReason?.includes('HTTP 401')) ||
+    Boolean(fallbackReason?.includes('UNAUTHENTICATED')) ||
+    Boolean(fallbackReason?.includes('TOKEN_EXPIRED')) ||
+    Boolean(fallbackReason?.includes('INVALID_TOKEN')) ||
+    Boolean(fallbackReason?.includes('UNSUPPORTED_ALGORITHM')) ||
+    Boolean(fallbackReason?.toLowerCase().includes('sign-in'));
 
   return (
     <AppBackground>

@@ -120,6 +120,12 @@ class RiskAssessRequest(BaseModel):
         for feat_name, meta in self.availability.items():
             val = getattr(self.features, feat_name)
             if meta.availability in UNAVAILABLE_STATES:
+                if (
+                    feat_name == "payment_purpose"
+                    and meta.availability == SignalAvailability.NOT_APPLICABLE
+                    and val in (None, "unknown")
+                ):
+                    continue
                 if val is not None:
                     raise ValueError(
                         f"Feature '{feat_name}' must be null when availability='{meta.availability}'."

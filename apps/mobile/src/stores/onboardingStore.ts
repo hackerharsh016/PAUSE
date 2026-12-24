@@ -5,6 +5,9 @@
 import { create } from 'zustand';
 import { getDeviceIntelligence } from '../../modules/pause-device-intelligence/src';
 import { getActiveAccessToken, getSharedSessionStore } from '../auth/supabaseAuth';
+import { PauseApiClient } from '../services/apiClient';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 export type AppLanguage = 'en' | 'hi' | 'mr';
 export type ConsentStatus = 'not_requested' | 'granted' | 'denied' | 'revoked' | 'unavailable';
@@ -35,7 +38,7 @@ export interface OnboardingState {
   completeOnboarding: () => void;
 }
 
-export const useOnboardingStore = create<OnboardingState>((set) => ({
+export const useOnboardingStore = create<OnboardingState>((set, get) => ({
   hasCompletedOnboarding: false,
   language: 'en',
   mode: 'signed_out_local',
@@ -68,6 +71,13 @@ export const useOnboardingStore = create<OnboardingState>((set) => ({
       }
       if (session) {
         set({ mode: 'authenticated', userId: session.userId });
+        void new PauseApiClient({
+          baseUrl: DEFAULT_API_BASE,
+          getAccessToken: () => getActiveAccessToken(),
+          timeoutMs: 10000,
+        })
+          .syncProfile(get().language)
+          .catch(() => {});
       }
     } catch {
       // Remain safely in local-only mode if SecureStore read fails

@@ -6,9 +6,12 @@ import uuid
 from typing import Any
 
 from fastapi import APIRouter, Depends, Request
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.auth import AuthenticatedUser, get_current_user
 from app.awareness_content import get_articles
+from app.config import Settings, get_settings
+from app.db.profile_sync import ensure_postgres_profile, get_postgres_profile, normalize_locale
 from app.safety_checker import analyze_untrusted_content
 from app.schemas.common import ErrorEnvelope
 from app.schemas.devices import PrivacyActionResponse, ScamCheckRequest
@@ -20,6 +23,59 @@ _ERR = {
     403: {"model": ErrorEnvelope},
     422: {"model": ErrorEnvelope},
 }
+
+
+class ProfileSyncRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    locale: str = Field(default="en-IN", max_length=10)
+
+
+class ProfileSyncResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user_id: uuid.UUID
+    locale: str
+    status: str
+    synced_to_postgres: bool
+
+
+@router.get("/profile", response_model=ProfileSyncResponse, responses=_ERR, tags=["profile"])
+def get_profile(
+    user: AuthenticatedUser = Depends(get_current_user),
+    cfg: Settings = Depends(get_settings),
+) -> ProfileSyncResponse:
+    row = get_postgres_profile(cfg, user_id=user.user_id)
+    if row is None:
+        synced = ensure_postgres_profile(cfg, user_id=user.user_id, locale="en-IN")
+        return ProfileSyncResponse(
+            user_id=user.user_id,
+            locale="en-IN",
+            status="active",
+            synced_to_postgres=synced,
+        )
+    return ProfileSyncResponse(
+        user_id=user.user_id,
+        locale=str(row.get("locale", "en-IN")),
+        status=str(row.get("status", "active")),
+        synced_to_postgres=True,
+    )
+
+
+@router.post("/profile/sync", response_model=ProfileSyncResponse, responses=_ERR, tags=["profile"])
+def sync_profile(
+    body: ProfileSyncRequest,
+    user: AuthenticatedUser = Depends(get_current_user),
+    cfg: Settings = Depends(get_settings),
+) -> ProfileSyncResponse:
+    clean_locale = normalize_locale(body.locale)
+    synced = ensure_postgres_profile(cfg, user_id=user.user_id, locale=clean_locale)
+    return ProfileSyncResponse(
+        user_id=user.user_id,
+        locale=clean_locale,
+        status="active",
+        synced_to_postgres=synced,
+    )
 
 
 @router.get("/awareness", tags=["safety"])

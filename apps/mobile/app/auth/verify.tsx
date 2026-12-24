@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
+  getActiveAccessToken,
   getSharedSessionStore,
   isSupabaseConfigured,
   requestSupabaseOtp,
@@ -12,9 +13,12 @@ import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useGuardianStore } from '../../src/services/guardianService';
 import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 /**
  * Screen 04 — PAUSE verification code (/auth/verify).
@@ -24,6 +28,7 @@ export default function VerifyCodeScreen() {
   const router = useRouter();
   const { contact, mode } = useLocalSearchParams<{ contact?: string; mode?: string }>();
   const hasCompletedOnboarding = useOnboardingStore((s) => s.hasCompletedOnboarding);
+  const language = useOnboardingStore((s) => s.language);
   const setSignedIn = useOnboardingStore((s) => s.setSignedIn);
   const setLocalOnlyMode = useOnboardingStore((s) => s.setLocalOnlyMode);
   const [code, setCode] = useState('');
@@ -34,7 +39,7 @@ export default function VerifyCodeScreen() {
   );
   const [verifying, setVerifying] = useState(false);
 
-  const nextRoute = () => (hasCompletedOnboarding ? '/(tabs)/home' : '/onboarding/permissions');
+  const nextRoute = () => (hasCompletedOnboarding ? '/(tabs)/home' : '/onboarding/language');
 
   const handleVerify = async () => {
     if (!/^\d{6,8}$/.test(code.trim())) {
@@ -58,6 +63,13 @@ export default function VerifyCodeScreen() {
     const store = await getSharedSessionStore();
     await store.saveSession(res.session);
     setSignedIn(res.session.userId);
+    void new PauseApiClient({
+      baseUrl: DEFAULT_API_BASE,
+      getAccessToken: () => getActiveAccessToken(),
+      timeoutMs: 10000,
+    })
+      .syncProfile(language)
+      .catch(() => {});
     void useGuardianStore.getState().syncWithBackend();
     setVerifying(false);
     router.replace(nextRoute());

@@ -16,6 +16,7 @@ import {
   HealthResponseSchema,
   NotificationInboxListSchema,
   PrivacyActionResponseSchema,
+  ProfileSyncResponseSchema,
   ReadinessResponseSchema,
   RiskAssessResponseSchema,
   RiskConfigResponseSchema,
@@ -348,6 +349,15 @@ export class PauseApiClient {
     return this.requestJson('/api/v1/scam/check', ScamCheckResponseSchema, {
       method: 'POST',
       body: payload,
+      requiresAuth: true,
+      signal,
+    });
+  }
+
+  syncProfile(locale = 'en-IN', signal?: AbortSignal) {
+    return this.requestJson('/api/v1/profile/sync', ProfileSyncResponseSchema, {
+      method: 'POST',
+      body: { locale },
       requiresAuth: true,
       signal,
     });
