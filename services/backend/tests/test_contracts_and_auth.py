@@ -296,13 +296,14 @@ def test_guardian_and_privacy_stubs_return_honest_501() -> None:
     client = TestClient(app)
     headers = {"Authorization": f"Bearer {_mint_jwt()}"}
 
-    # Task 08 guardians endpoint now requires JWT (401 unauthenticated, 200 authenticated)
+    # Task 08 guardians endpoint requires JWT (401 unauthenticated, 200 authenticated)
     assert client.get("/api/v1/guardians").status_code == 401
     assert client.get("/api/v1/guardians", headers=headers).status_code == 200
-    # Task 09 endpoints remain honest 501 stubs
-    assert client.post("/api/v1/privacy/export", headers=headers).status_code == 501
-    assert client.post("/api/v1/privacy/delete", headers=headers).status_code == 501
-    assert client.get("/api/v1/awareness").status_code == 501
+    # Task 09 safety/awareness/privacy routes now active (no 501 stubs remaining)
+    assert client.get("/api/v1/awareness").status_code == 200
+    assert client.post("/api/v1/privacy/export", headers=headers).status_code == 200
+    assert client.post("/api/v1/privacy/delete", headers=headers).status_code == 200
+    assert client.post("/api/v1/privacy/export").status_code == 401
 
 
 def test_log_redaction_strips_jwt_vpa_and_upi_uri() -> None:
