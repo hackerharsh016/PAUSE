@@ -8,7 +8,7 @@ Initial state: planning kit only, no implementation or model training performed.
 | 02 | task/02-backend-contracts-storage | PASS | FastAPI shell, pure `pause-intelligence`, OpenAPI+Zod+golden hash parity, JWT verifier, single Alembic+RLS migration verified on real Postgres 16, SQLite repos, SecureStore adapter, API client, CI workflow; ruff/pytest/lint/typecheck/Jest (18/18) PASS |
 | 03 | task/03-native-ui-payment-entry | PARTIAL | Native Obsidian Glass shell, 9 components, Zustand stores, screens 01–21 + honest 40/49/60 placeholders, expo-doctor (20/20), lint/typecheck/Jest (22/22) PASS; hardware screenshot parity/TalkBack/Maestro NOT RUN |
 | 04 | task/04-android-device-features | PARTIAL | Kotlin `DeviceSignalAggregator` + `TelephonyCallback`/`UsageStatsManager`/`collectSnapshot`, Swift stub, `FeatureSnapshotService` (20 fields), permissions resume refresh, `feature_semantics.md`, Jest tests PASS; physical Android permission/Gradle test & iOS build NOT RUN |
-| 05 | task/05-ml-training | NOT STARTED | — |
+| 05 | task/05-ml-training | PASS | Structural audit, LR/RF trained (train-only fit + purpose-masking aug), validation-only selection (`rf_d8_l5_t150`, masked recall `0.7867` / FPR `0.2367`, p95 `59.4ms`), challenge val+locked holdout, artefacts + SHA-256 manifest + charts, pytest (6/6) & ruff PASS; test split `NOT RUN` by design |
 | 06 | task/06-hybrid-risk-engine | NOT STARTED | — |
 | 07 | task/07-payment-interventions-handoff | NOT STARTED | — |
 | 08 | task/08-guardian-network | NOT STARTED | — |
@@ -81,3 +81,16 @@ No automatic merge/push; owner reviews before next task. Do not paste credential
 - **Known blockers, failed tests, deferred requirements and owner actions:** (1) Review & merge `task/04-android-device-features` into `main` before Task 05. (2) Physical Android grant/deny/revoke & call-state verification remains `NOT RUN`. (3) iOS native build remains `NOT RUN` (Windows host).
 - **Next task prerequisites; safe demo continuation if applicable:** Task 05 consumes `docs/evidence/task-04/feature_semantics.md` and `ml/data/v1/` provenance.
 - **Local commit message (if permitted); final SHA reported in CLI handoff after commit:** `feat(task-04): native signals and feature snapshots` (SHA reported in CLI response after commit).
+
+### Task 05 Handoff (2026-12-24)
+
+- **Task / date / branch / integration baseline SHA:** Task 05 / 2026-12-24 / `task/05-ml-training` / `5ec13f6` (`main`, PR #4 merged)
+- **Requirements and screens actually implemented:** FR-11 & SRS §6.1–6.3 ML training pipeline (no UI screens). Structural audit, exact 20-feature allowlist validation, LR comparator & RF training with train-only purpose-masking augmentation, validation-only selection, independent challenge fixtures (`challenge_validation.json` + locked `challenge_holdout.json`), trusted artefacts + SHA-256 manifest + charts.
+- **Files changed and architecture decisions:** Added `ml/{__init__.py, requirements.txt}`, `ml/training/{__init__,audit_dataset,features,train}.py`, `ml/tests/test_ml_pipeline.py`, `ml/evaluation/{challenge_validation,challenge_holdout}.json`, `ml/evaluation/v1/*`, `ml/artifacts/*`, and `docs/evidence/task-05/README.md`.
+- **Commands executed (cwd, version, exit code) and evidence paths:** Recorded in `docs/evidence/task-05/README.md` (`audit_dataset` 0, `train` 0, `ruff check` 0, `pytest ml/tests packages/intelligence/tests` 6/6 exit 0).
+- **Test matrix results PASS / FAIL / BLOCKED / NOT RUN, including device/environment:** AT-03 **PARTIAL** (challenge fixtures authored; hybrid check in Task 06), AT-13 **PARTIAL** (dataset lineage, leakage checks, validation slices, checksums & determinism PASS; final test evaluation **NOT RUN by design** — deferred to Task 06 after policy freeze).
+- **UI references inspected, missing/ambiguous exports, parity results:** None (ML-only task).
+- **Security/privacy review; actual vs demo capabilities:** Zero direct PII/VPA/scenario leakage in predictors; forbidden columns rejected by unit test; joblib artefacts generated strictly locally with SHA-256 manifest (`sha256_manifest.json`). Synthetic data caveat prominently recorded everywhere.
+- **Known blockers, failed tests, deferred requirements and owner actions:** (1) Review & merge `task/05-ml-training` into `main` before Task 06. (2) Honest metric gap: standalone `rf_d8_l5_t150` at threshold `0.50` gets masked recall `0.7867` / FPR `0.2367` (cold-start FPR `0.2972`) — Task 06 evaluates rules-only vs ML-only vs hybrid on validation before freezing for final test. (3) sklearn 1.10 emitted a FutureWarning on `LogisticRegression(C=...)` (harmless for v1; note for future v2).
+- **Next task prerequisites; safe demo continuation if applicable:** Task 06 consumes `ml/artifacts/{pause_model_v1.joblib, lr_comparator_v1.joblib, feature_schema_v1.json, model_metadata.json, sha256_manifest.json}` and locked `ml/evaluation/challenge_holdout.json`.
+- **Local commit message (if permitted); final SHA reported in CLI handoff after commit:** `feat(task-05): train and validate synthetic risk models` (SHA reported in CLI response after commit).

@@ -1,0 +1,54 @@
+{
+  "model_version": "1.0.0-synthetic-v1",
+  "selected_candidate": "rf_d8_l5_t150",
+  "schema_version": "1.0",
+  "seed": 42,
+  "feature_order": [
+    "amount",
+    "amount_to_baseline_ratio",
+    "is_new_receiver",
+    "receiver_request_count",
+    "payment_velocity_24h",
+    "payment_purpose",
+    "payment_source",
+    "active_call",
+    "call_duration_seconds",
+    "recent_remote_app_install",
+    "recent_remote_app_usage",
+    "communication_app_switch_count",
+    "unusual_session_time",
+    "amount_entry_duration_ms",
+    "amount_edit_count",
+    "receiver_edit_count",
+    "receiver_id_pasted",
+    "session_duration_seconds",
+    "previous_warning_dismissals",
+    "history_count"
+  ],
+  "training_strategy": "shared_pipeline_with_train_only_purpose_masking_augmentation",
+  "dataset_hashes": {
+    "train.csv": "72a63ac7036a9d0606b6e37ea728e5dc686a7e89874c452a35a6fb941fa27399",
+    "validation.csv": "2f24e41cac4af12e0b90ae88464a3a4a1eea5870d491d4683e7b2744a42da997",
+    "generate_dataset.py": "48251ca511758d5dea599958267a73945914668dde4d78ced409a7b28d52950c"
+  },
+  "artifact_sha256": {
+    "pause_model_v1.joblib": "977d853873da8f91f57aa5b2da9d14d9f3aa48a1d353fb3becb3b55a6c0e05f7",
+    "lr_comparator_v1.joblib": "f28920836e1e486501a75661b4b6b2b14f4562f68bad534d3e1bbb91e54a3695",
+    "feature_schema_v1.json": "3d69bcb71a5255f9b03e0e7c4ca599e2a8d9b73d0fea2b8aab687601af51c306"
+  },
+  "environment": {
+    "python": "3.12.8",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "joblib": "1.6.0",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "intended_use": "Synthetic prototype research & Task 06 hybrid integration ONLY.",
+  "limitations": [
+    "Trained purely on synthetic V1 data with label-shifted generator assumptions.",
+    "Classifier probability output is NOT a calibrated real-world fraud probability.",
+    "Global feature importance is NOT an individual transaction explanation.",
+    "No real-time receiver reputation feed available."
+  ]
+}
