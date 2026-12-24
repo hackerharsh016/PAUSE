@@ -170,4 +170,14 @@ export class PauseApiClient {
       signal,
     });
   }
+
+  reassessRisk(payload: unknown, idempotencyKey: string, signal?: AbortSignal) {
+    return this.requestJson('/api/v1/risk/reassess', RiskAssessResponseSchema, {
+      method: 'POST',
+      body: payload,
+      idempotencyKey,
+      requiresAuth: true,
+      signal,
+    });
+  }
 }

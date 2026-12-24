@@ -5,7 +5,6 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, Header
-from pause_intelligence import SCHEMA_VERSION
 
 from app.auth import AuthenticatedUser, get_current_user
 from app.errors import PauseApiError
@@ -26,12 +25,6 @@ from app.schemas.guardian import (
     GuardianRelationshipSummary,
     GuardianResponseCreate,
 )
-from app.schemas.risk import (
-    RiskAssessRequest,
-    RiskAssessResponse,
-    RiskConfigResponse,
-    RiskReassessRequest,
-)
 
 router = APIRouter(prefix="/api/v1")
 
@@ -50,47 +43,6 @@ def _not_implemented(feature: str, task: str) -> None:
         status_code=501,
         code="NOT_IMPLEMENTED",
         message=f"{feature} is scheduled for {task} and is not active yet.",
-        retryable=False,
-    )
-
-
-@router.get("/risk/config", response_model=RiskConfigResponse, tags=["risk"])
-def get_risk_config() -> RiskConfigResponse:
-    return RiskConfigResponse(
-        schema_version=SCHEMA_VERSION,
-        policy_version=None,
-        config_checksum=None,
-        rules_ready=False,
-        model_ready=False,
-    )
-
-
-@router.post("/risk/assess", response_model=RiskAssessResponse, responses=_ERR, tags=["risk"])
-def assess_risk(
-    body: RiskAssessRequest,
-    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
-    user: AuthenticatedUser = Depends(get_current_user),
-) -> RiskAssessResponse:
-    _ = (body, idempotency_key, user)
-    raise PauseApiError(
-        status_code=503,
-        code="ENGINE_NOT_READY",
-        message="Risk engine is not yet integrated (Tasks 05–06 pending). Use labelled offline fallback.",
-        retryable=False,
-    )
-
-
-@router.post("/risk/reassess", response_model=RiskAssessResponse, responses=_ERR, tags=["risk"])
-def reassess_risk(
-    body: RiskReassessRequest,
-    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
-    user: AuthenticatedUser = Depends(get_current_user),
-) -> RiskAssessResponse:
-    _ = (body, idempotency_key, user)
-    raise PauseApiError(
-        status_code=503,
-        code="ENGINE_NOT_READY",
-        message="Risk reassessment is not yet integrated (Tasks 05–06 pending).",
         retryable=False,
     )
 

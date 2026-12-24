@@ -1,0 +1,74 @@
+{
+  "policy_version": "1.0.0",
+  "schema_version": "1.0",
+  "status": "FROZEN_SYNTHETIC_V1",
+  "note": "Frozen v1 policy selected on validation.csv ONLY (highest masked hybrid F1=0.7192 at ml=0.55/rules=0.30/anomaly=0.15, binary_eval_cutoff=45; keeps SRS medium_min=35 ask-purpose and high_min=70 cooling-off). Shared by Python (packages/intelligence) and TypeScript offline rules. Scores are risk indicators (0-100), NOT calibrated real-world fraud probabilities.",
+  "weights": {
+    "ml": 0.55,
+    "rules": 0.30,
+    "anomaly": 0.15
+  },
+  "thresholds": {
+    "medium_min": 35,
+    "high_min": 70,
+    "binary_eval_cutoff": 45
+  },
+  "intervention": {
+    "assessment_ttl_seconds": 120,
+    "cooling_off_seconds": 300,
+    "guardian_wait_seconds": 300
+  },
+  "coverage": {
+    "optional_signals": [
+      "amount_to_baseline_ratio",
+      "is_new_receiver",
+      "active_call",
+      "call_duration_seconds",
+      "recent_remote_app_install",
+      "recent_remote_app_usage",
+      "communication_app_switch_count",
+      "unusual_session_time",
+      "receiver_id_pasted"
+    ],
+    "full_min_ratio": 0.85,
+    "partial_min_ratio": 0.45,
+    "low_requires_min_coverage": "PARTIAL"
+  },
+  "rules": {
+    "active_call_points": 20,
+    "new_receiver_points": 14,
+    "ratio_medium_threshold": 3.0,
+    "ratio_medium_points": 14,
+    "ratio_high_threshold": 6.0,
+    "ratio_high_points": 22,
+    "recent_remote_usage_points": 26,
+    "recent_remote_install_points": 14,
+    "high_comm_switch_threshold": 3,
+    "high_comm_switch_points": 14,
+    "pasted_vpa_points": 8,
+    "unusual_time_points": 10,
+    "high_velocity_threshold": 3,
+    "high_velocity_points": 10,
+    "prior_dismissals_points": 10,
+    "advance_fee_purposes": [
+      "prize_refund",
+      "job_fee",
+      "loan_fee",
+      "official_fee"
+    ],
+    "advance_fee_purpose_points": 42,
+    "investment_purpose_points": 14,
+    "shared_link_points": 10,
+    "combo_live_coaching_floor": 75,
+    "combo_remote_call_floor": 72,
+    "combo_advance_fee_new_floor": 70
+  },
+  "anomaly": {
+    "baseline_ratio_cap": 12.0,
+    "ratio_weight": 0.70,
+    "velocity_cap": 6.0,
+    "velocity_weight": 0.15,
+    "switches_cap": 6.0,
+    "switches_weight": 0.15
+  }
+}

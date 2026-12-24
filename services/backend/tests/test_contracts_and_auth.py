@@ -209,7 +209,7 @@ def test_risk_schema_rejects_contradictions_and_forbidden_extras() -> None:
 
 
 def test_health_and_readiness_honest_no_model() -> None:
-    app = create_app(_make_settings())
+    app = create_app(_make_settings(), load_default_engine=False)
     client = TestClient(app)
 
     h = client.get("/health")
@@ -230,7 +230,7 @@ def test_health_and_readiness_honest_no_model() -> None:
 
 
 def test_jwt_validation_rejects_expired_wrong_iss_aud_sig_and_alg_none() -> None:
-    app = create_app(_make_settings())
+    app = create_app(_make_settings(), load_default_engine=False)
     client = TestClient(app)
     payload = _valid_risk_payload()
 
