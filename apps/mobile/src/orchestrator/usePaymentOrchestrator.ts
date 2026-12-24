@@ -49,7 +49,7 @@ function getRiskClient(): RiskAssessmentClient {
     const api = new PauseApiClient({
       baseUrl: DEFAULT_API_BASE,
       getAccessToken: () => getActiveAccessToken(),
-      timeoutMs: 3000,
+      timeoutMs: 10000,
     });
     sharedRiskClient = new RiskAssessmentClient(api, () => systemClock.nowUtcMs());
   }

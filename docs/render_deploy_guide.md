@@ -21,9 +21,11 @@ From your Supabase Project Dashboard (**Project Settings → API / Data API**):
 1. Copy **Project URL**: `https://<PROJECT_REF>.supabase.co`
 2. Copy **Publishable / anon public key** (for `apps/mobile/.env` ONLY).
 3. Copy **service_role secret key** (for Render server env vars ONLY if using server-side DB/admin tasks; optional for stateless ML demo).
-4. Enable Email/OTP or Phone Auth in **Authentication → Providers** so you can sign in on the Android device to receive a real JWT Bearer token for `/api/v1/risk/assess`, `/guardians`, and `/safety`.
+4. Enable **Email** provider in **Authentication → Sign In / Providers** so users can register with Email + Password (`Create account`) inside PAUSE and receive a real JWT Bearer token for `/api/v1/risk/assess`, `/guardians`, and `/safety`.
+   - For immediate hackathon demo sign-up without SMTP email confirmation delays, turn **OFF** *Confirm email* under **Authentication → Sign In / Providers → Email**.
+   - Under **Project Settings → JWT Keys**, ensure an **ECC (P-256 / `ES256`)** or RSA asymmetric signing key is active so `https://<PROJECT_REF>.supabase.co/auth/v1/.well-known/jwks.json` publishes public keys (`APP_ENV=production` rejects legacy HS256-only tokens per PAUSE security rules).
 
-*(Optional SQL schema sync)*: To apply PAUSE's Postgres + RLS migration (`0001_initial_schema_rls.py`) to Supabase Postgres, set `DATABASE_URL` in Render (or run `alembic -c services/backend/alembic.ini upgrade head` once from your laptop against the Supabase session pooler URI). Note that the FastAPI runtime currently initializes `InMemoryRiskStateStore` and `GuardianDomainStore` per container lifecycle; container restarts reset volatile in-memory state.
+*(Database & Profile Sync)*: Run `alembic -c services/backend/alembic.ini upgrade head` once against your Supabase Postgres URI (`DATABASE_URL`) and set `DATABASE_URL` in Render env vars. Migration `0002_auth_profile_sync_trigger` installs an automatic `auth.users -> public.profiles` trigger + backfill, and PAUSE also calls `POST /api/v1/profile/sync` on sign-in and records anonymized risk summaries to `public.assessments` whenever `DATABASE_URL` is configured on Render.
 
 ---
 

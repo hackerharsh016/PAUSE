@@ -57,6 +57,7 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Ask when used',
       desc: 'QR scanning only — never accessed in the background.',
       status: permissions.camera,
+      actionLabel: 'Info',
       onEnable: () => setNotice('Camera permission is requested only when you open Scan & Pay.'),
     },
     {
@@ -66,7 +67,22 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Optional',
       desc: 'Risk warnings & advisory guardian replies when Guardian Network is enabled.',
       status: permissions.notifications,
-      onEnable: () => setNotice('Enable notifications when you set up a trusted guardian contact.'),
+      actionLabel: permissions.notifications === 'granted' ? 'Granted' : 'Allow',
+      onEnable: async () => {
+        try {
+          const Notifications = await import('expo-notifications');
+          const res = await Notifications.requestPermissionsAsync();
+          const ok = res.granted || res.status === 'granted';
+          setPermission('notifications', ok ? 'granted' : 'denied');
+          setNotice(
+            ok
+              ? 'Notifications enabled for Guardian alerts.'
+              : 'Notifications declined — you can still inspect alerts in-app.',
+          );
+        } catch {
+          setNotice('Notification permission request unavailable in this runtime.');
+        }
+      },
     },
     {
       key: 'phoneState' as const,
@@ -75,6 +91,7 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Optional · Android',
       desc: 'Active-call proxy only. Never reads call audio or numbers.',
       status: permissions.phoneState,
+      actionLabel: permissions.phoneState === 'granted' ? 'Granted' : 'Allow',
       onEnable: async () => {
         if (Platform.OS !== 'android') {
           await refreshNativePermissions();
@@ -99,12 +116,13 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Optional · Settings',
       desc: 'Bounded remote-tool & switch counts (no raw app timeline).',
       status: permissions.usageAccess,
+      actionLabel: permissions.usageAccess === 'granted' ? 'Granted' : 'Open',
       onEnable: async () => {
         const opened = await getDeviceIntelligence().openUsageAccessSettings();
         setNotice(
           opened
-            ? 'Opened Android Usage Access settings. Return here to refresh status.'
-            : 'Usage Access settings unavailable in this runtime (Expo dev build required on Android).',
+            ? 'Enable Usage access for PAUSE Safe Pay, then return here to refresh.'
+            : 'Usage Access settings unavailable in this runtime (Android build required).',
         );
       },
     },
@@ -115,6 +133,7 @@ export default function PermissionsOnboardingScreen() {
       tag: 'Ask when selected',
       desc: 'Local contact picker only — never bulk-uploaded.',
       status: permissions.contacts,
+      actionLabel: 'Info',
       onEnable: () => setNotice('Contacts are requested only when you tap Contacts to pay.'),
     },
   ];
@@ -130,7 +149,7 @@ export default function PermissionsOnboardingScreen() {
           </Text>
 
           <GlassSurface padded={false}>
-            {items.map(({ key, Icon, title, tag, desc, status, onEnable }, idx) => (
+            {items.map(({ key, Icon, title, tag, desc, status, actionLabel, onEnable }, idx) => (
               <View key={key} style={[styles.row, idx > 0 && styles.divider]}>
                 <Icon size={20} color={Colors.textSecondary} />
                 <View style={styles.info}>
@@ -141,8 +160,8 @@ export default function PermissionsOnboardingScreen() {
                   <Text style={styles.status}>Status: {status.replace('_', ' ')}</Text>
                 </View>
                 <GlassButton
-                  label="Info"
-                  variant="secondary"
+                  label={actionLabel}
+                  variant={status === 'granted' ? 'primary' : 'secondary'}
                   onPress={onEnable}
                   style={styles.smallBtn}
                 />

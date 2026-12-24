@@ -8,8 +8,15 @@ import type {
   RiskAssessResponse,
   RiskReassessRequest,
 } from '../../../../packages/contracts/src/api';
-import type { PauseApiClient } from './apiClient';
+import { ApiClientError, type PauseApiClient } from './apiClient';
 import { buildOfflineAssessmentResponse } from './offlineRules';
+
+function describeAssessFailure(err: unknown): string {
+  if (err instanceof ApiClientError) {
+    return `[HTTP ${err.statusCode} ${err.code}] ${err.message}`;
+  }
+  return err instanceof Error ? err.message : 'online_assessment_unavailable';
+}
 
 export interface AssessOutcome {
   response: RiskAssessResponse;
@@ -68,8 +75,7 @@ export class RiskAssessmentClient {
       this._validateBinding(request, serverRes);
       return { response: serverRes, isOfflineFallback: false, fallbackReason: null };
     } catch (err) {
-      const reason = err instanceof Error ? err.message : 'online_assessment_unavailable';
-      return this._fallback(request, reason);
+      return this._fallback(request, describeAssessFailure(err));
     }
   }
 
@@ -86,8 +92,7 @@ export class RiskAssessmentClient {
       this._validateBinding(request, serverRes);
       return { response: serverRes, isOfflineFallback: false, fallbackReason: null };
     } catch (err) {
-      const reason = err instanceof Error ? err.message : 'online_assessment_unavailable';
-      return this._fallback(request, reason, request.purpose_answer);
+      return this._fallback(request, describeAssessFailure(err), request.purpose_answer);
     }
   }
 }

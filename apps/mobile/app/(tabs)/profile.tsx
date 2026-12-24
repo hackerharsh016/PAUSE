@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Bell, ChevronRight, HelpCircle, Languages, Lock, Shield, User, Wallet } from 'lucide-react-native';
 import { AppBackground } from '../../src/components/AppBackground';
+import { GlassButton } from '../../src/components/GlassButton';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import { BOTTOM_TAB_RESERVED_PADDING, Colors, Spacing, Typography } from '../../src/theme/tokens';
@@ -13,6 +14,7 @@ export default function ProfileScreen() {
   const router = useRouter();
   const mode = useOnboardingStore((s) => s.mode);
   const language = useOnboardingStore((s) => s.language);
+  const signOutLocal = useOnboardingStore((s) => s.signOutLocal);
 
   return (
     <AppBackground>
@@ -20,21 +22,31 @@ export default function ProfileScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.title}>Profile</Text>
 
-          <GlassSurface style={styles.accountCard}>
-            <View style={styles.avatar}>
-              <User size={22} color={Colors.onSurface} />
-            </View>
-            <View style={styles.accCopy}>
-              <Text style={styles.accTitle}>
-                {mode === 'authenticated' ? 'PAUSE account' : 'Local-only mode'}
-              </Text>
-              <Text style={styles.accSub}>
-                {mode === 'authenticated'
-                  ? 'Signed in · Cloud features depend on config'
-                  : 'Payments & offline checks work on-device'}
-              </Text>
-            </View>
-          </GlassSurface>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              if (mode !== 'authenticated') router.push('/auth/sign-in');
+            }}
+          >
+            <GlassSurface style={styles.accountCard}>
+              <View style={styles.avatar}>
+                <User size={22} color={Colors.onSurface} />
+              </View>
+              <View style={styles.accCopy}>
+                <Text style={styles.accTitle}>
+                  {mode === 'authenticated' ? 'PAUSE account · Signed in' : 'Sign in or create account'}
+                </Text>
+                <Text style={styles.accSub}>
+                  {mode === 'authenticated'
+                    ? 'Authenticated for Online Hybrid ML & Guardian alerts'
+                    : 'Tap to register or sign in for Cloud Hybrid ML'}
+                </Text>
+              </View>
+              {mode !== 'authenticated' ? (
+                <ChevronRight size={16} color={Colors.primary} />
+              ) : null}
+            </GlassSurface>
+          </Pressable>
 
           <GlassSurface style={styles.menu}>
             <Row icon={<Wallet size={18} color={Colors.primary} />} title="Preferred payment app" sub="Default provider preference" onPress={() => router.push('/settings/payment')} />
@@ -48,6 +60,19 @@ export default function ProfileScreen() {
           <GlassSurface style={styles.menu}>
             <Row icon={<Shield size={18} color={Colors.medium} />} title="Trusted contacts" sub="Manage opt-in advisory guardians" onPress={() => router.push('/guardians')} last />
           </GlassSurface>
+
+          {mode === 'authenticated' ? (
+            <GlassButton
+              label="Sign out of PAUSE"
+              variant="secondary"
+              onPress={() => void signOutLocal()}
+            />
+          ) : (
+            <GlassButton
+              label="Sign in / Create PAUSE account"
+              onPress={() => router.push('/auth/sign-in')}
+            />
+          )}
         </ScrollView>
       </SafeAreaView>
     </AppBackground>

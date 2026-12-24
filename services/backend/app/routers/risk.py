@@ -19,6 +19,8 @@ from pause_intelligence import SCHEMA_VERSION, HybridRiskEngine
 
 from app.auth import AuthenticatedUser, get_current_user
 from app.canonical import idempotency_body_fingerprint
+from app.config import Settings, get_settings
+from app.db.profile_sync import record_postgres_assessment
 from app.errors import PauseApiError
 from app.schemas.common import ErrorEnvelope
 from app.schemas.risk import (
@@ -198,6 +200,7 @@ def _run_assessment(
     *,
     engine: HybridRiskEngine,
     store: InMemoryRiskStateStore,
+    settings: Settings,
     user: AuthenticatedUser,
     body: RiskAssessRequest,
     operation: str,
@@ -294,6 +297,24 @@ def _run_assessment(
         reason_codes=[ev.code for ev in evidence_items if ev.type.value != "UNAVAILABLE"],
         expires_at=result.expires_at,
     )
+    record_postgres_assessment(
+        settings,
+        assessment_id=assessment_id,
+        owner_id=user.user_id,
+        request_id=body.draft_id,
+        revision=body.revision,
+        draft_hash=body.draft_hash,
+        amount_paise=body.amount_paise,
+        schema_version=SCHEMA_VERSION,
+        model_version=result.model_version,
+        policy_version=result.policy_version,
+        mode=result.mode.value,
+        risk_score=result.risk_score,
+        risk_level=result.risk_level.value,
+        coverage=result.coverage.value,
+        reason_codes=[ev.code for ev in evidence_items if ev.type.value != "UNAVAILABLE"],
+        expires_at=result.expires_at,
+    )
     if idem_key is not None:
         store.store_idempotency(
             actor_id=actor_str,
@@ -330,6 +351,7 @@ def assess_risk(
     return _run_assessment(
         engine=_get_engine(request),
         store=_get_state_store(request),
+        settings=getattr(request.app.state, "settings", None) or get_settings(),
         user=user,
         body=body,
         operation="risk_assess",
@@ -353,6 +375,7 @@ def reassess_risk(
     return _run_assessment(
         engine=_get_engine(request),
         store=store,
+        settings=getattr(request.app.state, "settings", None) or get_settings(),
         user=user,
         body=body,
         operation="risk_reassess",

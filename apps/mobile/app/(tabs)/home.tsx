@@ -1,5 +1,5 @@
-import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -15,10 +15,12 @@ import {
   Shield,
   Users,
 } from 'lucide-react-native';
+import { getDeviceIntelligence } from '../../modules/pause-device-intelligence/src';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassSurface } from '../../src/components/GlassSurface';
 import { formatPaiseInrDisplay } from '../../src/lib/formatInr';
 import { useRequestHistoryStore } from '../../src/orchestrator/historyStore';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useGuardianStore } from '../../src/services/guardianService';
 import { useOnboardingStore } from '../../src/stores/onboardingStore';
 import {
@@ -30,23 +32,110 @@ import {
   Typography,
 } from '../../src/theme/tokens';
 
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
+
 /**
  * Screen 09 — Home payment dashboard anchor (/home).
- * Dynamic honest protection status, real recent PAUSE request history, and notifications routing.
+ * Dynamic honest protection status, live backend /ready probe, recent PAUSE history, and notifications.
  */
 export default function HomeScreen() {
   const router = useRouter();
   const mode = useOnboardingStore((s) => s.mode);
   const perms = useOnboardingStore((s) => s.permissions);
+  const setPermission = useOnboardingStore((s) => s.setPermission);
   const records = useRequestHistoryStore((s) => s.records);
   const relationships = useGuardianStore((s) => s.relationships);
+  const [backendStatus, setBackendStatus] = useState<'checking' | 'ONLINE_HYBRID' | 'RULES_ONLY' | 'OFFLINE'>('checking');
+  const [modelVersion, setModelVersion] = useState<string | null>(null);
+
+  const syncPermissionsAndBackend = useCallback(async () => {
+    const syncNative = async () => {
+      try {
+        const res = await getDeviceIntelligence().getPermissionStates();
+        setPermission(
+          'phoneState',
+          res.phoneState === 'granted' ? 'granted' : res.phoneState === 'unsupported' ? 'unavailable' : 'denied',
+        );
+        setPermission(
+          'usageAccess',
+          res.usageAccess === 'granted' ? 'granted' : res.usageAccess === 'unsupported' ? 'unavailable' : 'denied',
+        );
+      } catch {
+        // Ignore native probe failure
+      }
+    };
+    const syncBackend = async (): Promise<{
+      status: 'ONLINE_HYBRID' | 'RULES_ONLY' | 'OFFLINE';
+      version: string | null;
+    }> => {
+      try {
+        const client = new PauseApiClient({ baseUrl: DEFAULT_API_BASE, timeoutMs: 8000 });
+        const ready = await client.getReadiness();
+        return {
+          status: ready.mode === 'ONLINE_HYBRID' && ready.model_loaded ? 'ONLINE_HYBRID' : 'RULES_ONLY',
+          version: ready.model_version,
+        };
+      } catch {
+        return { status: 'OFFLINE', version: null };
+      }
+    };
+    const [, next] = await Promise.all([syncNative(), syncBackend()]);
+    return next;
+  }, [setPermission]);
+
+  useEffect(() => {
+    let active = true;
+    void syncPermissionsAndBackend().then((next) => {
+      if (!active) return;
+      setBackendStatus(next.status);
+      setModelVersion(next.version);
+    });
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        void syncPermissionsAndBackend().then((next) => {
+          if (!active) return;
+          setBackendStatus(next.status);
+          setModelVersion(next.version);
+        });
+      }
+    });
+    return () => {
+      active = false;
+      sub.remove();
+    };
+  }, [syncPermissionsAndBackend]);
 
   const acceptedGuardians = relationships.filter((r) => r.status === 'accepted').length;
   const anyOptionalSignalGranted =
     perms.phoneState === 'granted' || perms.usageAccess === 'granted';
-  const protectionLabel = anyOptionalSignalGranted
-    ? 'Limited local checks active'
-    : 'Limited mode · Optional signals off';
+
+  let protectionLabel = 'Checking PAUSE protection...';
+  let statusColor: string = Colors.medium;
+  let statusPressRoute: '/auth/sign-in' | '/settings/permissions' | null = null;
+
+  if (mode === 'authenticated' && backendStatus === 'ONLINE_HYBRID') {
+    protectionLabel = anyOptionalSignalGranted
+      ? `Online Hybrid ML active · ${modelVersion ?? 'v1'}`
+      : 'Online Hybrid ML active · Device signals off';
+    statusColor = Colors.low;
+    if (!anyOptionalSignalGranted) statusPressRoute = '/settings/permissions';
+  } else if (mode === 'authenticated' && backendStatus === 'RULES_ONLY') {
+    protectionLabel = 'Cloud rules active · ML model unavailable';
+    statusColor = Colors.medium;
+  } else if (mode === 'authenticated' && backendStatus === 'OFFLINE') {
+    protectionLabel = 'Offline rules mode · Backend unreachable';
+    statusColor = Colors.medium;
+  } else if (mode === 'signed_out_local' && (backendStatus === 'ONLINE_HYBRID' || backendStatus === 'RULES_ONLY')) {
+    protectionLabel = 'Cloud ML ready · Tap to sign in';
+    statusColor = Colors.primary;
+    statusPressRoute = '/auth/sign-in';
+  } else if (backendStatus === 'OFFLINE') {
+    protectionLabel = anyOptionalSignalGranted
+      ? 'Offline rules mode · Device checks active'
+      : 'Offline rules mode · Optional signals off';
+    statusColor = Colors.medium;
+    statusPressRoute = '/settings/permissions';
+  }
 
   const recentNonDemo = records.slice(0, 3);
 
@@ -81,10 +170,16 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <View style={styles.statusPill}>
-            <Shield size={14} color={anyOptionalSignalGranted ? Colors.primary : Colors.medium} />
+          <Pressable
+            disabled={!statusPressRoute}
+            onPress={() => {
+              if (statusPressRoute) router.push(statusPressRoute);
+            }}
+            style={styles.statusPill}
+          >
+            <Shield size={14} color={statusColor} />
             <Text style={styles.statusText}>{protectionLabel}</Text>
-          </View>
+          </Pressable>
 
           <Pressable
             accessibilityRole="button"
@@ -159,7 +254,13 @@ export default function HomeScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={() =>
-              router.push(mode === 'authenticated' || acceptedGuardians > 0 ? '/guardians' : '/onboarding/guardian')
+              router.push(
+                mode === 'authenticated'
+                  ? acceptedGuardians > 0
+                    ? '/guardians'
+                    : '/onboarding/guardian'
+                  : '/auth/sign-in',
+              )
             }
             style={({ pressed }) => [pressed && styles.pressed]}
           >
@@ -173,12 +274,14 @@ export default function HomeScreen() {
                     ? `Guardian network · ${acceptedGuardians} active`
                     : mode === 'authenticated'
                       ? 'Guardian network · Set up contact'
-                      : 'Guardian: Local-only mode'}
+                      : 'Sign in for Cloud ML & Guardians'}
                 </Text>
                 <Text style={styles.guardianSub}>
                   {acceptedGuardians > 0
                     ? 'Advisory alerts configured for high-risk requests.'
-                    : 'Sign in & invite a trusted contact for optional high-risk alerts.'}
+                    : mode === 'authenticated'
+                      ? 'Invite a trusted contact for optional high-risk alerts.'
+                      : 'Create or sign into a PAUSE account to use live ML & Guardian alerts.'}
                 </Text>
               </View>
               <ChevronRight size={20} color={Colors.textMuted} />

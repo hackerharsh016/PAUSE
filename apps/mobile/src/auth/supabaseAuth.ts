@@ -48,9 +48,12 @@ export class SessionStore {
         await this.clearSession();
         return null;
       }
+      const rawExpired = await this.store.getItemAsync(SESSION_KEY);
+      // Do not clear if a refreshToken exists; caller may refresh via refreshSupabaseSession
       const expMs = Date.parse(parsed.expiresAtIso);
       if (Number.isNaN(expMs) || expMs <= this.nowMs()) {
         // Expired session must not be reused as authenticated
+        void rawExpired;
         return null;
       }
       return {
@@ -111,7 +114,29 @@ export function getSharedSessionStore(): Promise<SessionStore> {
 
 export async function getActiveAccessToken(): Promise<string | null> {
   const store = await getSharedSessionStore();
-  return store.getAccessToken();
+  const active = await store.getAccessToken();
+  if (active) return active;
+
+  // Attempt transparent refresh if SecureStore still holds a refresh token
+  try {
+    const SecureStore = await import('expo-secure-store');
+    if (typeof SecureStore.getItemAsync === 'function') {
+      const raw = await SecureStore.getItemAsync(SESSION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<AuthSession>;
+        if (parsed.refreshToken) {
+          const refreshed = await refreshSupabaseSession(parsed.refreshToken);
+          if (refreshed.ok) {
+            await store.saveSession(refreshed.session);
+            return refreshed.session.accessToken;
+          }
+        }
+      }
+    }
+  } catch {
+    // Ignore refresh errors and treat as unauthenticated
+  }
+  return null;
 }
 
 export function getSupabaseConfig(): { url: string; key: string } | null {
@@ -126,6 +151,203 @@ export function getSupabaseConfig(): { url: string; key: string } | null {
 
 export function isSupabaseConfigured(): boolean {
   return getSupabaseConfig() !== null;
+}
+
+async function readAuthErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = (await res.json()) as {
+      error_description?: string;
+      msg?: string;
+      message?: string;
+    };
+    const msg = body.error_description || body.msg || body.message;
+    if (typeof msg === 'string' && msg.trim().length > 0) {
+      return `${msg.trim()} (HTTP ${res.status})`;
+    }
+  } catch {
+    // Fallback to HTTP status
+  }
+  return `${fallback} (HTTP ${res.status}).`;
+}
+
+function buildAuthSession(json: {
+  access_token?: string;
+  refresh_token?: string;
+  expires_in?: number;
+  user?: { id?: string };
+}): AuthSession | null {
+  if (!json.access_token || !json.user?.id) return null;
+  const expiresInSec =
+    typeof json.expires_in === 'number' && json.expires_in > 0 ? json.expires_in : 3600;
+  return {
+    accessToken: json.access_token,
+    refreshToken: json.refresh_token ?? null,
+    userId: json.user.id,
+    expiresAtIso: new Date(Date.now() + expiresInSec * 1000).toISOString(),
+  };
+}
+
+export async function signUpSupabaseEmail(
+  email: string,
+  password: string,
+  fullName?: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<
+  | { ok: true; status: 'authenticated'; session: AuthSession }
+  | { ok: true; status: 'confirmation_required'; email: string }
+  | { ok: false; code: 'NOT_CONFIGURED' | 'AUTH_ERROR'; message: string }
+> {
+  const cfg = getSupabaseConfig();
+  if (!cfg) {
+    return {
+      ok: false,
+      code: 'NOT_CONFIGURED',
+      message: 'Supabase Auth credentials are not configured in this build.',
+    };
+  }
+  try {
+    const cleanEmail = email.trim();
+    const res = await fetchImpl(`${cfg.url}/auth/v1/signup`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: cfg.key,
+      },
+      body: JSON.stringify({
+        email: cleanEmail,
+        password,
+        ...(fullName?.trim() ? { data: { full_name: fullName.trim() } } : {}),
+      }),
+    });
+    if (!res.ok) {
+      return {
+        ok: false,
+        code: 'AUTH_ERROR',
+        message: await readAuthErrorMessage(res, 'Could not create PAUSE account'),
+      };
+    }
+    const json = (await res.json()) as {
+      access_token?: string;
+      refresh_token?: string;
+      expires_in?: number;
+      user?: { id?: string };
+      id?: string;
+    };
+    const session = buildAuthSession(json);
+    if (session) {
+      return { ok: true, status: 'authenticated', session };
+    }
+    return { ok: true, status: 'confirmation_required', email: cleanEmail };
+  } catch {
+    return {
+      ok: false,
+      code: 'AUTH_ERROR',
+      message: 'Network error while creating PAUSE account.',
+    };
+  }
+}
+
+export async function signInSupabasePassword(
+  email: string,
+  password: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<
+  | { ok: true; session: AuthSession }
+  | { ok: false; code: 'NOT_CONFIGURED' | 'AUTH_ERROR'; message: string }
+> {
+  const cfg = getSupabaseConfig();
+  if (!cfg) {
+    return {
+      ok: false,
+      code: 'NOT_CONFIGURED',
+      message: 'Supabase Auth credentials are not configured in this build.',
+    };
+  }
+  try {
+    const res = await fetchImpl(`${cfg.url}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: cfg.key,
+      },
+      body: JSON.stringify({ email: email.trim(), password }),
+    });
+    if (!res.ok) {
+      return {
+        ok: false,
+        code: 'AUTH_ERROR',
+        message: await readAuthErrorMessage(res, 'Invalid email or password'),
+      };
+    }
+    const json = (await res.json()) as {
+      access_token?: string;
+      refresh_token?: string;
+      expires_in?: number;
+      user?: { id?: string };
+    };
+    const session = buildAuthSession(json);
+    if (!session) {
+      return {
+        ok: false,
+        code: 'AUTH_ERROR',
+        message: 'Auth server returned an incomplete session.',
+      };
+    }
+    return { ok: true, session };
+  } catch {
+    return {
+      ok: false,
+      code: 'AUTH_ERROR',
+      message: 'Network error while signing in to PAUSE.',
+    };
+  }
+}
+
+export async function refreshSupabaseSession(
+  refreshToken: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<
+  | { ok: true; session: AuthSession }
+  | { ok: false; code: 'NOT_CONFIGURED' | 'AUTH_ERROR'; message: string }
+> {
+  const cfg = getSupabaseConfig();
+  if (!cfg || !refreshToken) {
+    return {
+      ok: false,
+      code: 'NOT_CONFIGURED',
+      message: 'Refresh session unavailable.',
+    };
+  }
+  try {
+    const res = await fetchImpl(`${cfg.url}/auth/v1/token?grant_type=refresh_token`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: cfg.key,
+      },
+      body: JSON.stringify({ refresh_token: refreshToken }),
+    });
+    if (!res.ok) {
+      return {
+        ok: false,
+        code: 'AUTH_ERROR',
+        message: await readAuthErrorMessage(res, 'Session refresh failed'),
+      };
+    }
+    const json = (await res.json()) as {
+      access_token?: string;
+      refresh_token?: string;
+      expires_in?: number;
+      user?: { id?: string };
+    };
+    const session = buildAuthSession(json);
+    if (!session) {
+      return { ok: false, code: 'AUTH_ERROR', message: 'Incomplete refresh response.' };
+    }
+    return { ok: true, session };
+  } catch {
+    return { ok: false, code: 'AUTH_ERROR', message: 'Network error refreshing session.' };
+  }
 }
 
 export async function requestSupabaseOtp(
@@ -156,7 +378,7 @@ export async function requestSupabaseOtp(
       return {
         ok: false,
         code: 'AUTH_ERROR',
-        message: `Could not send PAUSE verification code (HTTP ${res.status}).`,
+        message: await readAuthErrorMessage(res, 'Could not send PAUSE verification code'),
       };
     }
     return { ok: true, channel: isEmail ? 'email' : 'phone' };
@@ -173,6 +395,7 @@ export async function verifySupabaseOtp(
   contact: string,
   token: string,
   fetchImpl: typeof fetch = fetch,
+  otpType?: 'email' | 'sms' | 'signup',
 ): Promise<
   | { ok: true; session: AuthSession }
   | { ok: false; code: 'NOT_CONFIGURED' | 'AUTH_ERROR'; message: string }
@@ -187,9 +410,10 @@ export async function verifySupabaseOtp(
   }
   const trimmed = contact.trim();
   const isEmail = trimmed.includes('@');
+  const resolvedType = otpType ?? (isEmail ? 'email' : 'sms');
   const body = isEmail
-    ? { email: trimmed, token: token.trim(), type: 'email' }
-    : { phone: trimmed, token: token.trim(), type: 'sms' };
+    ? { email: trimmed, token: token.trim(), type: resolvedType }
+    : { phone: trimmed, token: token.trim(), type: resolvedType === 'signup' ? 'sms' : resolvedType };
   try {
     const res = await fetchImpl(`${cfg.url}/auth/v1/verify`, {
       method: 'POST',
@@ -203,7 +427,7 @@ export async function verifySupabaseOtp(
       return {
         ok: false,
         code: 'AUTH_ERROR',
-        message: `Invalid or expired PAUSE verification code (HTTP ${res.status}).`,
+        message: await readAuthErrorMessage(res, 'Invalid or expired PAUSE verification code'),
       };
     }
     const json = (await res.json()) as {
@@ -212,20 +436,14 @@ export async function verifySupabaseOtp(
       expires_in?: number;
       user?: { id?: string };
     };
-    if (!json.access_token || !json.user?.id) {
+    const session = buildAuthSession(json);
+    if (!session) {
       return {
         ok: false,
         code: 'AUTH_ERROR',
         message: 'Auth server returned an incomplete session.',
       };
     }
-    const expiresInSec = typeof json.expires_in === 'number' && json.expires_in > 0 ? json.expires_in : 3600;
-    const session: AuthSession = {
-      accessToken: json.access_token,
-      refreshToken: json.refresh_token ?? null,
-      userId: json.user.id,
-      expiresAtIso: new Date(Date.now() + expiresInSec * 1000).toISOString(),
-    };
     return { ok: true, session };
   } catch {
     return {

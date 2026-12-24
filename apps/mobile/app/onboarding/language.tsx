@@ -3,11 +3,15 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CheckCircle2, Circle } from 'lucide-react-native';
+import { getActiveAccessToken } from '../../src/auth/supabaseAuth';
 import { AppBackground } from '../../src/components/AppBackground';
 import { GlassButton } from '../../src/components/GlassButton';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { PauseApiClient } from '../../src/services/apiClient';
 import { useOnboardingStore, type AppLanguage } from '../../src/stores/onboardingStore';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
+
+const DEFAULT_API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:8000';
 
 const LANGS: { code: AppLanguage; name: string; native: string }[] = [
   { code: 'en', name: 'English (India)', native: 'English' },
@@ -22,7 +26,21 @@ const LANGS: { code: AppLanguage; name: string; native: string }[] = [
 export default function LanguageScreen() {
   const router = useRouter();
   const language = useOnboardingStore((s) => s.language);
+  const mode = useOnboardingStore((s) => s.mode);
   const setLanguage = useOnboardingStore((s) => s.setLanguage);
+
+  const handleContinue = () => {
+    if (mode === 'authenticated') {
+      void new PauseApiClient({
+        baseUrl: DEFAULT_API_BASE,
+        getAccessToken: () => getActiveAccessToken(),
+        timeoutMs: 10000,
+      })
+        .syncProfile(language)
+        .catch(() => {});
+    }
+    router.push('/onboarding/permissions');
+  };
 
   return (
     <AppBackground>
@@ -62,12 +80,7 @@ export default function LanguageScreen() {
           <View style={styles.footer}>
             <GlassButton
               label="Continue"
-              onPress={() => router.push('/onboarding/permissions')}
-            />
-            <GlassButton
-              label="Sign in for guardian alerts"
-              variant="secondary"
-              onPress={() => router.push('/auth/sign-in')}
+              onPress={handleContinue}
             />
           </View>
         </View>
