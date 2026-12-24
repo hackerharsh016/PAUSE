@@ -17,7 +17,7 @@ def get_session_factory() -> sessionmaker[Session]:
     global _engine, _SessionLocal
     if _SessionLocal is None:
         settings = get_settings()
-        _engine = create_engine(settings.database_url, pool_pre_ping=True)
+        _engine = create_engine(settings.sqlalchemy_database_url, pool_pre_ping=True)
         _SessionLocal = sessionmaker(bind=_engine, autoflush=False, autocommit=False)
     return _SessionLocal
 

@@ -34,6 +34,8 @@ class GuardianInviteResponse(BaseModel):
     relationship_id: uuid.UUID
     status: RelationshipStatus
     expires_at: datetime
+    # Returned ONCE at creation for explicit user-initiated native share. Never persisted raw or logged.
+    invitation_token_once: str | None = None
 
 
 class GuardianAcceptRequest(BaseModel):
@@ -93,3 +95,23 @@ class GuardianResponseCreate(BaseModel):
 
     advice: GuardianAdvice
     note: str | None = Field(default=None, max_length=200)
+
+
+class GuardianPolicyResponse(GuardianPolicyUpdate):
+    model_config = ConfigDict(extra="forbid")
+
+    version: int = Field(ge=1)
+    updated_at: datetime
+
+
+class NotificationInboxItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    notification_id: uuid.UUID
+    category: Literal["guardian", "safety"]
+    title: str
+    subtitle: str
+    alert_id: uuid.UUID | None = None
+    expired: bool = False
+    read: bool = False
+    created_at: datetime

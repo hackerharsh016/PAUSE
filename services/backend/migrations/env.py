@@ -17,7 +17,12 @@ if config.config_file_name is not None:
 # Allow explicit DATABASE_URL override (never hardcode remote credentials)
 env_db_url = os.environ.get("DATABASE_URL")
 if env_db_url:
-    config.set_main_option("sqlalchemy.url", env_db_url)
+    if env_db_url.startswith("postgresql://"):
+        env_db_url = "postgresql+psycopg://" + env_db_url[len("postgresql://") :]
+    elif env_db_url.startswith("postgres://"):
+        env_db_url = "postgresql+psycopg://" + env_db_url[len("postgres://") :]
+    # Escape '%' for configparser interpolation safety
+    config.set_main_option("sqlalchemy.url", env_db_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 

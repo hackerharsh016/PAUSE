@@ -57,6 +57,14 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.cors_allowed_origins.split(",") if o.strip()]
 
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        if self.database_url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + self.database_url[len("postgresql://") :]
+        if self.database_url.startswith("postgres://"):
+            return "postgresql+psycopg://" + self.database_url[len("postgres://") :]
+        return self.database_url
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

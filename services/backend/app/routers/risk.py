@@ -104,12 +104,37 @@ class InMemoryRiskStateStore:
         draft_id: str,
         revision: int,
         draft_hash: str,
+        risk_level: str = "INCOMPLETE",
+        amount_paise: int = 0,
+        reason_codes: list[str] | None = None,
+        expires_at: datetime | None = None,
     ) -> None:
         with self._lock:
             self._assessments[assessment_id] = (actor_id, draft_id, revision, draft_hash)
             self._assessments.move_to_end(assessment_id)
+            if not hasattr(self, "_meta"):
+                self._meta: OrderedDict[str, dict[str, Any]] = OrderedDict()
+            self._meta[assessment_id] = {
+                "actor_id": actor_id,
+                "draft_id": draft_id,
+                "revision": revision,
+                "draft_hash": draft_hash,
+                "risk_level": risk_level,
+                "amount_paise": amount_paise,
+                "reason_codes": list(reason_codes or []),
+                "expires_at": expires_at or datetime.now(UTC),
+            }
+            self._meta.move_to_end(assessment_id)
             while len(self._assessments) > self._max_entries:
-                self._assessments.popitem(last=False)
+                old_id, _ = self._assessments.popitem(last=False)
+                self._meta.pop(old_id, None)
+
+    def get_assessment_meta(self, assessment_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            meta_map = getattr(self, "_meta", None)
+            if not meta_map:
+                return None
+            return meta_map.get(assessment_id)
 
     def check_prior_ownership(
         self,
@@ -264,6 +289,10 @@ def _run_assessment(
         draft_id=str(body.draft_id),
         revision=body.revision,
         draft_hash=body.draft_hash,
+        risk_level=result.risk_level.value,
+        amount_paise=body.amount_paise,
+        reason_codes=[ev.code for ev in evidence_items if ev.type.value != "UNAVAILABLE"],
+        expires_at=result.expires_at,
     )
     if idem_key is not None:
         store.store_idempotency(

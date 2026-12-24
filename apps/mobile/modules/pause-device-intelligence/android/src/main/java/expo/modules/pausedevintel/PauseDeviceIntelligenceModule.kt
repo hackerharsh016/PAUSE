@@ -350,8 +350,8 @@ class PauseDeviceIntelligenceModule : Module() {
 
       // 1. Call state + duration proxy
       val hasTel = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
-      val activeCallObs: Map<String, Any?>
-      val callDurObs: Map<String, Any?>
+      var activeCallObs: Map<String, Any?>
+      var callDurObs: Map<String, Any?>
       if (!hasTel) {
         activeCallObs = signalMap(null, "unsupported", "android_telephony", ts, "no_telephony_feature")
         callDurObs = signalMap(null, "unsupported", "android_telephony", ts, "no_telephony_feature")
@@ -405,8 +405,8 @@ class PauseDeviceIntelligenceModule : Module() {
       val installObs = signalMap(recentInstallFound, "observed", "android_package_manager", ts)
 
       // 3. UsageStatsManager bounded windows (30m remote tool use, 5m comm app switches)
-      val usageObs: Map<String, Any?>
-      val switchObs: Map<String, Any?>
+      var usageObs: Map<String, Any?>
+      var switchObs: Map<String, Any?>
       if (!hasUsageAccess(context)) {
         usageObs = signalMap(null, "permission_denied", "android_usage_stats", ts, "usage_access_not_granted")
         switchObs = signalMap(null, "permission_denied", "android_usage_stats", ts, "usage_access_not_granted")

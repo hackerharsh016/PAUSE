@@ -23,10 +23,10 @@ export default function ProfileTabPlaceholder() {
             icon={<User size={26} color={Colors.primary} />}
             title={mode === 'authenticated' ? 'PAUSE account signed in' : 'Local-only mode'}
             body={`Language: ${language.toUpperCase()}. Full payment preferences, permissions management, and privacy data centre activate in Task 09.`}
-            primaryLabel="Review language"
-            onPrimary={() => router.push('/onboarding/language')}
-            secondaryLabel="Review permissions"
-            onSecondary={() => router.push('/onboarding/permissions')}
+            primaryLabel="Trusted contacts"
+            onPrimary={() => router.push('/guardians')}
+            secondaryLabel="Notifications inbox"
+            onSecondary={() => router.push('/notifications')}
           />
         </View>
       </SafeAreaView>
