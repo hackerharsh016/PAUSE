@@ -14,7 +14,7 @@ from pause_intelligence import HybridRiskEngine, load_policy, load_trusted_model
 from app.config import Settings, get_settings
 from app.errors import RedactingLogFilter, register_error_handlers, request_id_ctx
 from app.guardian_store import GuardianDomainStore
-from app.routers import guardians, health, risk, stubs
+from app.routers import guardians, health, risk, safety
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_POLICY_PATH = REPO_ROOT / "packages" / "risk-config" / "risk_policy_v1.json"
@@ -112,7 +112,7 @@ def create_app(
     app.include_router(health.router)
     app.include_router(risk.router)
     app.include_router(guardians.router)
-    app.include_router(stubs.router)
+    app.include_router(safety.router)
     return app
 
 
