@@ -6,17 +6,20 @@ import android.net.Uri
 import android.os.Build
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Task 01 minimal UPI Intent Lab adapter.
+ * Task 07 hardened UPI Intent adapter.
  *
  * Security invariants:
  * - Dry-run by default. Never launches an external app unless dryRun=false AND ownerConfirmed=true.
+ * - Atomic compare-and-set (`launchInFlight`) prevents double-launch from rapid calls.
  * - Scoped to `upi://pay` ACTION_VIEW only; rejects arbitrary schemes/hosts/userinfo/fragments.
  * - Never logs raw VPA, payee name, note, or signature.
  * - Never fabricates merchant IDs, references, or signatures.
  */
 class PauseUpiAdapterModule : Module() {
+  private val launchInFlight = AtomicBoolean(false)
   private val knownProviders = mapOf(
     "com.google.android.apps.nbu.paisa.user" to "gpay",
     "com.phonepe.app" to "phonepe",
@@ -203,6 +206,14 @@ class PauseUpiAdapterModule : Module() {
         )
       }
 
+      if (!launchInFlight.compareAndSet(false, true)) {
+        return@AsyncFunction mapOf(
+          "status" to "GATE_BLOCKED",
+          "resolvedPackage" to null,
+          "redactedUri" to redacted,
+          "detail" to "A launch attempt is already in flight."
+        )
+      }
       return@AsyncFunction try {
         val intent = Intent(Intent.ACTION_VIEW, uri).apply {
           if (!packageName.isNullOrBlank()) {
@@ -223,6 +234,8 @@ class PauseUpiAdapterModule : Module() {
           "redactedUri" to redacted,
           "detail" to "Launch failed before handoff completion: ${e::class.java.simpleName}"
         )
+      } finally {
+        launchInFlight.set(false)
       }
     }
   }
