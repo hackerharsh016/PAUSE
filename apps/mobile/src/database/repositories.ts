@@ -141,6 +141,84 @@ export class LocalDatabaseRepositories {
     );
   }
 
+  async saveRequestHistory(entry: {
+    id: string;
+    requestId: string;
+    revision: number;
+    amountPaise: number;
+    outcome: string;
+    evidenceSnapshotJson: string;
+    providerResponseSummary: string | null;
+    isDemo: boolean;
+    excludeFromBaseline: boolean;
+    createdAt: string;
+  }): Promise<void> {
+    if (!Number.isSafeInteger(entry.amountPaise) || entry.amountPaise <= 0 || entry.amountPaise > MAX_AMOUNT_PAISE) {
+      throw new RangeError('amountPaise must be a positive safe integer within bounds');
+    }
+    await this.db.runAsync(
+      `INSERT OR IGNORE INTO request_history (
+        id, request_id, revision, amount_paise, outcome, verified_settlement_status,
+        evidence_snapshot_json, provider_response_summary, is_demo, exclude_from_baseline, created_at
+      ) VALUES (?, ?, ?, ?, ?, 'UNVERIFIED', ?, ?, ?, ?, ?)`,
+      [
+        entry.id,
+        entry.requestId,
+        entry.revision,
+        entry.amountPaise,
+        entry.outcome,
+        entry.evidenceSnapshotJson,
+        entry.providerResponseSummary,
+        entry.isDemo ? 1 : 0,
+        entry.excludeFromBaseline ? 1 : 0,
+        entry.createdAt,
+      ],
+    );
+  }
+
+  async listRequestHistory(limit = 100): Promise<
+    {
+      id: string;
+      requestId: string;
+      revision: number;
+      amountPaise: number;
+      outcome: string;
+      verifiedSettlementStatus: 'UNVERIFIED';
+      evidenceSnapshotJson: string;
+      providerResponseSummary: string | null;
+      isDemo: boolean;
+      excludeFromBaseline: boolean;
+      createdAt: string;
+    }[]
+  > {
+    const rows = await this.db.getAllAsync<{
+      id: string;
+      request_id: string;
+      revision: number;
+      amount_paise: number;
+      outcome: string;
+      verified_settlement_status: string;
+      evidence_snapshot_json: string;
+      provider_response_summary: string | null;
+      is_demo: number;
+      exclude_from_baseline: number;
+      created_at: string;
+    }>('SELECT * FROM request_history ORDER BY created_at DESC LIMIT ?', [Math.max(1, Math.min(500, limit))]);
+    return rows.map((r) => ({
+      id: r.id,
+      requestId: r.request_id,
+      revision: r.revision,
+      amountPaise: r.amount_paise,
+      outcome: r.outcome,
+      verifiedSettlementStatus: 'UNVERIFIED' as const,
+      evidenceSnapshotJson: r.evidence_snapshot_json,
+      providerResponseSummary: r.provider_response_summary,
+      isDemo: r.is_demo === 1,
+      excludeFromBaseline: r.exclude_from_baseline === 1,
+      createdAt: r.created_at,
+    }));
+  }
+
   async purgeSensitiveLocalData(): Promise<void> {
     await this.db.execAsync('BEGIN TRANSACTION;');
     try {

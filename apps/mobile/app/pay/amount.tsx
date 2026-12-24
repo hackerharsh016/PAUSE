@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,12 +12,12 @@ import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { StateView } from '../../src/components/StateView';
 import { formatAmountInputDisplay, formatPaiseInrDisplay } from '../../src/lib/formatInr';
 import { usePaymentDraftStore } from '../../src/stores/paymentDraftStore';
+import { usePaymentOrchestrator } from '../../src/orchestrator/usePaymentOrchestrator';
 import { Colors, Radii, Spacing, Typography } from '../../src/theme/tokens';
 
 /**
  * Screen 17 — Enter payment amount (/pay/amount).
- * Uses integer-paise keypad, single-flight draft freeze, and honest dev-stub notice
- * until Task 07 wires the live hybrid risk engine & external handoff.
+ * Uses integer-paise keypad, single-flight draft freeze, and live Task 07 orchestrator handoff.
  */
 export default function EnterAmountScreen() {
   const router = useRouter();
@@ -30,9 +30,7 @@ export default function EnterAmountScreen() {
   const appendKeypadKey = usePaymentDraftStore((s) => s.appendKeypadKey);
   const setNote = usePaymentDraftStore((s) => s.setNote);
   const freezeForAssessment = usePaymentDraftStore((s) => s.freezeForAssessment);
-  const releaseFreeze = usePaymentDraftStore((s) => s.releaseFreeze);
-
-  const [stubNotice, setStubNotice] = useState<string | null>(null);
+  const startAssessment = usePaymentOrchestrator((s) => s.startAssessment);
 
   if (!receiver) {
     return (
@@ -57,10 +55,8 @@ export default function EnterAmountScreen() {
   const handlePay = () => {
     const frozen = freezeForAssessment();
     if (!frozen) return;
-    setStubNotice(
-      `Draft revision #${frozen.revision} frozen (${formatPaiseInrDisplay(frozen.amountPaise)}). Full risk assessment & handoff connect in Task 07 — no external app was launched.`,
-    );
-    releaseFreeze();
+    void startAssessment(frozen);
+    router.push('/pay/assessing');
   };
 
   return (
@@ -112,12 +108,6 @@ export default function EnterAmountScreen() {
               <ChevronRight size={16} color={Colors.textMuted} />
             </GlassSurface>
           </Pressable>
-
-          {stubNotice ? (
-            <GlassSurface variant="medium" style={styles.stubBox}>
-              <Text style={styles.stubText}>{stubNotice}</Text>
-            </GlassSurface>
-          ) : null}
 
           <AmountKeypad onKeyPress={appendKeypadKey} />
 

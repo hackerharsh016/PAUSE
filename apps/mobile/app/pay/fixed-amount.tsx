@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { StateView } from '../../src/components/StateView';
 import { formatPaiseInrDisplay } from '../../src/lib/formatInr';
 import { usePaymentDraftStore } from '../../src/stores/paymentDraftStore';
+import { usePaymentOrchestrator } from '../../src/orchestrator/usePaymentOrchestrator';
 import { Colors, Spacing, Typography } from '../../src/theme/tokens';
 
 /**
@@ -24,8 +25,7 @@ export default function FixedAmountScreen() {
   const isSignedMerchant = usePaymentDraftStore((s) => s.isSignedMerchant);
   const provider = usePaymentDraftStore((s) => s.provider);
   const freezeForAssessment = usePaymentDraftStore((s) => s.freezeForAssessment);
-  const releaseFreeze = usePaymentDraftStore((s) => s.releaseFreeze);
-  const [notice, setNotice] = useState<string | null>(null);
+  const startAssessment = usePaymentOrchestrator((s) => s.startAssessment);
 
   if (!receiver || !amountPaise) {
     return (
@@ -68,12 +68,6 @@ export default function FixedAmountScreen() {
             </Text>
           </GlassSurface>
 
-          {notice ? (
-            <GlassSurface variant="medium" style={styles.notice}>
-              <Text style={styles.noticeText}>{notice}</Text>
-            </GlassSurface>
-          ) : null}
-
           <View style={styles.footer}>
             <GlassButton
               label={provider ? `App: ${provider.label}` : 'Choose payment app'}
@@ -85,12 +79,9 @@ export default function FixedAmountScreen() {
               disabled={!provider}
               onPress={() => {
                 const frozen = freezeForAssessment();
-                if (frozen) {
-                  setNotice(
-                    `Frozen fixed draft #${frozen.revision}. Assessment & handoff connect in Task 07.`,
-                  );
-                  releaseFreeze();
-                }
+                if (!frozen) return;
+                void startAssessment(frozen);
+                router.push('/pay/assessing');
               }}
             />
             <GlassButton
