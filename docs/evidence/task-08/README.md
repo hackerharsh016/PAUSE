@@ -51,15 +51,20 @@ Task 09 endpoints (`awareness`, `scam/check`, `privacy/export`, `privacy/delete`
 
 ## 4. Verification & Honest Limitations
 
-- **Verified locally (Windows PowerShell 5.1, Python 3.12, Node 22):**
+- **Verified locally (Windows PowerShell 5.1, Python 3.12, Node 22, Docker `29.10.2`, Supabase CLI `2.109.1`):**
   - `scripts/export_openapi.py` + `--check` → exit `0` (`OK: packages/contracts/openapi.json matches FastAPI OpenAPI schema.`)
   - `ruff check services/backend packages/intelligence scripts` → exit `0` (`All checks passed!`)
-  - `pytest packages/intelligence/tests services/backend/tests -v` → **21 passed, 1 skipped** (`test_guardian_api.py` 3/3 passed; `test_rls_postgres.py` skipped without Docker DB)
-  - `apps/mobile`: `npm run lint` (exit `0`), `npm run typecheck` (exit `0`), `npm test` → **9/9 suites, 43/43 tests passed** (`guardianService.test.ts` 3/3 passed after `{1,}@` regex fix)
-- **NOT RUN (requires credentials/hardware outside sandbox):**
-  - Real `expo-notifications` package install & Expo Push Token delivery (no unreviewed dep install without network; real push remains disabled via `DisabledPushTransport`).
-  - Two-device physical Android FCM/APNs end-to-end delivery & live Supabase Auth/Realtime subscription test.
-  - Postgres DB migration persistence for guardian tables (Task 02 Alembic `0001_initial_schema_rls.py` already verified on ephemeral Postgres 16; `GuardianDomainStore` mirrors the exact schema boundary for swap-in).
+  - `pytest packages/intelligence/tests services/backend/tests -v` → **21 passed, 1 skipped** (`test_guardian_api.py` 3/3 passed)
+  - Real ephemeral Docker `postgres:16-alpine` integration run (`TEST_DATABASE_URL` set, container removed after test):
+    - `services/backend/tests/test_rls_postgres.py` → **PASSED**
+    - `services/backend/tests/test_guardian_postgres.py` → **PASSED** (hashed single-use invites, self-invite/replay block, policy-filtered `minimal_summary`, `uq_guardian_alert_rev_rel_policy` dedup across assessment IDs, generic outbox rows, invalid-token auto-revoke, retry exhaustion → `FAILED`, atomic response + idempotency + `409`, RLS isolation for A/B/C & revoked B)
+  - `npx expo install expo-notifications` → exit `0` (SDK 58 compatible; real `ExpoPushTransport` added to `outbox_worker.py` + `pushRegistration.ts` wrapper)
+  - `apps/mobile`: `npm run lint` (exit `0`), `npm run typecheck` (exit `0`), `npm test` → **9/9 suites, 43/43 tests passed**
+  - Gitignored `.env` placeholder files created (`services/backend/.env`, `apps/mobile/.env`); verified via `git check-ignore -v`. Setup guide: `docs/evidence/task-08/supabase_setup.md`.
+- **NOT RUN (requires real credentials / physical Android devices):**
+  - Live Supabase Auth/Realtime two-account verification (awaiting real credentials in gitignored `.env` files or `supabase start`).
+  - Two-device physical Android `npx expo run:android --device` rebuild & real FCM/Expo Push receipt verification (`adb devices -l` reported 0 attached devices).
+  - Production KMS field encryption for `devices.push_token_encrypted` (currently marked `dev_unencrypted:` inside local/test DB only).
 
 ## 5. Test Matrix (Task 08)
 

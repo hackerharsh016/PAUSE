@@ -34,6 +34,55 @@ class DisabledPushTransport:
         return PushSendResult(ok=False, receipt_status="disabled", error="push_credentials_not_configured")
 
 
+class ExpoPushTransport:
+    """Real Expo Push Service transport (generic lock-screen safe payloads ONLY).
+
+    Requires explicit `EXPO_ACCESS_TOKEN` / valid ExponentPushToken[...] on real devices.
+    Never logs push tokens or response secrets.
+    """
+
+    EXPO_SEND_URL = "https://exp.host/--/api/v2/push/send"
+
+    def __init__(self, *, access_token: str = "", timeout_seconds: float = 5.0) -> None:
+        self._access_token = access_token.strip()
+        self._timeout = timeout_seconds
+
+    def send_generic(self, *, token: str, title: str, body: str, alert_id: str) -> PushSendResult:
+        if not token.startswith("ExponentPushToken[") and not token.startswith("ExpoPushToken["):
+            return PushSendResult(ok=False, receipt_status="invalid_token", error="invalid_expo_token_format")
+        import httpx
+
+        headers = {"Accept": "application/json", "Content-Type": "application/json"}
+        if self._access_token:
+            headers["Authorization"] = f"Bearer {self._access_token}"
+        payload = {
+            "to": token,
+            "title": title,
+            "body": body,
+            "data": {"alert_id": alert_id},
+            "sound": "default",
+            "priority": "high",
+        }
+        try:
+            resp = httpx.post(self.EXPO_SEND_URL, json=payload, headers=headers, timeout=self._timeout)
+        except httpx.HTTPError as exc:
+            return PushSendResult(ok=False, receipt_status="transient_error", error=type(exc).__name__)
+        if resp.status_code >= 500 or resp.status_code == 429:
+            return PushSendResult(ok=False, receipt_status="transient_error", error=f"http_{resp.status_code}")
+        if resp.status_code >= 400:
+            return PushSendResult(ok=False, receipt_status="invalid_token", error=f"http_{resp.status_code}")
+        try:
+            data = resp.json().get("data", {})
+        except ValueError:
+            return PushSendResult(ok=False, receipt_status="transient_error", error="invalid_json")
+        if data.get("status") == "ok":
+            return PushSendResult(ok=True, ticket_id=str(data.get("id", "")), receipt_status="submitted")
+        details = data.get("details") or {}
+        if details.get("error") == "DeviceNotRegistered":
+            return PushSendResult(ok=False, receipt_status="invalid_token", error="DeviceNotRegistered")
+        return PushSendResult(ok=False, receipt_status="transient_error", error=str(details.get("error", "expo_error")))
+
+
 class LocalMockPushTransport:
     """Test-only mock transport capturing generic lock-screen payloads (never real delivery)."""
 
